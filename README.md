@@ -2,6 +2,12 @@
 
 YunYouQiLu is a Vue 3 + Django dashboard for culture and tourism along the Yellow River in Shandong. It covers all 16 prefecture-level cities; nine sit on the river. Weather and earthquake feeds are real; most tourism figures are labeled demo data. The interface starts in Chinese, with other languages in the top-bar menu.
 
+## Live demo
+
+**http://yunyou.longshanhq.com/**
+
+A temporary direct link, open for 24 hours only. If it no longer responds, run the project locally with the launcher described below.
+
 ## Running it
 
 Double-click **`Start-Site.bat`** in the project folder and the browser opens at `http://localhost:4173/`. The launcher installs Node.js 22 if needed, installs the npm packages, copies the sample snapshots, builds the site, and starts the local server. If SmartScreen appears, choose "More info" and then "Run anyway". Running it again reuses the live server.
