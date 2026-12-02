@@ -6,6 +6,8 @@ YunYouQiLu is a Vue 3 + Django dashboard for culture and tourism along the Yello
 
 **http://yunyou.longshanhq.com/**
 
+Test account — username: `admin`, password: `123456`. You can also click **Enter as guest** on the login screen to browse without an account.
+
 A temporary direct link, open for 24 hours only. If it no longer responds, run the project locally with the launcher described below.
 
 ## Running it
