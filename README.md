@@ -14,7 +14,11 @@ A temporary direct link, open for 24 hours only. If it no longer responds, run t
 
 Double-click **`Start-Site.bat`** in the project folder and the browser opens at `http://localhost:4173/`. The launcher installs Node.js 22 if needed, installs the npm packages, copies the sample snapshots, builds the site, and starts the local server. If SmartScreen appears, choose "More info" and then "Run anyway". Running it again reuses the live server.
 
-That is the only required step. Manual PowerShell setup, the Django admin and MySQL backend, and the optional tooling are documented under [Extensions](#extensions-optional) below.
+That is the only required step. Manual PowerShell setup, the Django admin and MySQL backend, and the optional tooling are documented under [Manual build](#manual-build) below.
+
+## Manual build
+
+Everything from here on is the manual path — an alternative to double-clicking `Start-Site.bat` above. You only need it if the launcher cannot be used, or if you want the Django admin, MySQL, the crawler, or the analytics scripts.
 
 ## Requirements
 
