@@ -78,6 +78,10 @@ export const GUEST_NAME = '游客'
 export const isGuest = ref<boolean>(read(GUEST_KEY) === '1')
 export const hasCustomPassword = ref<boolean>(read(PASSWORD_KEY) !== '')
 
+export const isAdmin = computed(
+  () => !isGuest.value && accountKey(currentAccount.value) === USER_ACCOUNT,
+)
+
 export const userName = computed(() => {
   if (isGuest.value) return GUEST_NAME
   const key = accountKey(currentAccount.value)

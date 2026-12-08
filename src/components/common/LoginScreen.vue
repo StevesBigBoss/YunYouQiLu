@@ -97,7 +97,7 @@
 
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import AuthBackdrop from './AuthBackdrop.vue'
 import BrandLogo from './BrandLogo.vue'
 import LanguageSwitcher from './LanguageSwitcher.vue'
@@ -107,6 +107,7 @@ import {
   enterAsGuest,
   hasCustomPassword,
   isAccountTaken,
+  isAdmin,
   login,
   registerAccount,
   verifyAccount,
@@ -122,6 +123,7 @@ const MODE_TABS: { key: Mode; label: string }[] = [
 
 
 const router = useRouter()
+const route = useRoute()
 
 
 const mode = ref<Mode>('login')
@@ -160,6 +162,12 @@ function switchMode(next: Mode) {
   }
 }
 
+function redirectQuery(): string {
+  const raw = route.query.redirect
+  if (typeof raw !== 'string' || !raw.startsWith('/') || raw.startsWith('//')) return ''
+  return raw
+}
+
 function submit() {
   if (!account.value.trim()) {
     error.value = t('请输入账号')
@@ -178,7 +186,8 @@ function submit() {
   note.value = ''
   password.value = ''
   login()
-  void router.push('/dashboard')
+  const target = isAdmin.value ? redirectQuery() : ''
+  void router.push(target || '/dashboard')
 }
 
 

@@ -71,7 +71,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import BrandLogo from './BrandLogo.vue'
 import AppIcon from './AppIcon.vue'
@@ -80,6 +80,7 @@ import ThemeSwitcher from './ThemeSwitcher.vue'
 import UserMenu from './UserMenu.vue'
 import CityScopeBar from './CityScopeBar.vue'
 import { t } from '../../config/i18n'
+import { isAdmin } from '../../config/userProfile'
 import { TOURISM_STATS_FETCHED_AT } from '../../data/tourismStats'
 
 const route = useRoute()
@@ -91,9 +92,9 @@ const expandedMenus = ref<string[]>(['/opinion'])
 const updateTime = TOURISM_STATS_FETCHED_AT
 
 interface MenuChild { path: string; title: string }
-interface MenuItem { path: string; title: string; icon: string; children?: MenuChild[] }
+interface MenuItem { path: string; title: string; icon: string; adminOnly?: boolean; children?: MenuChild[] }
 
-const menuItems: MenuItem[] = [
+const allMenuItems: MenuItem[] = [
   { path: '/dashboard', title: '首页', icon: 'home' },
   { path: '/scenic', title: '旅游景点图', icon: 'scenic' },
   { path: '/food', title: '饮食文化', icon: 'food' },
@@ -101,7 +102,7 @@ const menuItems: MenuItem[] = [
   { path: '/nature', title: '自然环境保护区图', icon: 'leaf' },
   { path: '/flow', title: '客流监测与预警', icon: 'flow' },
   { path: '/industry', title: '文旅产业分析', icon: 'industry' },
-  { path: '/resource', title: '文旅资源管理', icon: 'resource' },
+  { path: '/resource', title: '管理员入口', icon: 'resource', adminOnly: true },
   {
     path: '/opinion', title: '生态环境治理舆情分析', icon: 'opinion',
     children: [
@@ -114,6 +115,8 @@ const menuItems: MenuItem[] = [
   { path: '/marketing', title: '智慧营销与新媒体矩阵', icon: 'marketing' },
   { path: '/disaster', title: '灾难监控和预测', icon: 'disaster' },
 ]
+
+const menuItems = computed(() => allMenuItems.filter((item) => !item.adminOnly || isAdmin.value))
 
 function isActive(path: string) {
   return route.path === path

@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import { watch } from 'vue'
 import { locale, t } from '../config/i18n'
+import { isAdmin } from '../config/userProfile'
 
 const routes: RouteRecordRaw[] = [
   {
@@ -55,7 +56,7 @@ const routes: RouteRecordRaw[] = [
     path: '/resource',
     name: 'Resource',
     component: () => import('../views/ResourceManage.vue'),
-    meta: { title: '文旅资源管理', icon: 'resource' },
+    meta: { title: '文旅资源管理', icon: 'resource', adminOnly: true },
   },
   {
     path: '/opinion',
@@ -123,6 +124,10 @@ function refreshDocumentTitle(page?: string) {
 
 router.beforeEach((to, _from, next) => {
   refreshDocumentTitle(to.meta.title as string)
+  if (to.meta.adminOnly && !isAdmin.value) {
+    next({ path: '/login', query: { redirect: to.fullPath } })
+    return
+  }
   next()
 })
 

@@ -29,6 +29,9 @@
           <div class="menu-split"></div>
         </template>
         <p v-else class="guest-note">{{ t('以游客身份浏览中，登录后可更改头像与密码') }}</p>
+        <div v-if="isAdmin" class="menu-item admin-entry" role="menuitem" @click="openAdmin">
+          {{ t('管理员入口') }}
+        </div>
         <div class="menu-item danger" role="menuitem" @click="askLogout">{{ t('退出登陆') }}</div>
       </div>
     </transition>
@@ -130,6 +133,7 @@ import { t } from '../../config/i18n'
 import {
   avatarImage,
   currentAccount,
+  isAdmin,
   isGuest,
   logout,
   setAvatarImage,
@@ -281,6 +285,11 @@ function askLogout() {
   logoutOpen.value = true
 }
 
+function openAdmin() {
+  open.value = false
+  void router.push('/resource')
+}
+
 function confirmLogout() {
   logoutOpen.value = false
   logout()
@@ -419,6 +428,13 @@ onBeforeUnmount(() => {
 .menu-item.danger:hover {
   color: var(--status-danger);
   background: rgba(var(--rgb-red), 0.12);
+}
+.menu-item.admin-entry {
+  color: var(--text-gold);
+  font-weight: 600;
+}
+.menu-item.admin-entry:hover {
+  background: rgba(var(--rgb-gold), 0.12);
 }
 .menu-split {
   height: 1px;
