@@ -8,7 +8,6 @@
         :legend-title="t('各市A级景区数量（处）')"
         :headline-title="t('旅游景点地图 · {scope}', { scope: scopeLabel })"
         :point-groups="spotGroups"
-        @select="onSelectCity"
         @point-select="onSelectSpot"
       >
         <template #legend-extra>
@@ -65,42 +64,6 @@
           </div>
         </div>
 
-        <div v-if="selectedCity" class="common-card">
-          <div class="card-title">
-            {{ t('{city} · 景区概况', { city: shortCity(selectedCity) }) }}
-            <span class="close-detail" :title="t('关闭')" @click="selectedCity = ''"><AppIcon name="close" :size="12" /></span>
-          </div>
-          <div class="detail-row"><span>{{ t('A级景区数量') }}</span>
-            <b>{{ t('{n} 处', { n: selectedStat?.total ?? 0 }) }}</b>
-          </div>
-          <div class="detail-row"><span>{{ t('5A 级') }}</span><span>{{ t('{n} 处', { n: selectedStat?.a5 ?? 0 }) }}</span></div>
-          <div class="detail-row"><span>{{ t('4A 级') }}</span><span>{{ t('{n} 处', { n: selectedStat?.a4 ?? 0 }) }}</span></div>
-          <div class="detail-row"><span>{{ t('其它 A 级') }}</span><span>{{ t('{n} 处', { n: otherLevelCount }) }}</span></div>
-          <div class="sub-title">{{ t('县区分布（按市级总量折算）') }}</div>
-          <table class="common-table">
-            <thead>
-              <tr><th>{{ t('县区') }}</th><th>{{ t('A 级景区（处）') }}</th></tr>
-            </thead>
-            <tbody>
-              <tr v-for="row in countyScenicRows" :key="row.name">
-                <td>{{ tv(row.name) }}</td>
-                <td>{{ row.value }}</td>
-              </tr>
-            </tbody>
-          </table>
-          <div class="sub-title">{{ t('重点监测景点（{n}）', { n: citySpots.length }) }}</div>
-          <div
-            v-for="s in citySpots"
-            :key="s.id"
-            class="monitor-item"
-            @click="focusSpot(s, false)"
-          >
-            <span class="monitor-name">{{ tv(s.name) }}</span>
-            <span class="tag tag-gold">{{ tv(s.level) }}</span>
-          </div>
-          <div v-if="!citySpots.length" class="monitor-empty">{{ t('该市暂无接入监测的重点景点') }}</div>
-        </div>
-
         <ChartCard :title="topTitle" :option="topOption" height="280px" />
 
         <div class="common-card">
@@ -134,14 +97,14 @@
               :src="spotImg"
               :alt="t('{name}景区配图', { name: selectedSpot.name })"
               :title="t('双击放大查看')"
-              :data-zoom-caption="spotView?.caption ? tv(spotView.caption) : ''"
-              :data-zoom-credit="spotView?.credit ? tv(spotView.credit) : ''"
+              :data-zoom-caption="spotCaption"
+              :data-zoom-credit="spotCredit"
               loading="lazy"
             />
             <div class="spot-figure-foot">
               <div class="spot-figure-text">
-                <span class="spot-figure-cap">{{ spotView?.caption ? tv(spotView.caption) : '' }}</span>
-                <span class="spot-figure-credit">{{ spotView?.credit ? tv(spotView.credit) : '' }}</span>
+                <span class="spot-figure-cap">{{ spotCaption }}</span>
+                <span class="spot-figure-credit">{{ spotCredit }}</span>
               </div>
               <button class="spot-figure-back" type="button" @click="spotFigure = false">{{ t('看简介') }}</button>
             </div>
@@ -174,27 +137,22 @@
             </button>
           </div>
         </div>
-
-        <ImageGallery page="scenic" :title="t('重点景区实景图集')" />
       </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch, nextTick } from 'vue'
+import { ref, computed, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
 import CityChoropleth from '../components/common/CityChoropleth.vue'
 import StatCard from '../components/common/StatCard.vue'
 import ChartCard from '../components/common/ChartCard.vue'
-import ImageGallery from '../components/common/ImageGallery.vue'
 import AppIcon from '../components/common/AppIcon.vue'
 import { mockScenicSpots, mockScenicCityStats, mockHomeData } from '../mock'
-import { SCENIC_SPOT_IMAGES, type ScenicSpotImage } from '../mock/scenicSpotImages'
+import { SCENIC_SPOT_IMAGES, SCENIC_SPOT_IMAGE_ALIASES, type ScenicSpotImage } from '../mock/scenicSpotImages'
 import { themeAccent, themeAccentAlpha, themeColors } from '../config/theme'
 import { t, tv } from '../config/i18n'
-import { CITY_COUNTIES } from '../config/cityCounties'
-import { countyWeight, splitIntByWeight } from '../config/cityStats'
 import {
   filterByCity,
   inScope,
@@ -207,17 +165,11 @@ import type { CityCountItem, MapPointGroup, MapSpotPoint, ScenicSpot } from '../
 
 const router = useRouter()
 
-
-const selectedCity = ref('')
 const selectedSpot = ref<ScenicSpot | null>(null)
 
 const spotKeyword = ref('')
 const spotFigure = ref(false)
 const spotDetailEl = ref<HTMLElement | null>(null)
-
-watch(scopeCity, (city) => {
-  selectedCity.value = city ? `${city}市` : ''
-}, { immediate: true })
 
 const scopeCityStats = computed(() => mockScenicCityStats.filter((c) => inScope(c.city)))
 
@@ -304,7 +256,7 @@ function onSelectSpot(id: string) {
 }
 
 function spotImage(id: string): ScenicSpotImage | null {
-  const raw = SCENIC_SPOT_IMAGES[id]
+  const raw = SCENIC_SPOT_IMAGES[id] ?? SCENIC_SPOT_IMAGES[SCENIC_SPOT_IMAGE_ALIASES[id] ?? '']
   return raw && (raw.real || raw.ai) ? raw : null
 }
 
@@ -324,6 +276,29 @@ const searchSpots = computed<ScenicSpot[]>(() => {
 const spotView = computed<ScenicSpotImage | null>(() =>
   selectedSpot.value ? spotImage(selectedSpot.value.id) : null,
 )
+const spotCaption = computed(() => {
+  const view = spotView.value
+  if (!view) return ''
+  if (view.caption) return tv(view.caption)
+  const spot = selectedSpot.value
+  if (!spot) return ''
+  return t('{name} · {city}实景', {
+    name: tv(spot.name),
+    city: tv(normCity(spot.city)),
+  })
+})
+const spotCredit = computed(() => {
+  const view = spotView.value
+  if (!view) return ''
+  if (view.credit) return tv(view.credit)
+  if (view.license && view.author) {
+    return t('维基共享资源 · {license} · 摄影/作者：{author}', {
+      license: view.license,
+      author: view.author,
+    })
+  }
+  return ''
+})
 const spotImg = computed(() => {
   const view = spotView.value
   return spotFigure.value && view ? view.real || view.ai || '' : ''
@@ -341,29 +316,6 @@ function closeSpot() {
   selectedSpot.value = null
   spotFigure.value = false
 }
-
-
-const selectedStat = computed(() =>
-  mockScenicCityStats.find((c) => c.city === selectedCity.value && inScope(c.city)),
-)
-const otherLevelCount = computed(() => {
-  const s = selectedStat.value
-  return s ? s.total - s.a5 - s.a4 : 0
-})
-const citySpots = computed(() => scopeSpots.value.filter((s) => normCity(s.city) === normCity(selectedCity.value)))
-
-const countyScenicRows = computed(() => {
-  const stat = selectedStat.value
-  if (!stat) return []
-  const short = selectedCity.value.replace(/市$/, '') as keyof typeof CITY_COUNTIES
-  const counties = CITY_COUNTIES[short]
-  if (!counties) return []
-  const values = splitIntByWeight(stat.total, counties.map((c) => countyWeight(c.name)))
-  return counties
-    .map((c, i) => ({ name: c.name, value: values[i] }))
-    .filter((r) => r.value > 0)
-    .sort((a, b) => b.value - a.value)
-})
 
 const choroplethData = computed<CityCountItem[]>(() =>
   scopeCityStats.value.map((c) => ({
@@ -430,10 +382,6 @@ const trendOption = computed(() => {
 })
 
 
-function shortCity(name: string): string {
-  return name.replace(/市$/, '')
-}
-
 function formatNum(n: number): string {
   return n.toLocaleString('zh-CN')
 }
@@ -442,10 +390,6 @@ function warnColor(ratio: number): string {
   if (ratio > 0.8) return '#D94F4F'
   if (ratio > 0.6) return '#E8A838'
   return '#00A052'
-}
-
-function onSelectCity(city: string) {
-  selectedCity.value = city
 }
 </script>
 
@@ -485,42 +429,6 @@ function onSelectCity(city: string) {
 }
 .stat-row > * { flex: 1; min-width: 0; }
 
-.detail-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  font-size: 12px;
-  color: var(--text-secondary);
-  padding: 6px 0;
-  border-bottom: 1px dashed var(--border-color);
-}
-.detail-row span:last-child { color: var(--text-primary); text-align: right; flex: 1; }
-
-.sub-title {
-  font-size: 12px;
-  color: var(--text-secondary);
-  margin: 10px 0 6px;
-  padding-left: 8px;
-  border-left: 3px solid var(--color-gold);
-}
-.monitor-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 7px 8px;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-.monitor-item:hover { background: var(--bg-card-hover); }
-.monitor-name {
-  font-size: 12px;
-  color: var(--text-primary);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
 .monitor-empty { font-size: 12px; color: var(--text-muted); padding: 4px 0; }
 
 .spot-search { padding-bottom: 8px; }

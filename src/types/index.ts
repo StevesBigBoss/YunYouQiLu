@@ -222,13 +222,6 @@ export interface SupplyItem {
   count: number
 }
 
-export interface ReportItem {
-  id: string
-  title: string
-  period: string
-  url: string
-}
-
 export interface ResourceTreeNode {
   type: string
   children: { name: string; count: number }[]

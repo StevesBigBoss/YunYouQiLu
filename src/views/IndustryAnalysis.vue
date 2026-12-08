@@ -52,33 +52,6 @@
       <ChartCard :title="t('文旅供给能力 · {scope}', { scope: scopeLabel })" :option="supplyOption" height="300px" />
     </div>
 
-    <div class="common-card">
-      <div class="card-title">
-        <span>{{ t('研判报告') }}</span>
-        <button class="btn" @click="showMsg(t('报告中心：正在加载全部历史报告...'))">{{ t('全部报告') }}</button>
-      </div>
-      <table class="common-table">
-        <thead>
-          <tr>
-            <th>{{ t('报告名称') }}</th>
-            <th>{{ t('统计周期') }}</th>
-            <th>{{ t('发布时间') }}</th>
-            <th style="width: 220px">{{ t('操作') }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="r in mockReports" :key="r.id">
-            <td>{{ tv(r.title) }}</td>
-            <td><span class="tag tag-gold">{{ t(r.period) }}</span></td>
-            <td>2026-09-24</td>
-            <td>
-              <button class="btn" @click="exportPdf(r)">{{ t('导出PDF') }}</button>
-              <button class="btn" @click="exportExcel(r)">{{ t('导出Excel') }}</button>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
   </div>
 </template>
 
@@ -91,7 +64,6 @@ import {
   mockConsumeStruct,
   mockInvestTrend,
   mockSupply,
-  mockReports,
 } from '../mock'
 import { themeAccent, themeAccentAlpha, themeLegend } from '../config/theme'
 import { t, tv } from '../config/i18n'
@@ -104,7 +76,6 @@ import {
   scopeUnits,
   unitValue,
 } from '../config/scopeData'
-import type { ReportItem } from '../types'
 
 const dimension = ref('月度')
 const dimensions = ['月度', '季度', '年度']
@@ -208,14 +179,6 @@ const supplyOption = computed<Record<string, unknown>>(() => ({
   ],
 }))
 
-
-function showMsg(msg: string) { alert(msg) }
-function exportPdf(r: ReportItem) {
-  alert(t('正在导出报告【{title}】为 PDF ...', { title: r.title }))
-}
-function exportExcel(r: ReportItem) {
-  alert(t('正在导出报告【{title}】为 Excel ...', { title: r.title }))
-}
 </script>
 
 <style scoped>

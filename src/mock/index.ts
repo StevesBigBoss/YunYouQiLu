@@ -1,7 +1,7 @@
 import type {
   HomeData, NatureReserve, SpeciesPoint, ScenicSpot, HeatPoint, WarningSpot,
   RealtimeFlow, VisitorProfile, FlowWarning, FlowTrend, MigrationData,
-  IndustryKpi, CityIncome, ConsumeStruct, InvestTrend, SupplyItem, ReportItem,
+  IndustryKpi, CityIncome, ConsumeStruct, InvestTrend, SupplyItem,
   ResourceTreeNode, ResourceItem, ConflictItem,
   SentimentData, TrendItem, PlatformDist, TopicItem, OpinionAnalysis,
   WordCloudItem, CommentHeat,
@@ -374,13 +374,6 @@ export const mockSupply: SupplyItem[] = [
   { type: '旅行社', count: 358 },
   { type: '民宿', count: 1256 },
   { type: '文博场馆', count: 186 },
-]
-
-export const mockReports: ReportItem[] = [
-  { id: 'rep001', title: '2026年Q3沿黄文旅产业运行分析报告', period: '2026-Q3', url: '#' },
-  { id: 'rep002', title: '2026年8月沿黄九市文旅收入月报', period: '2026-08', url: '#' },
-  { id: 'rep003', title: '2026年暑期文旅消费专题报告', period: '2026-Summer', url: '#' },
-  { id: 'rep004', title: '2025年度沿黄文旅产业发展白皮书', period: '2025-Annual', url: '#' },
 ]
 
 export const mockResourceTree: ResourceTreeNode[] = [

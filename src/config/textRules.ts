@@ -6,6 +6,7 @@ export const DOMAIN_WORDS = [
   '文旅融合', '文旅', '文化和旅游', '文化', '旅游', '游客', '客流', '假期', '假日', '中秋',
   '国庆', '春节', '五一', '非遗', '传承', '遗产', '文物', '博物馆', '美术馆', '图书馆',
   '景区', '景点', '5A', '度假区', '民宿', '露营', '研学', '康养', '夜游', '演艺', '音乐节',
+  '人形机器人', '机器人',
   '生态', '保护', '绿色发展', '低碳', '湿地', '鸟类', '水质', '环境', '自然保护',
   '高质量发展', '农文旅融合', '农文旅', '乡村振兴', '研学旅游', '文化遗产',
   '消费', '营收', '收入', '增长', '同比', '客流高峰', '免票', '门票', '优惠', '补贴',
@@ -37,23 +38,14 @@ export function tokenize(text: string): string[] {
   const sorted = [...DOMAIN_WORDS].filter((w) => w.length > 1).sort((a, b) => b.length - a.length)
   let i = 0
   while (i < cleaned.length) {
-    if (cleaned[i] === ' ') { i += 1; continue }
     const hit = matchWord(cleaned, i, sorted)
     if (hit) {
       tokens.push(hit)
       i += hit.length
-      continue
+    } else {
+      // 未登录词不强制按二字切分，避免产生“机器、人爬”等伪关键词。
+      i += 1
     }
-    let next = -1
-    for (let j = i + 1; j <= Math.min(i + 3, cleaned.length - 1); j += 1) {
-      if (matchWord(cleaned, j, sorted)) { next = j; break }
-    }
-    const end = next === -1 ? Math.min(i + 2, cleaned.length) : next
-    for (let k = i; k + 2 <= end; k += 2) {
-      const pair = cleaned.slice(k, k + 2)
-      if (/^[\u4e00-\u9fa5A-Za-z0-9]{2}$/.test(pair)) tokens.push(pair)
-    }
-    i = end > i ? end : i + 1
   }
   return tokens
 }
@@ -64,7 +56,7 @@ export function keywordsOf(text: string): string[] {
   for (const token of tokenize(text)) {
     if (STOP.has(token) || token.length < 2) continue
     if (/\d/.test(token)) continue
-    if (!domain.has(token) && token.length !== 2) continue
+    if (!domain.has(token)) continue
     seen.add(token)
   }
   return [...seen]
