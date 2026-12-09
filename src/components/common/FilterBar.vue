@@ -17,11 +17,7 @@
       <label>{{ t('平台：') }}</label>
       <select v-model="local.platform" @change="emitChange">
         <option value="all">{{ t('全部平台') }}</option>
-        <option value="抖音">{{ t('抖音') }}</option>
-        <option value="微信">{{ t('微信') }}</option>
-        <option value="微博">{{ t('微博') }}</option>
-        <option value="新闻">{{ t('新闻') }}</option>
-        <option value="论坛">{{ t('论坛') }}</option>
+        <option v-for="platform in platformOptions" :key="platform" :value="platform">{{ t(platform) }}</option>
       </select>
     </div>
     <div class="filter-item" v-if="showSentiment">
@@ -38,9 +34,11 @@
 </template>
 
 <script setup lang="ts">
-import { reactive, watch } from 'vue'
+import { computed, reactive, watch } from 'vue'
 import { scopeLabel } from '../../config/scopeData'
 import { t } from '../../config/i18n'
+
+const DEFAULT_PLATFORMS = ['抖音', '微博', '小红书', '快手', '哔哩哔哩']
 
 const props = withDefaults(defineProps<{
   modelValue?: {
@@ -49,12 +47,16 @@ const props = withDefaults(defineProps<{
     platform: string
     sentiment: string
   }
+  platforms?: string[]
   showPlatform?: boolean
   showSentiment?: boolean
 }>(), {
+  platforms: () => ['抖音', '微博', '小红书', '快手', '哔哩哔哩'],
   showPlatform: true,
   showSentiment: true,
 })
+
+const platformOptions = computed(() => (props.platforms.length ? props.platforms : DEFAULT_PLATFORMS))
 
 const emit = defineEmits<{
   (e: 'update:modelValue', val: typeof props.modelValue): void

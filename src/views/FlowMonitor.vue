@@ -4,7 +4,7 @@
 
     <div class="grid grid-3">
       <StatCard
-        :title="t('实时客流（今日）')"
+        :title="t('今日客流（按日更新）')"
         :value="realtime.total"
         :unit="t('人次')"
         :yoy="realtime.yoy"
@@ -25,7 +25,7 @@
           <thead>
             <tr>
               <th>{{ t('景区名称') }}</th>
-              <th>{{ t('当前客流') }}</th>
+              <th>{{ t('当日客流') }}</th>
               <th>{{ t('承载量') }}</th>
               <th>{{ t('使用率') }}</th>
               <th>{{ t('预警等级') }}</th>

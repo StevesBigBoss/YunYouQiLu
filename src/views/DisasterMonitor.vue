@@ -70,7 +70,7 @@
 
       <div class="common-card">
         <div class="card-title">
-          <span>{{ t('实时预警 · {scope}', { scope: scopeLabel }) }}</span>
+          <span>{{ t('每日预警 · {scope}', { scope: scopeLabel }) }}</span>
           <span class="card-title-note">{{ t('{time} 实况 · 阈值推导', { time: shortTime(weatherObservedAt) }) }}</span>
         </div>
         <div class="warn-list">
