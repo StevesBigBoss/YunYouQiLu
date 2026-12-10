@@ -18,24 +18,98 @@ That is the only required step. Manual PowerShell setup, the Django admin and My
 
 ## Manual build
 
-Everything from here on is the manual path — an alternative to double-clicking `Start-Site.bat` above. You only need it if the launcher cannot be used, or if you want the Django admin, MySQL, the crawler, or the analytics scripts.
+An alternative to `Start-Site.bat`, for developers who need the Django admin, MySQL, the crawler, or the analytics scripts. The dashboard itself only needs Node.js.
 
-## Requirements
+### Requirements
 
-To run the dashboard only Windows and Node.js are required; npm ships with Node.js and the launcher installs nothing else. Python, pip and MySQL are needed only for the optional Django backend, the spiders, and the forecast/analytics scripts, and the double-click launcher never touches them.
+| Component | Version | Needed for |
+|---|---|---|
+| Node.js | 20.19+ / 22.12+ | frontend build and dev server (npm is bundled) |
+| Python | 3.8+ (3.12 recommended) | Django backend, spiders, forecast and analytics scripts |
+| MySQL Server | 8.x | Django backend, database `dyinfo_schema` |
 
-| Component | Version | Needed for | Notes |
-|---|---|---|---|
-| Windows 10/11 with PowerShell | any recent build | everything | the launcher is `Start-Site.bat` |
-| Node.js | 20.19+ (20.x) or 22.12+ | dashboard | installed automatically with `winget` if missing or too old |
-| npm | ships with Node.js | dashboard | installs the front-end packages on the first run |
-| Python | 3.8+ (3.12 recommended) | Django backend, spiders, forecast and analytics scripts | `winget install --id Python.Python.3.12 -e` |
-| pip | ships with Python | Django backend, spiders | installs `requirements.txt` |
-| MySQL Server | 8.x | Django backend (database `dyinfo_schema`) | choose a root password during installation |
-| MySQL client (`mysql`) | 8.x | Django backend | on `PATH`, or use the "MySQL 8.0 Command Line Client" entry |
-| Internet access | — | first run, and whenever snapshots are refreshed | downloads Node.js, the npm packages, and crawler data |
+Everything except Django runs on language standard libraries. The dashboard reads committed JSON snapshots at build time, so it has no runtime dependency on Django or MySQL. Which data is real and which is demo is described in `PRIVACY_AND_DATA.md`.
 
-Nothing else has to be installed: the Node crawler and the forecast/analytics scripts use only their language standard libraries, and the dashboard reads the committed JSON snapshots at build time. Which data is real and which is demo is described in `PRIVACY_AND_DATA.md`.
+### Backend: Django and MySQL
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1          # fallback: Set-ExecutionPolicy -Scope Process Bypass
+pip install -r requirements.txt
+```
+
+Create the schema once. In the MySQL shell the password must follow `-p` with no space, otherwise MySQL reads it as a database name:
+
+```sql
+CREATE DATABASE dyinfo_schema CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+`.env` is loaded through `python-dotenv`. `DB_PASSWORD` and `SECRET_KEY` have no fallback, so an empty value stops the server; `DEBUG` and `ALLOWED_HOSTS` complete the file.
+
+```powershell
+python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver 0.0.0.0:8000
+```
+
+The admin is at `http://127.0.0.1:8000/admin/`. A `staticfiles.W004 ... 'static' ... does not exist` warning is harmless.
+
+### Frontend
+
+```powershell
+npm install
+npm run dev -- --host        # http://localhost:5173, also reachable from the LAN
+npm run build                # production bundle in dist/
+npm run preview              # http://localhost:4173, 127.0.0.1 only
+```
+
+If npm stalls on the default registry, run `npm config set registry https://registry.npmmirror.com` and retry. `node scripts/serve-public.mjs` chains build and preview, starts a Cloudflare quick tunnel when `cloudflared.exe` is present, and writes the public address to `公网地址.txt`.
+
+### Data snapshots
+
+The bundle imports `data/normalized/{weather,quake,heritage,news}.json` at build time. A committed sample lives in `data/sample/normalized/`:
+
+```powershell
+npm run data:sample              # copy the sample into data/normalized
+npm run check:snapshots          # validate counts, schema and checksums
+node scripts/crawler/crawl.mjs   # or refetch from the public sources (~20 s)
+```
+
+The sample was fetched on 2026-11-02 and holds 16 city weather records, 20 earthquakes, 190 heritage items and 79 headlines, with no Douyin user data. Raw responses go to `data/raw/`, `data/manifest.json` keeps the last 20 runs, and a failing source still writes the others before exiting with code 2.
+
+With Django running, the same files are exposed read-only:
+
+```text
+GET /api/snapshots/                                  status, sizes, SHA-256, freshness
+GET /api/snapshots/{weather,quake,heritage,news}/    one snapshot, ETag and Last-Modified
+```
+
+The detail endpoints answer `If-None-Match` and `If-Modified-Since` with `304`, return `404` for other names and `503` for missing or corrupt files. Refresh through the crawler:
+
+```powershell
+python manage.py refresh_snapshots --check
+python manage.py refresh_snapshots --run --source weather --source quake
+```
+
+No scheduler is bundled; on Windows point Task Scheduler at that command. The Vue app keeps using its bundled snapshot until it is rebuilt.
+
+### Optional scripts
+
+**Douyin data.** With `TIKTOK_COOKIE` set to a web cookie, `python spiders/yellow_river_spider.py` collects videos and comments for 黄河流域生态治理; without a cookie it writes seed rows instead. It uses the `dyinfo_schema` database, while the older `spiders/spider.py` fills `TiktokUser` in `tiktok_blogger_web` — create both schemas if you run both.
+
+**Forecast.** `python scripts/forecast_qingdao.py` prints hold-out errors, the naive baseline, and 2025-2026 projections with 95% intervals from `data/real/qingdao_tourism_revenue.csv`. `--figure fig6.png` needs matplotlib from `requirements-dev.txt`. This is a demonstration, not an operational model.
+
+**City analytics.** `python scripts/run_city_analytics.py` reads `data/real/shandong_city_tourism_2024.csv` — seven official indicators plus revenue per visitor and inbound share — and writes `data/analytics/city_analytics.{json,md}`. The modules in `app/analytics/` use only the standard library and a fixed seed of 42:
+
+| Method | Output with seed 42 |
+|---|---|
+| K-means (k-means++, k chosen by silhouette) | k = 2, silhouette 0.5562, inertia 65.5081 |
+| SOM (4x4 grid, 1,000 epochs) | quantization error 0.1580, topographic error 0.2500 |
+| Sparse autoencoder (9-4-9, Adam, KL 0.05) | MSE 0.033307 vs baseline 0.056127 (-40.66%), active fraction 0.4062 |
+| K-means on the 4-D codes | k = 2, silhouette 0.7329 |
+
+With 16 samples and no hold-out set, read these as a reproducible description, not a validated segmentation.
 
 ## Background
 
@@ -60,457 +134,13 @@ The repo started as a Douyin blogger data exercise. The Django models and admin 
 
 Vue 3.5 and TypeScript do the UI. ECharts handles charts, Leaflet handles maps, and Vite 8 builds it. The Django side runs on 4.2 LTS, uses django-simpleui for the admin, and talks to MySQL 8 through PyMySQL. The Douyin spiders are Python. The Node crawler for public weather, earthquake, heritage, and news data has no npm dependencies. The dashboard imports four JSON snapshots at build time and does not call Django at runtime, so the UI runs on its own; Django adds the admin, the Douyin models, a few account endpoints, and an optional read-only snapshot API.
 
-## Extensions (optional)
-
-Nothing in this section is needed to open the website. It documents the same setup as manual Windows commands, the Django admin and MySQL backend, the crawl and snapshot workflow, the build/preview pipeline, and the analytics scripts.
-
-### 0. Manual setup (Windows PowerShell), steps 1-16
-
-**Steps 1-6 open the dashboard in a browser** and need only Node.js plus the committed data snapshot. **Steps 7-16 (section 0b) add the Django admin, MySQL, and the snapshot API.** Use this path only if you cannot use the launcher.
-
-Open PowerShell and paste the blocks below **in order, in the same window**.
-
-1. Go to the project root, the folder that contains `manage.py` (adjust the path to where you extracted the archive):
-
-**Windows (PowerShell)**
-
-```powershell
-Set-Location "$env:USERPROFILE\Downloads\YunYouQiLu-1.1.1"
-```
-
-**Windows (PowerShell)**
-
-```powershell
-Get-ChildItem manage.py, package.json
-```
-
-If the second command errors, you are in the wrong folder; `Set-Location` into the extracted folder and continue from step 2.
-
-2. Install Node.js 22:
-
-**Windows (PowerShell)**
-
-```powershell
-winget install OpenJS.NodeJS.LTS -e
-```
-
-Node 20.19+ or 22.12+ is required. Close and reopen PowerShell after installing, so the new `node` and `npm` are on `PATH`.
-
-3. Copy the committed sample snapshots:
-
-**Windows (PowerShell)**
-
-```powershell
-npm run data:sample
-```
-
-4. Install the front-end dependencies:
-
-**Windows (PowerShell)**
-
-```powershell
-npm install
-```
-
-If the download stalls or fails with a network error, switch to a mirror and retry:
-
-**Windows (PowerShell)**
-
-```powershell
-npm config set registry https://registry.npmmirror.com
-```
-
-**Windows (PowerShell)**
-
-```powershell
-npm install
-```
-
-5. Start the dev server:
-
-**Windows (PowerShell)**
-
-```powershell
-npm run dev -- --host
-```
-
-The server stays in the foreground: leave this window open and use a second PowerShell window for the remaining steps.
-
-6. Open the dashboard:
-
-**Windows (PowerShell)**
-
-```powershell
-Start-Process "http://localhost:5173/"
-```
-
-The dev server prints `VITE v8.x ready` and `Local: http://localhost:5173/`. **That is the system dashboard, and it needs no database.** Because of `--host`, other devices on the same network can reach it at `http://<this-PC-IP>:5173/`; `ipconfig` shows the address. Port 4173 only exists while `npm run preview` runs, and it binds to 127.0.0.1.
-
-Press `Ctrl+C` in the dev-server window to stop it.
-
-### 0b. Django admin and MySQL (Windows PowerShell)
-
-Steps 7-16 add the Django admin at port 8000, the MySQL database, and the read-only snapshot API. The dashboard works without them, so skip the section if you only need the pages.
-
-7. Install Python 3.12:
-
-**Windows (PowerShell)**
-
-```powershell
-winget install --id Python.Python.3.12 -e
-```
-
-Close and reopen PowerShell afterwards. Python 3.8 or newer is required.
-
-8. Create and activate the virtual environment:
-
-**Windows (PowerShell)**
-
-```powershell
-python -m venv .venv
-```
-
-**Windows (PowerShell)**
-
-```powershell
-.venv\Scripts\Activate.ps1
-```
-
-If PowerShell refuses to run the script, allow it for the current window:
-
-**Windows (PowerShell)**
-
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-```
-
-9. Install the Python dependencies:
-
-**Windows (PowerShell)**
-
-```powershell
-pip install -r requirements.txt
-```
-
-10. Install MySQL Server 8 with the MySQL Installer from <https://dev.mysql.com/downloads/installer/> and choose a root password during setup. Open "MySQL 8.0 Command Line Client" from the Start menu, or add `C:\Program Files\MySQL\MySQL Server 8.0\bin` to `PATH` so `mysql` works in PowerShell.
-
-11. Create the database from the MySQL shell:
-
-**Windows (PowerShell)**
-
-```powershell
-mysql -u root -p
-```
-
-**MySQL shell**
-
-```sql
-CREATE DATABASE dyinfo_schema CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-```
-
-**MySQL shell**
-
-```bash
-exit
-```
-
-12. Write `.env` with that password and a freshly generated `SECRET_KEY`, without opening an editor:
-
-**Windows (PowerShell)**
-
-```powershell
-"DB_PASSWORD=123456`nSECRET_KEY=$((python -c 'from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())').Trim())`nDEBUG=True`nALLOWED_HOSTS=*" | Set-Content -Encoding utf8 .env
-```
-
-13. Create the database tables:
-
-**Windows (PowerShell)**
-
-```powershell
-python manage.py migrate
-```
-
-14. Create the admin account `admin` / `admin123456` without prompts:
-
-**Windows (PowerShell)**
-
-```powershell
-$env:DJANGO_SUPERUSER_USERNAME="admin"
-```
-
-**Windows (PowerShell)**
-
-```powershell
-$env:DJANGO_SUPERUSER_EMAIL="admin@example.com"
-```
-
-**Windows (PowerShell)**
-
-```powershell
-$env:DJANGO_SUPERUSER_PASSWORD="admin123456"
-```
-
-**Windows (PowerShell)**
-
-```powershell
-python manage.py createsuperuser --noinput
-```
-
-15. Start Django:
-
-**Windows (PowerShell)**
-
-```powershell
-python manage.py runserver 0.0.0.0:8000
-```
-
-`runserver` is a foreground process and does not return to the prompt; leave it running and press `Ctrl+C` to stop it. Use a second PowerShell window for the front-end commands.
-
-16. Open the admin panel:
-
-**Windows (PowerShell)**
-
-```powershell
-Start-Process "http://127.0.0.1:8000/admin/"
-```
-
-The admin is at `http://127.0.0.1:8000/admin/` (`admin` / `admin123456`). A `staticfiles.W004 ... 'static' ... does not exist` warning is harmless and does not stop the server.
-
-The demo passwords above are local values, not secrets, and `.env` is gitignored. To restart after reopening PowerShell: repeat step 1, the activation command from step 8, step 5, and step 15.
-
-### 1. Django and MySQL notes (Windows)
-
-The steps above are the full procedure. The details they rely on:
-
-- `.env` is read through `python-dotenv`; `DB_PASSWORD` and `SECRET_KEY` have no fallback, so an empty value stops the server.
-- Generate a key with:
-
-**Windows (PowerShell)**
-
-```powershell
-python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
-```
-
-- `mysql` and the password must stay adjacent (`-p123456`, no space); with a space MySQL treats the password as a database name.
-- `exit` is a MySQL command typed at the `mysql>` prompt. A `python` command typed there is treated as SQL and appears to hang.
-- Create an admin interactively instead of step 14 if you prefer:
-
-**Windows (PowerShell)**
-
-```powershell
-python manage.py createsuperuser
-```
-
-The admin is at `http://127.0.0.1:8000/admin/`.
-
-### 2. Data snapshots
-
-The Vue build imports `data/normalized/weather.json`, `quake.json`, `heritage.json`, and `news.json`. A small public snapshot is committed under `data/sample/normalized/`, so a fresh clone can build without running the crawler:
-
-**Windows (PowerShell)**
-
-```powershell
-npm run data:sample
-```
-
-**Windows (PowerShell)**
-
-```powershell
-npm run check:snapshots
-```
-
-The sample was fetched on 2026-11-02 and contains 16 city weather records, 20 earthquakes, 190 heritage items, and 79 news headlines. It contains no Douyin user data. To refresh it from the sources instead, run the crawler from the project root:
-
-**Windows (PowerShell)**
-
-```powershell
-node scripts/crawler/crawl.mjs
-```
-
-The crawler takes about 20 seconds on a normal connection. If one source fails, the others still get written and the process exits with code 2. Raw responses go to `data/raw/`, and `data/manifest.json` keeps the last 20 runs. The full crawler output is not committed because it is large and may contain personal data.
-
-#### Optional runtime API and refresh command
-
-The build-time import remains the default, so the dashboard still works without
-Django. When the backend is running, the same files are available through a
-read-only, allow-listed API:
-
-**HTTP**
-
-```text
-GET /api/snapshots/            status, sizes, SHA-256, freshness, last run
-GET /api/snapshots/weather/    one snapshot with ETag and Last-Modified
-GET /api/snapshots/quake/
-GET /api/snapshots/heritage/
-GET /api/snapshots/news/
-```
-
-The detail endpoints support `If-None-Match` and `If-Modified-Since` and return
-`304 Not Modified` when appropriate. Paths outside the four names return `404`,
-and missing or corrupt files return `503` rather than a stack trace.
-
-Refresh uses the existing Node crawler through a management command:
-
-**Windows (PowerShell)**
-
-```powershell
-python manage.py refresh_snapshots --check
-```
-
-**Windows (PowerShell)**
-
-```powershell
-python manage.py refresh_snapshots --run --source weather --source quake
-```
-
-The repository does not bundle an always-on scheduler. On Windows, point Task Scheduler at the refresh command:
-
-**Windows (PowerShell)**
-
-```powershell
-schtasks /Create /SC HOURLY /MO 6 /TN "YunYouQiLu snapshots" /TR "powershell -NoProfile -Command \"cd 'C:\path\to\yunyouqilu'; .venv\Scripts\python.exe manage.py refresh_snapshots --run\"" /F
-```
-
-The API reports the resulting file timestamps and a `stale` flag. There is still no database-backed dashboard API and no automatic browser polling: the Vue app continues to read its bundled snapshot until it is rebuilt.
-
-### 3. Frontend
-
-Install the front-end dependencies:
-
-**Windows (PowerShell)**
-
-```powershell
-npm install
-```
-
-Start the dev server:
-
-**Windows (PowerShell)**
-
-```powershell
-npm run dev -- --host
-```
-
-The dev server listens on `http://localhost:5173/`. For a production build, build the bundle first:
-
-**Windows (PowerShell)**
-
-```powershell
-npm run build
-```
-
-Then serve it:
-
-**Windows (PowerShell)**
-
-```powershell
-npm run preview
-```
-
-The preview server uses port 4173 and binds to 127.0.0.1, so `http://localhost:4173/` works only on this PC. `node scripts/serve-public.mjs` wraps the same steps, starts a Cloudflare quick tunnel if `cloudflared.exe` is around, and writes the public URL to `公网地址.txt` (gitignored).
-
-### 4. Douyin data (optional)
-
-Put a Douyin web cookie in `TIKTOK_COOKIE` if you have one. Then run:
-
-**Windows (PowerShell)**
-
-```powershell
-python spiders/yellow_river_spider.py
-```
-
-It collects videos and comments for the keyword 黄河流域生态治理 (Yellow River basin ecological governance). Without a cookie it writes a set of seed videos and comments instead. The older `python spiders/spider.py` fills the `TiktokUser` table with generated users. Note the database names: the Yellow River spider uses `dyinfo_schema`, while `spider.py` uses `tiktok_blogger_web`. Create both schemas if you plan to run both scripts.
-
-### 5. Illustrative forecast (optional)
-
-The annual Qingdao revenue series and the OLS demo are separate from the front
-end. They run on the standard library only:
-
-**Windows (PowerShell)**
-
-```powershell
-python scripts/forecast_qingdao.py
-```
-
-The script prints the hold-out errors, the naive baseline, and the 2025-2026
-projections with 95% prediction intervals. `data/real/qingdao_tourism_revenue.csv`
-records the source yearbook table. This is a demonstration, not an operational
-forecasting model. Adding `--figure fig6.png` requires matplotlib from
-`requirements-dev.txt`.
-
-### 6. City analytics: K-means, SOM, and sparse autoencoder (optional)
-
-The three previously unimplemented methods are now available as dependency-free
-Python modules under `app/analytics/`. They run on the standard library, use a
-fixed seed, and consume the official 2024 indicators for all 16 cities:
-
-**Windows (PowerShell)**
-
-```powershell
-python scripts/run_city_analytics.py
-```
-
-The input is `data/real/shandong_city_tourism_2024.csv`. It records the yearbook
-tables, units, and a SHA-256 of the file. Seven reported indicators are used,
-plus two derived ratios: revenue per visitor and inbound-visitor share, for nine
-features in total. The runner writes `data/analytics/city_analytics.json` and a
-readable `data/analytics/city_analytics.md`.
-
-- **K-means** uses k-means++ seeding and Lloyd iterations, reports inertia and
-  the mean silhouette score, and selects k from 2 to 6 by silhouette.
-- **Self-organizing map** uses a 4×4 grid, a Gaussian neighbourhood, and
-  exponentially decaying learning rate and radius. It reports quantization
-  error and topographic error.
-- **Sparse autoencoder** is a 9-4-9 sigmoid network trained with Adam, a
-  KL-divergence sparsity target of 0.05, and L2 regularization. It reports
-  reconstruction MSE against the mean baseline, mean hidden activation, and the
-  fraction of active hidden units. A downstream K-means is fitted to the 4-D
-  codes so the representation can be compared with the raw-feature clustering.
-
-With the committed seed (`42`) the current outputs are:
-
-| Method | Result |
-|---|---|
-| K-means on raw features | k = 2, silhouette 0.5562, inertia 65.5081; 青岛 and 烟台 form one group and the other 14 cities the other |
-| SOM | 4×4, 1,000 epochs; quantization error 0.1580, topographic error 0.2500 |
-| Sparse autoencoder | 3,000 epochs; reconstruction MSE 0.033307 vs baseline 0.056127 (40.66% lower); mean hidden activation 0.0808; active fraction 0.4062 |
-| K-means on SAE codes | k = 2, silhouette 0.7329 |
-
-Treat these as a reproducible cross-sectional description, not a validated
-model. There are only 16 samples and no held-out evaluation set; cluster labels
-are arbitrary; the yearbook's city visitor counts are not additive to the
-provincial total. The methods are implemented for the paper's technical
-validation, not for operational segmentation.
-
 ## Tests and CI
 
-**Windows (PowerShell)**
-
-```bash
+```powershell
 python manage.py test --settings=tiktok_blogger_web.settings_test
-```
-
-**Windows (PowerShell)**
-
-```bash
 python scripts/run_city_analytics.py
-```
-
-**Windows (PowerShell)**
-
-```bash
 npm run data:sample
-```
-
-**Windows (PowerShell)**
-
-```bash
 npm run check:snapshots
-```
-
-**Windows (PowerShell)**
-
-```bash
 npm run build
 ```
 
