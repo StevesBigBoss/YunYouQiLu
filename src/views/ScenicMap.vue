@@ -396,7 +396,7 @@ function warnColor(ratio: number): string {
 <style scoped>
 .scenic-page {
   display: flex;
-  height: calc(100vh - 56px - 32px);
+  height: calc(100vh - var(--topbar-height) - 32px);
   gap: 12px;
 }
 .map-side {

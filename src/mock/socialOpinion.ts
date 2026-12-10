@@ -6,6 +6,7 @@ import type {
 import bilibiliDataset from './socialOpinion.real.json'
 import douyinDataset from './socialOpinion.douyin.json'
 import weiboDataset from './socialOpinion.weibo.json'
+import kuaishouDataset from './socialOpinion.kuaishou.json'
 
 export type {
   SocialComment,
@@ -20,9 +21,10 @@ export type {
  * - 哔哩哔哩：scripts/fetch-bilibili-social.mjs 抓取公开搜索结果与公开评论。
  * - 抖音：scripts/import-douyin-social.mjs 导入公开搜索页/视频评论区的人工抽样结果。
  * - 微博：scripts/import-weibo-social.mjs 导入公开搜索页帖子正文样本。
+ * - 快手：scripts/import-kuaishou-social.mjs 导入公开搜索页/视频评论区的人工抽样结果。
  * 每日刷新：node scripts/refresh-social-daily.mjs
  */
-const datasets = [bilibiliDataset, douyinDataset, weiboDataset] as unknown as SocialDataset[]
+const datasets = [bilibiliDataset, douyinDataset, weiboDataset, kuaishouDataset] as unknown as SocialDataset[]
 
 const fetchedAt = datasets
   .map((dataset) => dataset.meta.fetchedAt)

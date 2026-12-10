@@ -16,125 +16,162 @@
           <div class="headline-title">{{ t('灾难监控与预测 · {scope}', { scope: scopeLabel }) }}</div>
         </div>
 
-        <div class="layer-legend">
-          <div class="legend-title">{{ t('图层') }}</div>
-          <label v-for="(label, key) in layerLabels" :key="key" class="legend-item">
-            <input type="checkbox" v-model="layers[key as LayerKey]" />
-            <span class="legend-dot" :style="{ background: layerColors[key as LayerKey] }"></span>
-            {{ label }}
-          </label>
+        <div class="layer-legend" :class="{ collapsed: layerCollapsed }">
+          <div class="legend-head-row">
+            <div v-show="!layerCollapsed" class="legend-title">{{ t('图层') }}</div>
+            <button
+              class="panel-toggle"
+              type="button"
+              :aria-label="layerCollapsed ? t('展开') : t('收起')"
+              @click="layerCollapsed = !layerCollapsed"
+            >
+              {{ layerCollapsed ? '+' : '–' }}
+            </button>
+          </div>
+          <template v-if="!layerCollapsed">
+            <label v-for="(label, key) in layerLabels" :key="key" class="legend-item">
+              <input type="checkbox" v-model="layers[key as LayerKey]" />
+              <span class="legend-dot" :style="{ background: layerColors[key as LayerKey] }"></span>
+              {{ label }}
+            </label>
+          </template>
         </div>
 
-        <div class="basin-legend">
-          <div class="legend-head">{{ t('灾害风险指数 · {scope}', { scope: scopeLabel }) }}</div>
-          <div class="legend-bar" :style="{ background: riskGradient }"></div>
-          <div class="legend-axis">
-            <span>{{ minRisk }}</span>
-            <span class="legend-hint">{{ t('低') }} <AppIcon name="arrow-right" :size="11" /> {{ t('高') }}</span>
-            <span>{{ maxRisk }}</span>
+        <div class="basin-legend" :class="{ collapsed: legendCollapsed }">
+          <div class="legend-head-row">
+            <div v-show="!legendCollapsed" class="legend-head">{{ t('灾害风险指数 · {scope}', { scope: scopeLabel }) }}</div>
+            <button
+              class="panel-toggle"
+              type="button"
+              :aria-label="legendCollapsed ? t('展开') : t('收起')"
+              @click="legendCollapsed = !legendCollapsed"
+            >
+              {{ legendCollapsed ? '+' : '–' }}
+            </button>
           </div>
-          <div class="legend-foot"><span class="legend-swatch no-data"></span>{{ t('不在分析范围 · 不参与着色') }}</div>
-          <div class="legend-foot"><span class="legend-swatch china"></span>{{ t('其他省份 · 全国底图（非聚焦）') }}</div>
-          <div class="legend-foot"><span class="legend-swatch quake"></span>{{ t('地震：实心在山东境内，虚线在邻省') }}</div>
+          <template v-if="!legendCollapsed">
+            <div class="legend-bar" :style="{ background: riskGradient }"></div>
+            <div class="legend-axis">
+              <span>{{ minRisk }}</span>
+              <span class="legend-hint">{{ t('低') }} <AppIcon name="arrow-right" :size="11" /> {{ t('高') }}</span>
+              <span>{{ maxRisk }}</span>
+            </div>
+            <div class="legend-foot"><span class="legend-swatch no-data"></span>{{ t('不在分析范围 · 不参与着色') }}</div>
+            <div class="legend-foot"><span class="legend-swatch china"></span>{{ t('其他省份 · 全国底图（非聚焦）') }}</div>
+            <div class="legend-foot"><span class="legend-swatch quake"></span>{{ t('地震：实心在山东境内，虚线在邻省') }}</div>
+          </template>
         </div>
       </MapContainer>
     </div>
 
     <div class="panel-side">
       <div class="common-card">
-        <div class="card-title"><span>{{ t('水情概览 · {scope}', { scope: scopeLabel }) }}</span><span class="card-title-note">{{ t('演示数据') }}</span></div>
-        <template v-if="scopeHasWater">
-          <div class="water-row">
-            <div class="water-item">
-              <div class="water-value">{{ waterLevel }}<em> {{ t('米') }}</em></div>
-              <div class="water-label">{{ t('当前水位') }}</div>
-            </div>
-            <div class="water-item">
-              <div class="water-value">{{ waterFlow.toLocaleString('zh-CN') }}<em> m³/s</em></div>
-              <div class="water-label">{{ t('流量') }}</div>
-            </div>
-            <div class="water-item">
-              <span class="tag tag-green">{{ t(mockWaterInfo.flood) }}</span>
-              <div class="water-label">{{ t('汛情状态') }}</div>
-            </div>
-          </div>
-        </template>
-        <div v-else class="warn-empty">
-          <div class="warn-empty-head">{{ t('当前范围（{scope}）未接入黄河干流水情监测', { scope: scopeLabel }) }}</div>
-          <div class="warn-empty-sub">{{ t('干流水位 / 流量是河道断面读数，只对沿黄城市有意义。') }}</div>
-        </div>
-        <div class="card-note">
-          {{ t('黄河水位与流量属水文监测数据，山东水文网未提供公开接口，此处沿用演示值。') }}
-        </div>
-      </div>
-
-      <div class="common-card">
         <div class="card-title">
           <span>{{ t('每日预警 · {scope}', { scope: scopeLabel }) }}</span>
-          <span class="card-title-note">{{ t('{time} 实况 · 阈值推导', { time: shortTime(weatherObservedAt) }) }}</span>
         </div>
         <div class="warn-list">
-          <div v-if="!scopeAlerts.length" class="warn-empty">
-            <div class="warn-empty-head">{{ t('当前范围内（{scope}）无城市达到预警阈值', { scope: scopeLabel }) }}</div>
-            <div class="warn-empty-sub">{{ t('判定口径（对实况与今日预报逐项比对）：') }}</div>
-            <div v-for="rule in WEATHER_ALERT_RULES" :key="rule" class="warn-rule">· {{ t(rule) }}</div>
-          </div>
           <div
-            v-for="w in scopeAlerts"
+            v-for="w in scopeOfficialAlerts"
             :key="w.id"
             class="warn-item"
             @click="locateWarning(w)"
           >
             <div class="warn-head">
-              <span class="tag" :class="levelTag(w.level)">{{ t(w.level) }}</span>
-              <span class="warn-type">{{ t('{type}预警', { type: w.type }) }}</span>
+              <span class="tag" :class="levelTag(w.level)">{{ w.level ? t(w.level) : t('气象') }}</span>
+              <span class="warn-type">{{ w.type ? t('{type}预警', { type: w.type }) : t('气象预警') }}</span>
             </div>
-            <div class="warn-loc"><AppIcon name="pin" :size="12" /> {{ t('{city}市 · {detail}', { city: w.city, detail: t(w.detailKey, w.detailVars) }) }}</div>
+            <div class="warn-loc">
+              <AppIcon name="pin" :size="12" /> {{ officialArea(w) }} · {{ shortTime(w.issuedAt) }}
+            </div>
             <div class="warn-measure" v-if="expandedWarn === w.id">
               {{ t('处置建议：{detail}', { detail: adviceFor(w) }) }}
+              <div class="warn-origin">{{ w.title }}</div>
+              <a v-if="w.url" :href="w.url" target="_blank" rel="noopener" class="warn-link" @click.stop>
+                {{ t('查看官方原文') }}
+              </a>
             </div>
             <div class="warn-expand" @click.stop="expandedWarn = expandedWarn === w.id ? '' : w.id">
               <template v-if="expandedWarn === w.id">{{ t('收起') }} <AppIcon name="caret-up" :size="11" /></template>
               <template v-else>{{ t('查看处置建议') }} <AppIcon name="caret-down" :size="11" /></template>
             </div>
           </div>
+
+          <template v-if="!scopeOfficialAlerts.length">
+            <div v-if="!scopeAlerts.length" class="warn-empty">
+              <div class="warn-empty-head">{{ t('当前范围内（{scope}）无城市达到预警阈值', { scope: scopeLabel }) }}</div>
+            </div>
+            <div
+              v-for="w in scopeAlerts"
+              :key="w.id"
+              class="warn-item"
+              @click="locateWarning(w)"
+            >
+              <div class="warn-head">
+                <span class="tag" :class="levelTag(w.level)">{{ t(w.level) }}</span>
+                <span class="warn-type">{{ t('{type}预警', { type: w.type }) }}</span>
+              </div>
+              <div class="warn-loc"><AppIcon name="pin" :size="12" /> {{ t('{city}市 · {detail}', { city: w.city, detail: t(w.detailKey, w.detailVars) }) }}</div>
+              <div class="warn-measure" v-if="expandedWarn === w.id">
+                {{ t('处置建议：{detail}', { detail: adviceFor(w) }) }}
+              </div>
+              <div class="warn-expand" @click.stop="expandedWarn = expandedWarn === w.id ? '' : w.id">
+                <template v-if="expandedWarn === w.id">{{ t('收起') }} <AppIcon name="caret-up" :size="11" /></template>
+                <template v-else>{{ t('查看处置建议') }} <AppIcon name="caret-down" :size="11" /></template>
+              </div>
+            </div>
+          </template>
         </div>
       </div>
 
-      <div class="panel-note">
-        {{ t('以下三项预测暂无公开数据接口，为演示口径（随分析范围「{scope}」缩放）；', { scope: scopeLabel }) }}
-        {{ t('上方气象实况与阈值预警、地图上的气象实况点位与地震活动为真实抓取数据。') }}
-      </div>
-      <ChartCard :title="t('客流预测 · 未来 7 天（演示 · {scope}）', { scope: scopeLabel })" :option="flowPredOption" height="180px" />
-      <ChartCard :title="t('汛期风险预测 · 黄河干流水位（演示）')" :option="floodPredOption" height="180px" />
-      <ChartCard :title="t('景区承载量超限预测 %（演示 · {scope}）', { scope: scopeLabel })" :option="capacityPredOption" height="180px" />
-
-      <button
-        class="btn btn-primary notify-btn"
-        :disabled="!scopeAlerts.length"
-        @click="showModal = true"
-      >
-        {{ scopeAlerts.length ? t('一键通知应急指挥（{n} 条预警）', { n: scopeAlerts.length }) : t('当前无预警，无需通知') }}
-      </button>
-
-      <div class="data-note">
-        {{ t('气象实况：当前范围 {n} 市（全省共 {count} 市）来自 {from}，观测于 {time}，抓取于 {to}（{detail}）；', { n: scopeWeather.length, count: cityWeather.length, from: dataSources.weather, time: shortTime(weatherObservedAt), to: shortTime(dataFetchedAt.weather), detail: dataSources.weatherAttribution }) }}
-        {{ t('地震活动：范围内震中近邻市 {n} 条（全省口径 {count} 条，{since} 年以来 M≥{magnitude}）来自 {from}，抓取于 {time}。', { n: scopeQuakes.length, count: quakeEvents.length, since: quakeSince.slice(0, 4), magnitude: quakeMinMagnitude, from: dataSources.quake, time: shortTime(dataFetchedAt.quake) }) }}
-        {{ tv(dataSources.quakeNote) }}
-      </div>
-    </div>
-
-    <div v-if="showModal" class="modal-mask" @click.self="showModal = false">
-      <div class="modal-box">
-        <div class="modal-title">{{ t('确认通知') }}</div>
-        <div class="modal-body">
-          {{ t('即将向应急指挥中心推送当前范围（{scope}）全部 {n} 条预警及处置建议，是否确认发送？', { scope: scopeLabel, n: scopeAlerts.length }) }}
+      <div class="common-card">
+        <div class="card-title">
+          <span>{{ t('实时气象') }}</span>
+          <span class="card-title-note">{{ shortTime(weatherObservedAt) }}</span>
         </div>
-        <div class="modal-actions">
-          <button class="btn" @click="showModal = false">{{ t('取消') }}</button>
-          <button class="btn btn-primary" @click="confirmNotify">{{ t('确认发送') }}</button>
+        <div v-if="scopeWeather.length" class="wx-grid">
+          <div v-for="w in scopeWeather" :key="w.city" class="wx-item">
+            <div class="wx-row">
+              <span class="wx-city">{{ tv(w.city) }}</span>
+              <span class="wx-temp">{{ w.temp }}℃</span>
+            </div>
+            <div class="wx-desc">{{ t(w.weather) }} · {{ t(w.windDirection) }}{{ t(w.windLevel) }}</div>
+            <div class="wx-meta">{{ t('湿度') }} {{ w.humidity }}% · {{ t('降水') }} {{ w.precipitation }}mm</div>
+          </div>
         </div>
+        <div v-else class="warn-empty-head">{{ t('当前范围内暂未接入气象实况') }}</div>
       </div>
+
+      <div class="common-card">
+        <div class="card-title">
+          <span>{{ t('地震预警') }}</span>
+          <span class="card-title-note">{{ t('M≥{m} · {since} 起', { m: quakeMinMagnitude, since: quakeSince.slice(0, 4) }) }}</span>
+        </div>
+        <div v-if="scopeQuakes.length" class="quake-list">
+          <div v-for="q in scopeQuakes" :key="q.id" class="quake-item">
+            <div class="quake-head">
+              <span class="quake-mag" :class="{ strong: q.magnitude >= 4 }">M{{ q.magnitude.toFixed(1) }}</span>
+              <span class="quake-place" :title="q.place">{{ q.place }}</span>
+            </div>
+            <div class="quake-meta">
+              {{ q.timeCn }} · {{ t('最近') }}
+              {{ t('{city}市约 {n} 公里', { city: q.nearestCity, n: Math.round(q.nearestCityKm) }) }}
+            </div>
+            <div class="quake-meta">
+              {{ t('震源深度') }} {{ q.depthKm }} km · {{ q.insideShandong ? t('山东境内') : t('邻省') }}
+            </div>
+          </div>
+        </div>
+        <div v-else class="warn-empty-head">{{ t('当前范围内暂无符合条件的地震事件') }}</div>
+      </div>
+
+      <ChartCard :title="t('实时台风可能走向')" :option="typhoonOption" height="220px">
+        <template #extra>
+          <span class="typhoon-status">
+            {{ t('{name} · {level}', { name: TYPHOON.name, level: t(TYPHOON.level) }) }}
+          </span>
+        </template>
+      </ChartCard>
+
     </div>
   </div>
 </template>
@@ -143,30 +180,21 @@
 import { ref, shallowRef, computed, watch } from 'vue'
 import L from 'leaflet'
 import type { GeoJsonObject } from 'geojson'
-import ChartCard from '../components/common/ChartCard.vue'
 import MapContainer from '../components/common/MapContainer.vue'
+import ChartCard from '../components/common/ChartCard.vue'
 import AppIcon from '../components/common/AppIcon.vue'
 import {
-  mockWaterInfo, mockGeoHazards, mockFlowWarns,
-  mockVideoPoints, mockPredictions, mockHomeData, CITY_COORDS,
-} from '../mock'
-import {
-  WEATHER_ALERT_RULES, cityWeather, dataFetchedAt, dataSources, quakeEvents,
+  cityWeather, officialAlerts, quakeEvents,
   quakeMinMagnitude, quakeSince, shortTime, weatherAlerts, weatherByCity, weatherObservedAt, weatherScore,
 } from '../api/crawled'
-import type { QuakeEvent, WeatherAlert } from '../api/crawled'
+import type { OfficialAlert, QuakeEvent, WeatherAlert } from '../api/crawled'
 import { scopeCities, switchScopeToCity } from '../config/cityScope'
-import { loadCounties } from '../config/localGeo'
-import type { CountyFeatureCollection } from '../config/localGeo'
-import {
-  inScope, jitter, normCity, scaleNum, scalePercent, scope, scopeCity, scopeLabel, spotCityOf, synthPoints,
-} from '../config/scopeData'
-import type { ShandongCity } from '../config/shandongRegions'
+import { inScope, scope, scopeCity, scopeLabel } from '../config/scopeData'
 import { NO_DATA_BORDER, NO_DATA_COLOR, heatColor, heatGradient, heatLevel } from '../config/heatScale'
 import { isDeepColor, mapFocusColor } from '../config/mapPalette'
 import { createPressPicker } from '../config/cityPick'
 import type { PressPicker } from '../config/cityPick'
-import { themeAccent, themeAccentAlpha } from '../config/theme'
+import { themeAccentAlpha } from '../config/theme'
 import { t, tv, locale } from '../config/i18n'
 import {
   CHINA_CENTER, CHINA_ZOOM, bindCityLabelZoom, bindRiverZoomEmphasis, buildYellowRiverLayer, ensureRiverPane,
@@ -174,44 +202,31 @@ import {
 } from '../config/chinaMap'
 import type { AdminCityFeatureCollection } from '../types'
 
-type LayerKey = 'river' | 'water' | 'weather' | 'quake' | 'geo' | 'flow' | 'video'
+type LayerKey = 'river' | 'weather' | 'quake'
 
 const layerLabels = computed<Record<LayerKey, string>>(() => ({
   river: t('黄河干流'),
-  water: scopeWaterCities.value.length
-    ? t('黄河水情（演示，{n} 市）', { n: scopeWaterCities.value.length })
-    : t('黄河水情（演示，当前范围未接入）'),
   weather: t('气象实况（{n} 市）', { n: scopeWeather.value.length }),
   quake: t('地震活动（{since} 起 M≥{magnitude}，范围内 {n} 条）', {
     since: quakeSince.slice(0, 4), magnitude: quakeMinMagnitude, n: scopeQuakes.value.length,
   }),
-  geo: t('地质灾害隐患（演示）'),
-  flow: t('景区人流预警（演示）'),
-  video: t('视频监控点（演示）'),
 }))
 const layerColors: Record<LayerKey, string> = {
   river: '#7FA6C4',
-  water: '#3A7BD5',
   weather: '#E8A838',
   quake: '#9B2C2C',
-  geo: '#D94F4F',
-  flow: '#E07B39',
-  video: '#5BA3D9',
 }
 
 const layers = ref<Record<LayerKey, boolean>>({
   river: false,
-  water: false,
   weather: false,
   quake: false,
-  geo: false,
-  flow: false,
-  video: false,
 })
+const layerCollapsed = ref(true)
+const legendCollapsed = ref(true)
 
 function openDefaultLayers() {
   layers.value.river = true
-  layers.value.water = true
   layers.value.weather = true
   layers.value.quake = true
 }
@@ -219,58 +234,126 @@ function openDefaultLayers() {
 let cancelIntro: (() => void) | null = null
 const PLAIN_BACKGROUND = 'var(--map-bg, radial-gradient(ellipse at 50% 42%, #FCFEFC 0%, #F1F6F1 46%, #E3EBE4 100%))'
 
-const BASIN_CITIES = ['菏泽', '济宁', '泰安', '聊城', '德州', '济南', '淄博', '滨州', '东营']
-const WATER_CITIES = ['济南', '聊城', '滨州', '东营', '菏泽']
-
 const riskCities = computed<string[]>(() => [...scopeCities(scope.value)])
 const scopeWeather = computed(() => cityWeather.filter((w) => inScope(w.city)))
 const scopeQuakes = computed(() => quakeEvents.filter((q) => inScope(q.nearestCity)))
 const scopeAlerts = computed(() => weatherAlerts.filter((a) => inScope(a.city)))
-const scopeWaterCities = computed(() => WATER_CITIES.filter((c) => inScope(c)))
-const scopeHasWater = computed(() => scopeWaterCities.value.length > 0)
-const waterLevel = computed(() => Number((mockWaterInfo.level * jitter('water-level', 0.01)).toFixed(1)))
-const waterFlow = computed(() => Math.round(mockWaterInfo.flow * scopeWaterCities.value.length / WATER_CITIES.length) || mockWaterInfo.flow)
+const scopeOfficialAlerts = computed(() =>
+  officialAlerts.filter((a) => (a.city ? inScope(a.city) : scope.value === 'all')),
+)
 
-const FLOW_SPOT_COORDS: Record<string, { lng: number; lat: number }> = {
-  '泰山风景区': { lng: 117.10, lat: 36.25 },
-  '趵突泉景区': { lng: 117.01, lat: 36.66 },
+// 台风路径为演示数据：西北太平洋系统向西北移动、靠近山东半岛的典型路径
+const TYPHOON = {
+  name: '海葵',
+  level: '强热带风暴',
+  past: [
+    [124.2, 23.8], [123.4, 25.6], [122.7, 27.4], [122.0, 29.2], [121.3, 31.0],
+  ] as [number, number][],
+  forecast: [
+    [121.3, 31.0], [120.6, 32.6], [119.8, 34.1], [118.9, 35.3], [117.8, 36.4],
+  ] as [number, number][],
+  current: [121.3, 31.0] as [number, number],
+  landfall: [118.9, 35.3] as [number, number],
 }
 
-const GEO_W: Record<string, number> = { 低: 6, 中: 12, 高: 20 }
-const FLOW_W: Record<string, number> = { 蓝色: 8, 黄色: 12, 橙色: 18, 红色: 24 }
-const WATER_W = 4
+const typhoonOption = computed<Record<string, unknown>>(() => ({
+  grid: { left: 30, right: 12, top: 22, bottom: 40 },
+  legend: {
+    bottom: 0,
+    itemWidth: 12,
+    itemHeight: 6,
+    textStyle: { fontSize: 10 },
+    data: [t('历史路径'), t('预测路径')],
+  },
+  tooltip: {
+    trigger: 'item',
+    formatter: (p: { seriesName?: string; value?: number[] }) =>
+      `${p.seriesName ?? ''}<br/>${t('经度')} ${p.value?.[0] ?? ''}°E · ${t('纬度')} ${p.value?.[1] ?? ''}°N`,
+  },
+  xAxis: {
+    type: 'value', min: 116, max: 126,
+    splitNumber: 4,
+    axisLabel: { fontSize: 9, formatter: '{value}°' },
+    splitLine: { show: false },
+  },
+  yAxis: {
+    type: 'value', min: 23, max: 38,
+    interval: 3,
+    axisLabel: { fontSize: 9, formatter: '{value}°' },
+    splitLine: { lineStyle: { opacity: 0.15 } },
+  },
+  series: [
+    {
+      name: t('历史路径'),
+      type: 'line',
+      data: TYPHOON.past,
+      symbolSize: 5,
+      lineStyle: { color: '#E07B39', width: 2 },
+      itemStyle: { color: '#E07B39' },
+    },
+    {
+      name: t('预测路径'),
+      type: 'line',
+      data: TYPHOON.forecast,
+      symbol: 'emptyCircle',
+      symbolSize: 6,
+      lineStyle: { color: '#D94F4F', width: 2, type: 'dashed' },
+      itemStyle: { color: '#D94F4F' },
+    },
+    {
+      name: t('历史路径'),
+      type: 'scatter',
+      data: [TYPHOON.current],
+      symbolSize: 12,
+      itemStyle: { color: '#D94F4F', borderColor: '#FFFFFF', borderWidth: 2 },
+      label: { show: true, formatter: t('中心'), position: 'right', fontSize: 10, color: '#D94F4F' },
+      z: 5,
+    },
+    {
+      name: t('预测路径'),
+      type: 'scatter',
+      data: [TYPHOON.landfall],
+      symbolSize: 9,
+      itemStyle: { color: '#FFFFFF', borderColor: '#D94F4F', borderWidth: 2 },
+      label: { show: true, formatter: t('可能登陆'), position: 'left', fontSize: 10, color: '#B8433F' },
+      z: 5,
+    },
+  ],
+}))
+
 const QUAKE_W = 6
 
 const ALERT_ADVICE: Record<string, string> = {
   暴雨: '排查景区低洼路段与山洪沟道，涉水项目视情关停，必要时组织游客转移',
+  暴雪: '及时清除道路与场馆积雪，检查大跨度建筑和临时设施，必要时关闭景区',
+  道路结冰: '加强道路巡查与除冰撒盐，索道、观光车视情停运，提示游客防滑',
   高温: '景区增设遮阳与饮水点，调整户外作业时段，向游客提示防暑',
   大风: '索道、游船等户外项目视情关停，加固围挡与临时设施，疏导高空区域游客',
+  雷雨大风: '暂停索道、游船与高空项目，加固临时设施，疏导游客进入室内避险',
   寒潮: '提示游客添衣保暖，检查景区供暖，山区道路注意结冰、视情限流',
+  霜冻: '做好植被与景观防冻，提示游客注意保暖，关注早间道路湿滑',
+  冰雹: '暂停户外项目与大型活动，引导游客进入坚固室内场所避险',
   大雾: '码头、索道与临水临崖路段视情暂停，加强交通引导与能见度提示',
+  霾: '提示游客减少户外活动，加强空气质量与能见度告知',
+  沙尘暴: '暂停户外大型活动，加强能见度提示，景区设备做好防尘',
+  沙尘: '暂停户外大型活动，加强能见度提示，景区设备做好防尘',
+  台风: '关闭涉海涉水项目，加固设施，沿海景区停止开放并疏散游客',
+  干旱: '关注涉水景观水位与用水保障，落实景区防火措施',
+  森林火险: '严控野外用火，加强林区巡护与火源管控，必要时封闭林区景点',
   雷电: '暂停户外大型活动与高空项目，疏导游客进入室内场馆避险',
 }
 
-function adviceFor(w: WeatherAlert): string {
+function adviceFor(w: { type: string }): string {
   return t(ALERT_ADVICE[w.type] ?? '按等级启动相应应急响应，加强值班值守与信息报送')
+}
+
+function officialArea(w: OfficialAlert): string {
+  if (w.city) return t('{city}市', { city: w.city })
+  return w.areaName || t('山东省')
 }
 
 function shortCity(name: string): string {
   return name.replace(/市$/, '')
-}
-
-function nearestBasinCity(lat: number, lng: number): string {
-  let best = BASIN_CITIES[0]
-  let bestDist = Number.POSITIVE_INFINITY
-  BASIN_CITIES.forEach((city) => {
-    const c = CITY_COORDS[city]
-    if (!c) return
-    const dist = (c.lat - lat) ** 2 + (c.lng - lng) ** 2
-    if (dist < bestDist) {
-      bestDist = dist
-      best = city
-    }
-  })
-  return best
 }
 
 interface CityRisk {
@@ -278,37 +361,7 @@ interface CityRisk {
   obsScore: number
   alerts: WeatherAlert[]
   quakes: QuakeEvent[]
-  geo: number
-  flow: number
-  water: boolean
   index: number
-}
-
-function geoPointsOf(city: string): { lng: number; lat: number; level: string }[] {
-  const base = mockGeoHazards.filter((g) => nearestBasinCity(g.lat, g.lng) === city)
-  if (base.length) return base
-  const n = 1 + Math.floor(jitter(`geo-n-${city}`, 0.5) * 3)
-  return synthPoints(city as ShandongCity, n, 'geo').map((p, i) => ({
-    lng: p.lng,
-    lat: p.lat,
-    level: jitter(`geo-lv-${city}-${i}`, 0.6) > 1 ? '中' : '低',
-  }))
-}
-
-function flowWarnsOf(city: string): { spot: string; level: string }[] {
-  const base = mockFlowWarns.filter((f) => {
-    const c = FLOW_SPOT_COORDS[f.spot]
-    return c ? nearestBasinCity(c.lat, c.lng) === city : false
-  })
-  if (base.length) return base
-  const pts = mockHomeData.resourcePoints
-    .filter((p) => normCity(p.city) === city)
-    .sort((a, b) => b.flow - a.flow)
-  const n = Math.min(pts.length, 1 + Math.floor(jitter(`flow-n-${city}`, 0.5) * 2))
-  return pts.slice(0, n).map((p, i) => ({
-    spot: p.name,
-    level: jitter(`flow-lv-${city}-${i}`, 0.6) > 1 ? '橙色' : '黄色',
-  }))
 }
 
 function cityRisk(city: string): CityRisk {
@@ -316,16 +369,8 @@ function cityRisk(city: string): CityRisk {
   const obsScore = obs ? weatherScore(obs) : 0
   const alerts = weatherAlerts.filter((a) => a.city === city)
   const quakes = quakeEvents.filter((q) => q.nearestCity === city)
-  const geos = geoPointsOf(city)
-  const flow = flowWarnsOf(city)
-  const water = WATER_CITIES.includes(city) || jitter(`water-${city}`, 0.5) > 0.66
-  const index =
-    obsScore +
-    quakes.length * QUAKE_W +
-    geos.reduce((sum, g) => sum + (GEO_W[g.level] ?? 6), 0) +
-    flow.reduce((sum, f) => sum + (FLOW_W[f.level] ?? 10), 0) +
-    (water ? WATER_W : 0)
-  return { obs, obsScore, alerts, quakes, geo: geos.length, flow: flow.length, water, index }
+  const index = obsScore + quakes.length * QUAKE_W
+  return { obs, obsScore, alerts, quakes, index }
 }
 
 const riskMap = computed(() => new Map(riskCities.value.map((c) => [c, cityRisk(c)])))
@@ -341,9 +386,6 @@ let riskLabelLayer: L.LayerGroup | null = null
 let basinFc: AdminCityFeatureCollection | null = null
 const cityLayers = new Map<string, L.Polygon>()
 let pickCity: PressPicker<string> | null = null
-let countyGroup: L.LayerGroup | null = null
-let countyToken = 0
-let countyTimer: ReturnType<typeof setTimeout> | null = null
 
 function riskOf(city: string): CityRisk | undefined {
   return riskMap.value.get(city)
@@ -382,7 +424,7 @@ function cityTooltip(name: string): string {
   rows.push(`<div class="sd-tip-row"><span>${t('近十年地震')}</span><b>${t('{n} 次', { n: quakes.length })}</b></div>`)
   const head = `<div class="sd-tip-name">${tv(name)}${risk ? `<span class="sd-tip-tag">${t('范围内')}</span>` : ''}</div>`
   const foot = risk
-    ? `<div class="sd-tip-none">${t('单击该市：切换分析范围并细分县区')}</div>`
+    ? `<div class="sd-tip-none">${t('单击该市：切换分析范围')}</div>`
     : `<div class="sd-tip-none">${t('不在当前分析范围 · 不参与风险着色')}</div>`
   return `<div class="sd-tip">${head}${rows.join('')}${foot}</div>`
 }
@@ -401,7 +443,7 @@ function flyToScope() {
   if (city) {
     const poly = cityLayers.get(city)
     if (poly) {
-      map.fitBounds(poly.getBounds(), { paddingTopLeft: [30, 74], paddingBottomRight: [168, 56], animate: true, duration: 0.7 })
+      map.fitBounds(poly.getBounds(), { paddingTopLeft: [30, 74], paddingBottomRight: [24, 56], animate: true, duration: 0.7 })
       return
     }
   }
@@ -413,7 +455,7 @@ function blurToProvince() {
   const layer = choropleth
   if (!map || !layer) return
   cancelIntro?.()
-  map.fitBounds(layer.getBounds(), { paddingTopLeft: [30, 74], paddingBottomRight: [168, 56], animate: true, duration: 0.7 })
+  map.fitBounds(layer.getBounds(), { paddingTopLeft: [30, 74], paddingBottomRight: [24, 56], animate: true, duration: 0.7 })
 }
 
 function buildBasinBase(fc: AdminCityFeatureCollection): L.LayerGroup {
@@ -499,86 +541,6 @@ function refreshScopeView() {
   rebuildMonitorLayers()
 }
 
-function countyIndex(city: string, base: number, county: string): number {
-  return Math.max(1, Math.round(base * jitter(`risk-${city}-${county}`, 0.16)))
-}
-
-function countyStyle(value: number): L.PathOptions {
-  return {
-    pane: 'sd-county',
-    fillColor: heatColor(value, minRisk.value, maxRisk.value),
-    fillOpacity: 0.78,
-    color: '#FFFFFF',
-    weight: 1.3,
-    opacity: 0.9,
-    dashArray: '4 3',
-  }
-}
-
-function countyTooltip(county: string, city: string, value: number): string {
-  const level = heatLevel(value, minRisk.value, maxRisk.value)
-  return `<div class="sd-tip">
-    <div class="sd-tip-name">${tv(county)}<span class="sd-tip-tag">${t('{city}市', { city })}</span></div>
-    <div class="sd-tip-row"><span>${t('灾害风险指数')}</span><b style="color:${heatColor(value, minRisk.value, maxRisk.value)}">${value}（${t(level)}）</b></div>
-    <div class="sd-tip-none">${t('县区粒度按市域风险指数分配（演示口径）')}</div>
-  </div>`
-}
-
-function clearCountyLayer() {
-  const map = mapInst.value
-  countyToken += 1
-  if (countyGroup && map) map.removeLayer(countyGroup)
-  countyGroup = null
-}
-
-async function syncCountyLayer() {
-  const map = mapInst.value
-  const city = scopeCity.value
-  if (!map || !city) { clearCountyLayer(); return }
-  const token = ++countyToken
-  let fc: CountyFeatureCollection
-  try {
-    fc = await loadCounties(city)
-  } catch (err) {
-    console.error(err)
-    return
-  }
-  if (token !== countyToken || !mapInst.value) return
-  if (countyGroup) mapInst.value.removeLayer(countyGroup)
-
-  const base = riskOf(city)?.index ?? minRisk.value
-  const values = new Map<string, number>()
-  fc.features.forEach((f) => {
-    values.set(f.properties.name, countyIndex(city, base, f.properties.name))
-  })
-
-  const options = {
-    pane: 'sd-county',
-    className: 'sd-grow',
-    keyboard: false,
-    style: (feature?: { properties?: { name?: string } }) => {
-      const name = String(feature?.properties?.name ?? '')
-      return countyStyle(values.get(name) ?? base)
-    },
-    onEachFeature: (feature: { properties?: { name?: string } }, featLayer: L.Layer) => {
-      const name = String(feature?.properties?.name ?? '')
-      const value = values.get(name) ?? base
-      featLayer.bindTooltip(countyTooltip(name, city, value), {
-        className: 'sd-tooltip', direction: 'top', offset: [0, -4], sticky: true,
-      })
-    },
-  } as unknown as L.GeoJSONOptions
-  const group = L.layerGroup()
-  L.geoJSON(fc as unknown as GeoJsonObject, options).addTo(group)
-  countyGroup = group
-  group.addTo(mapInst.value)
-}
-
-function scheduleCountyLayer() {
-  if (countyTimer) clearTimeout(countyTimer)
-  countyTimer = setTimeout(() => { void syncCountyLayer() }, 0)
-}
-
 function buildRiverLayer(map: L.Map): L.LayerGroup {
   const g = buildYellowRiverLayer()
   bindRiverZoomEmphasis(map, g)
@@ -595,15 +557,15 @@ async function setupBasinBase(map: L.Map) {
   basinFc = fc
 
   buildBasinBase(fc).addTo(map)
-  scheduleCountyLayer()
 
   map.setMaxBounds(national.bounds.pad(0.2))
   cancelIntro = playNationalIntro(map, {
     china: national.bounds,
     focus: choropleth!.getBounds(),
     paddingTopLeft: [24, 74],
-    paddingBottomRight: [168, 56],
+    paddingBottomRight: [24, 40],
     duration: 750,
+    zoomOffset: 0.1,
     onFinish: openDefaultLayers,
   })
 }
@@ -628,10 +590,14 @@ function levelColor(level: string): string {
 }
 
 function obsPopup(w: (typeof cityWeather)[number]): string {
-  const hits = weatherAlerts.filter((a) => a.city === w.city)
-  const alertText = hits.length
-    ? hits.map((a) => t('{type}预警（{level}）：{detail}', { type: a.type, level: a.level, detail: t(a.detailKey, a.detailVars) })).join('<br/>')
-    : t('未触发阈值')
+  const official = officialAlerts.filter((a) => a.city === w.city)
+  const threshold = weatherAlerts.filter((a) => a.city === w.city)
+  const alertLabel = official.length ? t('官方预警') : t('阈值预警')
+  const alertText = official.length
+    ? official.map((a) => `${a.title}（${shortTime(a.issuedAt)}）`).join('<br/>')
+    : threshold.length
+      ? threshold.map((a) => t('{type}预警（{level}）：{detail}', { type: a.type, level: a.level, detail: t(a.detailKey, a.detailVars) })).join('<br/>')
+      : t('未触发阈值')
   return `<div style="font-size:13px;max-width:250px;line-height:1.75">
     <b style="color:var(--map-title)">${t('气象实况 · {city}市', { city: w.city })}</b><br/>
     ${t(w.weather)} ${w.temp}℃ · ${t('湿度')} ${w.humidity}%<br/>
@@ -639,7 +605,7 @@ function obsPopup(w: (typeof cityWeather)[number]): string {
     ${t('实况降水')} ${w.precipitation}mm<br/>
     ${t('今日：')}${t(w.today.weather)} ${w.today.tempLow}~${w.today.tempHigh}℃ · ${t('降水')} ${w.today.precipitation}mm<br/>
     ${t('明日：')}${t(w.tomorrow.weather)} ${w.tomorrow.tempLow}~${w.tomorrow.tempHigh}℃<br/>
-    <span style="color:var(--map-title)">${t('阈值预警')}</span>：${alertText}<br/>
+    <span style="color:var(--map-title)">${alertLabel}</span>：${alertText}<br/>
     <span style="color:var(--map-label-name);font-size:11px">${t('观测')} ${shortTime(w.observedAt)} · Open-Meteo</span>
   </div>`
 }
@@ -658,30 +624,16 @@ function quakePopup(q: QuakeEvent): string {
   </div>`
 }
 
-function buildWaterLayer(): L.LayerGroup {
-  const waterLayer = L.layerGroup()
-  scopeWaterCities.value.forEach(city => {
-    const c = CITY_COORDS[city]
-    if (!c) return
-    const marker = L.circleMarker([c.lat, c.lng], {
-      className: 'sd-px-dot',
-      radius: 8, color: '#3A7BD5', fillColor: '#3A7BD5', fillOpacity: 0.7, weight: 1,
-    })
-    marker.on('mouseover', () => marker.bringToFront())
-    marker.addTo(waterLayer).bindPopup(`<b>${t('黄河水情 · {city}', { city })}</b><br/>${t('水位：{n} 米', { n: waterLevel.value })}`)
-  })
-  return waterLayer
-}
-
 function buildWeatherLayer(): L.LayerGroup {
   const weatherLayer = L.layerGroup()
   scopeWeather.value.forEach((w) => {
-    const alert = weatherAlerts.find((a) => a.city === w.city)
+    const alert = officialAlerts.find((a) => a.city === w.city)
+      ?? weatherAlerts.find((a) => a.city === w.city)
     const marker = L.circleMarker([w.lat, w.lng], {
       className: 'sd-px-dot',
-      radius: 7,
+      radius: 5,
       color: alert ? levelColor(alert.level) : '#FFFFFF',
-      weight: alert ? 2.6 : 1.2,
+      weight: alert ? 2.2 : 1.2,
       fillColor: weatherColor(w.weatherCode),
       fillOpacity: 0.78,
     })
@@ -696,7 +648,7 @@ function buildQuakeLayer(): L.LayerGroup {
   scopeQuakes.value.forEach((q) => {
     const marker = L.circleMarker([q.lat, q.lng], {
       className: 'sd-px-dot',
-      radius: Math.min(14, 4 + (q.magnitude - 3) * 3.4),
+      radius: Math.min(10, 3 + (q.magnitude - 3) * 2.4),
       color: q.insideShandong ? '#9B2C2C' : '#C08A6A',
       weight: 1.4,
       dashArray: q.insideShandong ? undefined : '3 3',
@@ -709,77 +661,11 @@ function buildQuakeLayer(): L.LayerGroup {
   return quakeLayer
 }
 
-function buildGeoLayer(): L.LayerGroup {
-  const geoLayer = L.layerGroup()
-  riskCities.value.forEach((city) => {
-    geoPointsOf(city).forEach((g) => {
-      const color = g.level === '中' ? '#D94F4F' : '#E8A838'
-      const marker = L.circleMarker([g.lat, g.lng], {
-        className: 'sd-px-dot',
-        radius: 9, color, fillColor: color, fillOpacity: 0.8, weight: 1,
-      })
-      marker.on('mouseover', () => marker.bringToFront())
-      marker.addTo(geoLayer).bindPopup(`<b>${t('地质灾害隐患点 · {city}', { city })}</b><br/>${t('风险等级：{level}', { level: g.level })}<br/>${t('演示数据')}`)
-    })
-  })
-  return geoLayer
-}
-
-function buildFlowLayer(): L.LayerGroup {
-  const flowLayer = L.layerGroup()
-  riskCities.value.forEach((city) => {
-    flowWarnsOf(city).forEach((f) => {
-      const c = FLOW_SPOT_COORDS[f.spot]
-        ?? mockHomeData.resourcePoints.find((p) => p.name === f.spot)
-      if (!c) return
-      const level = f.level
-      const radius = level === '橙色' ? 10 : 8
-      const color = level === '橙色' ? '#E07B39' : '#E8A838'
-      const marker = L.circleMarker([c.lat, c.lng], {
-        className: 'sd-px-dot',
-        radius, color, fillColor: color, fillOpacity: 0.7, weight: 1,
-      })
-      marker.on('mouseover', () => marker.bringToFront())
-      marker.addTo(flowLayer).bindPopup(`<b>${f.spot}</b><br/>${t('人流预警：{level}', { level })}<br/>${t('演示数据')}`)
-    })
-  })
-  return flowLayer
-}
-
-function buildVideoLayer(): L.LayerGroup {
-  const videoLayer = L.layerGroup()
-  const videoIcon = L.divIcon({
-    className: 'sd-video-pin',
-    html: `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-      <circle cx="12" cy="12" r="9.4" fill="#FFFFFF" stroke="#5BA3D9" stroke-width="1.5"/>
-      <rect x="6.4" y="8.6" width="7.6" height="6" rx="1.4" fill="#5BA3D9"/>
-      <path d="M14.6 10.9 18 9.2v4.6l-3.4-1.7Z" fill="#5BA3D9"/>
-    </svg>`,
-    iconSize: [20, 20],
-    iconAnchor: [10, 10],
-  })
-  riskCities.value.forEach((city) => {
-    const base = mockVideoPoints.filter((v) => nearestBasinCity(v.lat, v.lng) === city)
-    const pts: { lat: number; lng: number }[] = base.length
-      ? base
-      : synthPoints(city as ShandongCity, 2, 'video')
-    pts.forEach((v) => {
-      L.marker([v.lat, v.lng], { icon: videoIcon })
-        .addTo(videoLayer).bindPopup(`<b>${t('视频监控接入点 · {city}', { city })}</b><br/>${t('设备在线，可点击调阅')}`)
-    })
-  })
-  return videoLayer
-}
-
 function rebuildMonitorLayers() {
   const map = mapInst.value
   const builders: [LayerKey, () => L.LayerGroup][] = [
-    ['water', buildWaterLayer],
     ['weather', buildWeatherLayer],
     ['quake', buildQuakeLayer],
-    ['geo', buildGeoLayer],
-    ['flow', buildFlowLayer],
-    ['video', buildVideoLayer],
   ]
   builders.forEach(([key, build]) => {
     const old = layerGroups[key]
@@ -792,21 +678,15 @@ function rebuildMonitorLayers() {
 function onMapReady(map: L.Map) {
   mapInst.value = map
   map.createPane('sd-heat')
-  map.createPane('sd-county')
   ;(map.getPane('sd-heat') as HTMLElement).style.zIndex = '380'
-  ;(map.getPane('sd-county') as HTMLElement).style.zIndex = '390'
   ensureRiverPane(map, 420)
   bindCityLabelZoom(map)
   pickCity = createPressPicker<string>(map, (name) => onClickCity(name))
 
   layerGroups.river = buildRiverLayer(map)
 
-  layerGroups.water = buildWaterLayer()
   layerGroups.weather = buildWeatherLayer()
   layerGroups.quake = buildQuakeLayer()
-  layerGroups.geo = buildGeoLayer()
-  layerGroups.flow = buildFlowLayer()
-  layerGroups.video = buildVideoLayer()
 
   applyLayers()
   setupBasinBase(map).catch((err) => {
@@ -841,94 +721,37 @@ function levelTag(level: string): string {
 }
 
 const expandedWarn = ref('')
-function locateWarning(w: WeatherAlert) {
-  const c = weatherByCity.get(w.city)
+function locateWarning(w: { city: string }) {
   cancelIntro?.()
-  mapInst.value?.setView([c?.lat ?? 36.65, c?.lng ?? 117.12], 8)
+  const map = mapInst.value
+  if (!map) return
+  if (!w.city) {
+    map.setView([36.65, 117.12], 7)
+    return
+  }
+  const c = weatherByCity.get(w.city)
+  map.setView([c?.lat ?? 36.65, c?.lng ?? 117.12], 8)
 }
-
-const flowPredOption = computed<Record<string, unknown>>(() => ({
-  tooltip: { trigger: 'axis' },
-  grid: { left: 50, right: 16, top: 16, bottom: 24 },
-  xAxis: { type: 'category', data: mockPredictions.flow.map(p => p.date) },
-  yAxis: { type: 'value', name: t('人次') },
-  series: [{
-    type: 'line', smooth: true,
-    data: mockPredictions.flow.map(p => scaleNum(p.value, `pred-flow-${p.date}`)),
-    lineStyle: { color: themeAccent() }, itemStyle: { color: themeAccent() },
-    areaStyle: { color: themeAccentAlpha(0.15) },
-  }],
-}))
-
-const floodPredOption = computed<Record<string, unknown>>(() => ({
-  tooltip: { trigger: 'axis' },
-  grid: { left: 40, right: 16, top: 16, bottom: 24 },
-  xAxis: { type: 'category', data: mockPredictions.flood.map(p => p.date) },
-  yAxis: { type: 'value', name: t('米'), min: 40 },
-  series: [{
-    type: 'line', smooth: true,
-    data: mockPredictions.flood.map(p => Number((p.value * jitter(`flood-${p.date}`, 0.01)).toFixed(1))),
-    lineStyle: { color: '#3A7BD5' }, itemStyle: { color: '#3A7BD5' },
-  }],
-}))
-
-const capacitySpots = computed(() => {
-  const listed = mockPredictions.capacity.filter((c) => {
-    const city = spotCityOf(c.spot)
-    return city ? inScope(city) : false
-  })
-  if (listed.length) return listed
-  const city = scopeCity.value
-  if (!city) return mockPredictions.capacity
-  return mockHomeData.resourcePoints
-    .filter((p) => normCity(p.city) === city)
-    .sort((a, b) => b.flow - a.flow)
-    .slice(0, 3)
-    .map((p) => ({ spot: p.name, value: Math.round(p.flow / 400) }))
-})
-
-const capacityPredOption = computed<Record<string, unknown>>(() => ({
-  tooltip: { trigger: 'axis' },
-  grid: { left: 50, right: 16, top: 16, bottom: 30 },
-  xAxis: { type: 'category', data: capacitySpots.value.map(c => tv(c.spot)), axisLabel: { fontSize: 10 } },
-  yAxis: { type: 'value', max: 100 },
-  series: [{
-    type: 'bar',
-    data: capacitySpots.value.map(c => {
-      const v = scalePercent(c.value, `cap-${c.spot}`, 0.15)
-      return { value: v, itemStyle: { color: v >= 80 ? '#D94F4F' : v >= 60 ? '#E8A838' : '#00A052' } }
-    }),
-    barWidth: 16,
-  }],
-}))
 
 watch(scope, () => {
   refreshScopeView()
-  scheduleCountyLayer()
   flyToScope()
 })
 
 watch(locale, () => {
   mapInst.value?.closePopup()
   refreshScopeView()
-  scheduleCountyLayer()
 })
-
-const showModal = ref(false)
-function confirmNotify() {
-  showModal.value = false
-  alert(t('已向应急指挥中心发送通知（演示占位）'))
-}
 </script>
 
 <style scoped>
 .disaster-page {
   display: flex;
   gap: 14px;
-  height: calc(100vh - 56px - 32px);
+  height: calc(100vh - var(--topbar-height) - 32px);
 }
 .map-side {
-  flex: 0 0 70%;
+  flex: 0 0 66%;
   border: 1px solid var(--border-color);
   border-radius: 6px;
   overflow: hidden;
@@ -976,6 +799,48 @@ function confirmNotify() {
   margin-bottom: 6px;
   font-weight: 600;
 }
+.legend-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.legend-head-row .legend-title { margin-bottom: 0; }
+.layer-legend:not(.collapsed) .legend-head-row { margin-bottom: 6px; }
+.panel-toggle {
+  cursor: pointer;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 16px;
+  padding: 0 4px;
+  line-height: 1;
+  border: none;
+  background: transparent;
+  transition: color 0.2s ease;
+}
+.panel-toggle:hover { color: var(--text-gold); }
+.layer-legend.collapsed {
+  min-width: 0;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+.layer-legend.collapsed .legend-head-row { gap: 0; }
+.layer-legend.collapsed .panel-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--border-light);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: var(--shadow-card);
+  color: var(--text-gold);
+  font-size: 20px;
+}
 .legend-item {
   display: flex;
   align-items: center;
@@ -1010,6 +875,32 @@ function confirmNotify() {
   font-size: 12px;
   color: var(--text-gold);
   margin-bottom: 6px;
+}
+.basin-legend .legend-head-row .legend-head { margin-bottom: 0; }
+.basin-legend:not(.collapsed) .legend-head-row { margin-bottom: 6px; }
+.basin-legend.collapsed {
+  width: auto;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+.basin-legend.collapsed .legend-head-row { gap: 0; }
+.basin-legend.collapsed .panel-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--border-light);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  box-shadow: var(--shadow-card);
+  color: var(--text-gold);
+  font-size: 20px;
 }
 .legend-bar {
   height: 9px;
@@ -1093,11 +984,6 @@ function confirmNotify() {
   text-shadow: var(--map-label-strong-shadow);
 }
 
-:deep(.sd-video-pin) {
-  background: transparent;
-  border: none;
-}
-
 :deep(.leaflet-tooltip.sd-tooltip) {
   padding: 8px 10px;
   background: rgba(255, 255, 255, 0.96);
@@ -1163,26 +1049,26 @@ function confirmNotify() {
   font-weight: 600;
 }
 
-.water-row {
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-}
-.water-item { text-align: center; }
-.water-value {
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--text-gold);
-  font-family: 'DIN', 'Arial', sans-serif;
-}
-.water-value em { font-size: 12px; font-style: normal; color: var(--text-muted); }
-.water-label {
-  font-size: 12px;
-  color: var(--text-muted);
-  margin-top: 4px;
-}
-
 .warn-list { display: flex; flex-direction: column; gap: 8px; }
+.warn-source {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 2px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.warn-source-dot {
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--border-color);
+}
+.warn-source-dot.live {
+  background: #00A052;
+  box-shadow: 0 0 0 3px rgba(0, 160, 82, 0.12);
+}
 .warn-empty {
   background: var(--bg-secondary);
   border: 1px dashed var(--border-color);
@@ -1235,6 +1121,20 @@ function confirmNotify() {
   border-radius: 4px;
   line-height: 1.5;
 }
+.warn-origin {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border-color);
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.warn-link {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--color-gold);
+  text-decoration: underline;
+}
 .warn-expand {
   display: inline-flex;
   align-items: center;
@@ -1245,73 +1145,104 @@ function confirmNotify() {
 }
 .warn-expand:hover { color: var(--text-gold); }
 
-.notify-btn {
-  width: 100%;
-  padding: 10px;
-  font-size: 14px;
-}
-.notify-btn:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
 .card-title-note {
   font-size: 11px;
   font-weight: 400;
   color: var(--text-muted);
 }
-.card-note {
-  margin-top: 8px;
-  font-size: 11px;
-  line-height: 1.6;
-  color: var(--text-muted);
+
+.wx-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
 }
-.panel-note {
-  padding: 8px 10px;
-  background: rgba(var(--rgb-gold), 0.08);
-  border-left: 3px solid var(--color-gold);
-  border-radius: 4px;
+.wx-item {
+  min-width: 0;
+  padding: 6px 8px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+}
+.wx-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+.wx-city {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+.wx-temp {
+  font-family: 'DIN', 'Arial', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-gold);
+  white-space: nowrap;
+}
+.wx-desc,
+.wx-meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wx-desc {
+  margin-top: 2px;
   font-size: 11px;
-  line-height: 1.7;
   color: var(--text-secondary);
 }
-.data-note {
-  font-size: 11px;
-  line-height: 1.7;
+.wx-meta {
+  margin-top: 1px;
+  font-size: 10px;
   color: var(--text-muted);
+}
+.typhoon-status {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-muted);
+  white-space: nowrap;
 }
 
-.modal-mask {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.6);
+.quake-list {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 2000;
+  flex-direction: column;
+  gap: 7px;
 }
-.modal-box {
-  width: 360px;
-  background: var(--bg-card);
+.quake-item {
+  padding: 7px 9px;
+  background: var(--bg-secondary);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
-  padding: 20px;
+  border-radius: 6px;
 }
-.modal-title {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--text-gold);
-  margin-bottom: 12px;
-}
-.modal-body {
-  font-size: 13px;
-  color: var(--text-secondary);
-  line-height: 1.6;
-  margin-bottom: 16px;
-}
-.modal-actions {
+.quake-head {
   display: flex;
-  justify-content: flex-end;
-  gap: 10px;
+  align-items: baseline;
+  gap: 8px;
+}
+.quake-mag {
+  flex: 0 0 auto;
+  font-family: 'DIN', 'Arial', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-gold);
+}
+.quake-mag.strong { color: #D94F4F; }
+.quake-place,
+.quake-meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.quake-place {
+  font-size: 12px;
+  color: var(--text-primary);
+}
+.quake-meta {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--text-secondary);
 }
 </style>

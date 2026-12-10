@@ -29,7 +29,6 @@
     <div class="common-card">
       <div class="card-title">
         {{ t('账号矩阵 · {scope}', { scope: scopeLabel }) }}
-        <span class="card-subnote">{{ t('账号为省级 / 景区官方公开账号，粉丝与互动量按当前分析范围折算') }}</span>
       </div>
       <div v-for="group in groupedAccounts" :key="group.platform" class="platform-group">
         <div class="platform-label">
@@ -103,21 +102,6 @@
         </div>
       </div>
     </div>
-
-    <div class="common-card">
-      <div class="card-title">{{ t('品牌活动 · {scope}', { scope: scopeLabel }) }}</div>
-      <div class="event-grid">
-        <div v-for="ev in scopedEvents" :key="ev.name" class="event-card">
-          <div class="event-name">{{ tv(ev.name) }}</div>
-          <div class="event-metrics">
-            <div v-for="(val, key) in ev.data" :key="key" class="event-metric">
-              <div class="metric-value">{{ formatEventMetric(key as string, val) }}</div>
-              <div class="metric-label">{{ t(key as string) }}</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
   </div>
 </template>
 
@@ -129,10 +113,10 @@ import MapContainer from '../components/common/MapContainer.vue'
 import AppIcon from '../components/common/AppIcon.vue'
 import {
   mockAccounts, mockMarketingTopics, mockSpreadPath,
-  mockCityPromotion, mockBrandEvents,
+  mockCityPromotion,
 } from '../mock'
 import { CITY_CENTERS } from '../config/shandongRegions'
-import { scaleNum, scalePercent, scaleVal, scopeCity, scopeLabel } from '../config/scopeData'
+import { scaleNum, scalePercent, scopeCity, scopeLabel } from '../config/scopeData'
 import {
   CHINA_CENTER, CHINA_ZOOM, bindRiverZoomEmphasis, buildYellowRiverLayer, ensureRiverPane, playNationalIntro, setupNationalBase,
 } from '../config/chinaMap'
@@ -274,7 +258,7 @@ function drawPromo() {
     }).addTo(promoLayer!)
     const marker = L.circleMarker(latlng, {
       className: 'sd-px-dot',
-      radius: Math.max(7, item.effect / 2.6),
+      radius: Math.max(5, item.effect / 3.6),
       color: '#FFFFFF',
       weight: 1.5,
       fillColor: themeAccent(),
@@ -294,7 +278,7 @@ function drawPromo() {
 
   L.circleMarker(target, {
     className: 'sd-px-dot',
-    radius: 9, color: mapFocusColor(), weight: 2, fillColor: themeAccent(), fillOpacity: 0.95,
+    radius: 6.5, color: mapFocusColor(), weight: 2, fillColor: themeAccent(), fillOpacity: 0.95,
   })
     .bindTooltip(t('定向推广目的地 · {target}', { target: targetLabel.value }), { className: 'sd-tooltip', direction: 'top', offset: [0, -8] })
     .addTo(promoLayer!)
@@ -321,6 +305,7 @@ async function onPromoMapReady(map: L.Map) {
     paddingTopLeft: [24, 24],
     paddingBottomRight: [24, 40],
     duration: 750,
+    zoomOffset: 0.4,
   })
 }
 
@@ -343,24 +328,6 @@ const cityBarOption = computed<Record<string, unknown>>(() => ({
     barWidth: 18,
   }],
 }))
-
-const scopedEvents = computed(() =>
-  mockBrandEvents.map((ev) => ({
-    name: ev.name,
-    data: {
-      曝光量: scaleNum(ev.data.曝光量 ?? 0, `ev-exp-${ev.name}`),
-      互动量: scaleNum(ev.data.互动量 ?? 0, `ev-int-${ev.name}`),
-      转化率: scalePercent(ev.data.转化率 ?? 0, `ev-cvr-${ev.name}`, 0.15),
-      带动收入: scaleVal(ev.data.带动收入 ?? 0, `ev-inc-${ev.name}`, 0),
-    },
-  })),
-)
-
-function formatEventMetric(key: string, val: number): string {
-  if (key === '转化率') return val.toFixed(1) + '%'
-  if (key === '带动收入') return t('{n} 万元', { n: val.toLocaleString('zh-CN') })
-  return formatNum(val)
-}
 </script>
 
 <style scoped>
@@ -538,38 +505,4 @@ function formatEventMetric(key: string, val: number): string {
   font-weight: 600;
 }
 .promo-chart { flex: 1; }
-
-.event-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 12px;
-}
-.event-card {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
-  padding: 14px;
-}
-.event-name {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text-gold);
-  margin-bottom: 12px;
-}
-.event-metrics {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-}
-.metric-value {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--text-primary);
-  font-family: 'DIN', 'Arial', sans-serif;
-}
-.metric-label {
-  font-size: 12px;
-  color: var(--text-muted);
-  margin-top: 2px;
-}
 </style>

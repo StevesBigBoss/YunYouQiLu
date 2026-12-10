@@ -1,19 +1,5 @@
 ﻿<template>
   <div class="topic-list">
-    <div class="filter-info common-card">
-      <span class="info-label">{{ t('数据源：') }}</span>
-      <span class="tag tag-blue">{{ t('公开平台话题与评论') }}</span>
-      <span class="info-note">
-        {{ t('当前范围「{scope}」共 {n} 个话题、{comments} 条评论样本（{from} ~ {to}）；热度为平台公开互动量（B站播放量、抖音/微博点赞量，万），讨论量为评论/回复数合计，评论关联城市按文本或视频标题提及城市归档。', { scope: scopeLabel, n: topics.length, comments: comments.length, from: dateRange.from || '—', to: dateRange.to || '—' }) }}
-      </span>
-    </div>
-    <div class="filter-info common-card">
-      <span class="info-label">{{ t('采集说明：') }}</span>
-      <span class="info-note">
-        {{ t('每日更新 · 最近抓取 {date}；来源：哔哩哔哩公开搜索/评论、抖音公开视频评论样本、微博公开搜索帖子样本。', { date: fetchedAt }) }}
-      </span>
-    </div>
-
     <div class="common-card">
       <div class="card-title">
         <span>{{ t('热门话题榜（{n} 个）· {scope}', { n: sortedTopics.length, scope: scopeLabel }) }}</span>
@@ -115,21 +101,16 @@ import { scopeLabel } from '../../config/scopeData'
 import { t, locale } from '../../config/i18n'
 import {
   commentsOfTopic,
-  dateRangeOf,
   topicSentiment,
   useSocialOpinion,
 } from '../../config/scopeSocial'
-import { SOCIAL_DATA_META } from '../../mock/socialOpinion'
 import type { SocialComment, SocialPlatform } from '../../mock/socialOpinion'
 
 const { comments, topics } = useSocialOpinion()
-const fetchedAt = SOCIAL_DATA_META.fetchedAt ? SOCIAL_DATA_META.fetchedAt.slice(0, 10) : '—'
 
 type SortKey = 'heat' | 'posts'
 const sortKey = ref<SortKey>('heat')
 const expanded = ref<string | null>(null)
-
-const dateRange = computed(() => dateRangeOf(comments.value))
 
 const sortedTopics = computed(() => {
   const list = [...topics.value]

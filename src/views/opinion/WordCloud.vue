@@ -1,10 +1,7 @@
-﻿<template>
+<template>
   <div class="word-cloud-page">
     <div class="common-card">
       <div class="card-title">{{ t('评论高频词云 · {scope}', { scope: scopeLabel }) }}</div>
-      <div class="card-note">
-        {{ t('来自当前范围「{scope}」{n} 个话题下的 {comments} 条公开平台评论样本（{from} ~ {to}）；词语按本地旅游词表匹配，按评论条数统计。', { scope: scopeLabel, n: summary.topics, comments: summary.comments, from: dateRange.from || '—', to: dateRange.to || '—' }) }}
-      </div>
       <div class="cloud-wrap">
         <span
           v-for="(w, i) in sortedWords"
@@ -47,12 +44,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { scopeLabel } from '../../config/scopeData'
-import { dateRangeOf, useSocialOpinion } from '../../config/scopeSocial'
+import { useSocialOpinion } from '../../config/scopeSocial'
 import { themeColors } from '../../config/theme'
 import { t } from '../../config/i18n'
 
-const { summary, keywords, comments } = useSocialOpinion(50)
-const dateRange = computed(() => dateRangeOf(comments.value))
+const { summary, keywords } = useSocialOpinion(50)
 
 const sortedWords = computed(() => [...keywords.value].sort((a, b) => b.count - a.count))
 const maxCount = computed(() => sortedWords.value[0]?.count || 1)

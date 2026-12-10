@@ -1090,6 +1090,8 @@ export function hasTranslation(key: string): boolean {
 
 export function t(key: string, vars?: Record<string, string | number>): string {
   let text = lookup(localeState.current, key) ?? key
+  // 分析范围已由顶栏统一展示，标题类文案不再拼接“· {scope}”后缀（保留句中「{scope}」等用法）
+  text = text.replace(/\s*·\s*\{scope\}/g, '').replace(/\{scope\}\s*·\s*/g, '')
   if (vars) {
     for (const [name, value] of Object.entries(vars)) {
       const filled = typeof value === 'string' ? translateValue(value) : String(value)

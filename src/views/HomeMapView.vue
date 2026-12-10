@@ -1,11 +1,14 @@
 <template>
   <div class="home-page">
+    <!-- 滚轮每格 0.1 级；关闭缩放动画，保证连续滚轮逐格累计 -->
     <MapContainer
       :center="CHINA_CENTER"
       :zoom="CHINA_ZOOM"
       :min-zoom="3"
       :max-zoom="11"
-      :zoom-snap="0.25"
+      :zoom-snap="0.1"
+      :wheel-px-per-zoom-level="500"
+      :zoom-animation="false"
       :scroll-wheel-zoom="true"
       :base-map="false"
       :base-background="PLAIN_BACKGROUND"
@@ -17,10 +20,15 @@
 
       <div class="float-panel panel-tl" :class="{ collapsed: collapse.tl }">
         <div class="panel-head">
-          <span class="panel-title">{{ t('{year}年旅游概览', { year: TOURISM_STATS_YEAR }) }}</span>
-          <span class="panel-toggle" @click="collapse.tl = !collapse.tl">
+          <span v-show="!collapse.tl" class="panel-title">{{ t('旅游概览') }}</span>
+          <button
+            class="panel-toggle"
+            type="button"
+            :aria-label="collapse.tl ? t('展开') : t('收起')"
+            @click="collapse.tl = !collapse.tl"
+          >
             {{ collapse.tl ? '+' : '–' }}
-          </span>
+          </button>
         </div>
         <div v-show="!collapse.tl" class="panel-body">
           <div class="scope-line">{{ t('范围：') }}{{ scopeText }}</div>
@@ -40,9 +48,6 @@
               <span v-if="kpiRevenueYoy !== null"> · {{ t('同比') }} {{ formatPct(kpiRevenueYoy) }}</span>
             </div>
           </div>
-          <div class="scope-note" :title="`${TOURISM_STATS_URL} · ${TOURISM_STATS_FETCHED_AT}`">
-            {{ sourceNote }}
-          </div>
           <div v-if="currentCity" class="scope-note">
             {{ t('县区数值按市级总量折算（演示口径）') }}
           </div>
@@ -52,10 +57,15 @@
       <Transition name="panel-fade">
         <div v-if="layerPanelVisible" class="float-panel panel-tr" :class="{ collapsed: collapse.tr }">
           <div class="panel-head">
-            <span class="panel-title">{{ t('图层控制') }}</span>
-            <span class="panel-toggle" @click="collapse.tr = !collapse.tr">
+            <span v-show="!collapse.tr" class="panel-title">{{ t('图层控制') }}</span>
+            <button
+              class="panel-toggle"
+              type="button"
+              :aria-label="collapse.tr ? t('展开') : t('收起')"
+              @click="collapse.tr = !collapse.tr"
+            >
               {{ collapse.tr ? '+' : '–' }}
-            </span>
+            </button>
           </div>
           <div v-show="!collapse.tr" class="panel-body">
           <label class="layer-item">
@@ -86,61 +96,65 @@
             <input type="checkbox" v-model="layers.county" />
             <span class="dot" style="background:var(--map-nodata-border)"></span>{{ t('县市分界线') }}
           </label>
-          <div class="layer-note">
-            {{ t('舆情 = 公开报道按市提及量（{n} 条，{time} 抓取）；', { n: newsTotal, time: shortTime(dataFetchedAt.news) }) }}
-            {{ t('灾害 = USGS {since} 年以来 M≥{magnitude} 地震 {n} 条，其中 {inside} 条震中在山东境内及邻域。', { since: quakeSince.slice(0, 4), magnitude: quakeMinMagnitude, n: quakeEvents.length, inside: quakeInsideCount }) }}
-          </div>
-          <div v-if="currentCity" class="layer-note">
-            {{ t('资源点、保护区随所选城市过滤；县界 © 阿里云 DataV.GeoAtlas。') }}
-          </div>
-          <div class="layer-note">
-            {{ t('各市市区锚点常显：普通城市白底蓝环，省会济南加大加亮。') }}
-          </div>
-          <div class="layer-note">
-            {{ t('黄河干流画整条黄河（源头 → 入海口），虚线常流；放大后山东段比省外段更亮。') }}
-          </div>
           </div>
         </div>
       </Transition>
 
-      <div class="heat-legend">
-        <div class="legend-head">{{ legendHead }}</div>
-        <div class="legend-bar" :style="{ background: legendGradient }"></div>
-        <div class="legend-axis">
-          <span>{{ heatMin.toFixed(1) }}</span>
-          <span class="legend-hint">{{ t('低') }} <AppIcon name="arrow-right" :size="11" /> {{ t('高') }}</span>
-          <span>{{ heatMax.toFixed(1) }}（{{ tv(legendMaxName) }}）</span>
+      <div class="heat-legend" :class="{ collapsed: collapse.bl }">
+        <div class="legend-head-row">
+          <div v-show="!collapse.bl" class="legend-head">{{ legendHead }}</div>
+          <button
+            class="panel-toggle"
+            type="button"
+            :aria-label="collapse.bl ? t('展开') : t('收起')"
+            @click="collapse.bl = !collapse.bl"
+          >
+            {{ collapse.bl ? '+' : '–' }}
+          </button>
         </div>
-        <div class="legend-foot">
-          <template v-if="currentCity">
-            <span class="legend-swatch heat"></span>{{ t('县区') }}
-            <span class="legend-swatch county"></span>{{ t('县市分界线') }}
-            <span class="legend-swatch river"></span>{{ t('黄河干流（山东段）') }}
-            <span class="legend-swatch anchor"></span>{{ t('市区锚点') }}
-            <span class="legend-swatch anchor-cap"></span>{{ t('省会济南') }}
-          </template>
-          <template v-else>
-            <span class="legend-swatch heat"></span>{{ scope === 'river' ? t('沿黄九市') : t('全省16市') }}
-            <span class="legend-swatch no-data"></span>{{ scope === 'river' ? t('非沿黄城市') : t('其他省份（非聚焦）') }}
-            <span class="legend-swatch river"></span>{{ t('黄河干流（山东段）') }}
-            <span class="legend-swatch river-outer"></span>{{ t('黄河干流（省外段）') }}
-            <span class="legend-swatch anchor"></span>{{ t('市区锚点') }}
-            <span class="legend-swatch anchor-cap"></span>{{ t('省会济南') }}
-          </template>
-        </div>
-        <div v-if="currentCity" class="legend-source">
-          {{ t('县界 © 阿里云 DataV.GeoAtlas · 黄河干流为示意走向') }}
-        </div>
+        <template v-if="!collapse.bl">
+          <div class="legend-bar" :style="{ background: legendGradient }"></div>
+          <div class="legend-axis">
+            <span>{{ heatMin.toFixed(1) }}</span>
+            <span class="legend-hint">{{ t('低') }} <AppIcon name="arrow-right" :size="11" /> {{ t('高') }}</span>
+            <span>{{ heatMax.toFixed(1) }}（{{ tv(legendMaxName) }}）</span>
+          </div>
+          <div class="legend-foot">
+            <template v-if="currentCity">
+              <span class="legend-swatch heat"></span>{{ t('县区') }}
+              <span class="legend-swatch county"></span>{{ t('县市分界线') }}
+              <span class="legend-swatch river"></span>{{ t('黄河干流（山东段）') }}
+              <span class="legend-swatch anchor"></span>{{ t('市区锚点') }}
+              <span class="legend-swatch anchor-cap"></span>{{ t('省会济南') }}
+            </template>
+            <template v-else>
+              <span class="legend-swatch heat"></span>{{ scope === 'river' ? t('沿黄九市') : t('全省16市') }}
+              <span class="legend-swatch no-data"></span>{{ scope === 'river' ? t('非沿黄城市') : t('其他省份（非聚焦）') }}
+              <span class="legend-swatch river"></span>{{ t('黄河干流（山东段）') }}
+              <span class="legend-swatch river-outer"></span>{{ t('黄河干流（省外段）') }}
+              <span class="legend-swatch anchor"></span>{{ t('市区锚点') }}
+              <span class="legend-swatch anchor-cap"></span>{{ t('省会济南') }}
+            </template>
+          </div>
+          <div v-if="currentCity" class="legend-source">
+            {{ t('县界 © 阿里云 DataV.GeoAtlas · 黄河干流为示意走向') }}
+          </div>
+        </template>
       </div>
 
       <div class="float-panel panel-br chart-panel" :class="{ collapsed: collapse.br }">
         <div class="panel-head">
-          <span class="panel-title">{{ trendChartTitle }}</span>
-          <span class="panel-toggle" @click="collapse.br = !collapse.br">
+          <span v-show="!collapse.br" class="panel-title">{{ trendChartTitle }}</span>
+          <button
+            class="panel-toggle"
+            type="button"
+            :aria-label="collapse.br ? t('展开') : t('收起')"
+            @click="collapse.br = !collapse.br"
+          >
             {{ collapse.br ? '+' : '–' }}
-          </span>
+          </button>
         </div>
-        <div v-show="!collapse.br" class="chart-panel-body">
+        <div v-if="!collapse.br" class="chart-panel-body">
           <div ref="trendChartEl" class="trend-chart"></div>
         </div>
       </div>
@@ -159,12 +173,10 @@ import AppIcon from '../components/common/AppIcon.vue'
 import { iconSvg } from '../config/icons'
 import { mockHomeData, mockReserves, mockYellowRiverCourse, mockYellowRiverFullCourse } from '../mock'
 import {
-  CITY_TOURISM_STATS, CITY_TOURISM_TREND, TOURISM_STATS_FETCHED_AT, TOURISM_STATS_SOURCE,
-  TOURISM_STATS_URL, TOURISM_STATS_YEAR, TOURISM_TREND_YEARS,
+  CITY_TOURISM_STATS, CITY_TOURISM_TREND, TOURISM_STATS_YEAR, TOURISM_TREND_YEARS,
 } from '../data/tourismStats'
 import {
-  dataFetchedAt, newsByCity, newsCityMax, newsNoCityCount, newsTotal, quakeEvents, quakeInsideCount,
-  quakeMinMagnitude, quakeSince, shortTime,
+  dataFetchedAt, newsByCity, newsCityMax, newsNoCityCount, newsTotal, quakeEvents, shortTime,
 } from '../api/crawled'
 import { NO_DATA_BORDER, NO_DATA_COLOR, heatColor, heatGradient, heatLevel } from '../config/heatScale'
 import { isDeepColor, mapFocusColor } from '../config/mapPalette'
@@ -187,7 +199,7 @@ import type { AdminCityFeatureCollection, ResourcePoint } from '../types'
 
 const router = useRouter()
 
-const collapse = reactive({ tl: false, tr: false, br: false })
+const collapse = reactive({ tl: true, tr: true, br: true, bl: true })
 
 const layerPanelVisible = ref(false)
 
@@ -205,7 +217,6 @@ function openDefaultLayers() {
   layers.heat = true
   layers.river = true
   layers.resource = true
-  layers.county = true
 }
 
 const STATUS_COLOR: Record<ResourcePoint['status'], string> = {
@@ -307,19 +318,10 @@ const kpiRevenueYoy = computed(() =>
   currentCity.value ? (currentStat.value?.revenueYoy ?? null) : scopeYoy('revenue'),
 )
 const kpiVisitorsLabel = computed(() =>
-  currentCity.value
-    ? t('{year}年全市国内游客', { year: TOURISM_STATS_YEAR })
-    : t('{year}年国内游客（分市合计）', { year: TOURISM_STATS_YEAR }),
+  currentCity.value ? t('全市国内游客') : t('国内游客（分市合计）'),
 )
 const kpiRevenueLabel = computed(() =>
-  currentCity.value
-    ? t('{year}年全市国内旅游收入', { year: TOURISM_STATS_YEAR })
-    : t('{year}年国内旅游收入', { year: TOURISM_STATS_YEAR }),
-)
-const sourceNote = computed(() =>
-  currentCity.value
-    ? t('数据来源：{source}（{year}年）', { source: TOURISM_STATS_SOURCE, year: TOURISM_STATS_YEAR })
-    : t('数据来源：{source}（{year}年），分市合计与全省总计口径不同', { source: TOURISM_STATS_SOURCE, year: TOURISM_STATS_YEAR }),
+  currentCity.value ? t('全市国内旅游收入') : t('国内旅游收入'),
 )
 
 function formatPct(value: number | null): string {
@@ -334,13 +336,7 @@ const scopeText = computed(() => {
   return t('全省 16 市')
 })
 
-const headlineTitle = computed(() => {
-  const c = currentCity.value
-  const year = TOURISM_STATS_YEAR
-  if (c) return `${t('{city}市', { city: c })} ${t('{year}年旅游概览', { year })}`
-  if (scope.value === 'river') return `${t('沿黄九市')} ${t('{year}年旅游概览', { year })}`
-  return `${t('全省16市')} ${t('{year}年旅游概览', { year })}`
-})
+const headlineTitle = computed(() => t('沿黄九市旅游概览'))
 
 const heatMin = computed(() => (scopeRows.value.length ? Math.min(...scopeRows.value.map((r) => r.visitors)) : 0))
 const heatMax = computed(() => (scopeRows.value.length ? Math.max(...scopeRows.value.map((r) => r.visitors)) : 1))
@@ -356,10 +352,9 @@ function joinPhrase(left: string, right: string): string {
 }
 
 const legendHead = computed(() => {
-  const year = TOURISM_STATS_YEAR
-  if (currentCity.value) return joinPhrase(t('县区'), t('{year}年国内游客（万人次，折算）', { year }))
+  if (currentCity.value) return joinPhrase(t('县区'), t('国内游客（万人次，折算）'))
   const scopeName = scope.value === 'river' ? t('沿黄九市') : t('全省16市')
-  return joinPhrase(scopeName, t('{year}年国内游客（万人次）', { year }))
+  return joinPhrase(scopeName, t('国内游客（万人次）'))
 })
 const legendGradient = heatGradient()
 const scopeSet = computed(() => new Set(scopeCities(scope.value) as string[]))
@@ -411,7 +406,7 @@ const trendYearLabels = trendYears.map((year) => String(year))
 const trendChartTitle = computed(() => {
   const c = currentCity.value
   const scopeName = c ? t('{city}市', { city: c }) : t(scope.value === 'river' ? '沿黄九市' : '全省16市')
-  return joinPhrase(scopeName, t('2018–2024年国内游客趋势'))
+  return joinPhrase(scopeName, t('国内游客趋势'))
 })
 
 function trendSeriesOf(city: string): (number | null)[] {
@@ -488,7 +483,7 @@ let trendChart: echarts.ECharts | null = null
 
 function initTrendChart() {
   if (!trendChartEl.value || trendChart) return
-  trendChart = echarts.init(trendChartEl.value, CHART_THEME_NAME)
+  trendChart = echarts.init(trendChartEl.value, CHART_THEME_NAME, { renderer: 'svg' })
   trendChart.setOption(trendChartOption.value)
 }
 
@@ -501,7 +496,15 @@ watch(trendChartOption, (option) => {
 })
 
 watch(() => collapse.br, (collapsed) => {
-  if (!collapsed) nextTick(() => resizeTrendChart())
+  if (collapsed) {
+    trendChart?.dispose()
+    trendChart = null
+    return
+  }
+  nextTick(() => {
+    initTrendChart()
+    resizeTrendChart()
+  })
 })
 
 function scopeResourcePoints(): ResourcePoint[] {
@@ -514,7 +517,7 @@ function buildResourceLayer(): L.LayerGroup {
   scopeResourcePoints().forEach((p) => {
     const marker = L.circleMarker([p.lat, p.lng], {
       className: 'sd-px-dot',
-      radius: 8,
+      radius: 5.5,
       fillColor: STATUS_COLOR[p.status],
       color: '#FFFFFF',
       weight: 1.5,
@@ -571,7 +574,7 @@ function buildNatureLayer(): L.LayerGroup {
       : [r.lat, r.lng]
     const pin = L.circleMarker(latlng, {
       className: 'sd-px-dot',
-      radius: 6,
+      radius: 4.2,
       fillColor: accent,
       color: '#FFFFFF',
       weight: 1.5,
@@ -593,7 +596,7 @@ function buildOpinionLayer(): L.LayerGroup {
     const more = c.count > 3 ? `<div class="sd-tip-none">${t('…共 {n} 条', { n: c.count })}</div>` : ''
     L.circleMarker([c.lat, c.lng], {
       className: 'sd-px-dot',
-      radius: 6 + ratio * 12,
+      radius: 4 + ratio * 9,
       fillColor: '#4A7FBF',
       color: '#FFFFFF',
       weight: 1.2,
@@ -613,7 +616,7 @@ function buildDisasterLayer(): L.LayerGroup {
   quakeEvents.forEach((q) => {
     L.circleMarker([q.lat, q.lng], {
       className: 'sd-px-dot',
-      radius: Math.min(15, 4 + (q.magnitude - 3) * 3.6),
+      radius: Math.min(11, 3 + (q.magnitude - 3) * 2.6),
       fillColor: '#C24B43',
       color: '#FFFFFF',
       weight: 1.2,
@@ -636,7 +639,7 @@ function cityStyle(name: string, heatOn: boolean): L.PathOptions {
     return { fillColor: NO_DATA_COLOR(), fillOpacity: 0.5, color: NO_DATA_BORDER(), weight: 1, opacity: 0.75 }
   }
   const item = tourismMap.get(short)
-  if (currentCity.value || !heatOn || !item) {
+  if ((currentCity.value && short !== currentCity.value) || !heatOn || !item) {
     return { fillColor: NO_DATA_COLOR(), fillOpacity: 0.9, color: NO_DATA_BORDER(), weight: 1, opacity: 1 }
   }
   return {
@@ -688,7 +691,7 @@ function cityTooltip(name: string): string {
   }
   return `<div class="sd-tip">
     <div class="sd-tip-name">${tv(name)}${tag}</div>
-    <div class="sd-tip-row"><span>${t('{year}年国内游客', { year: TOURISM_STATS_YEAR })}</span>${visitors}</div>
+    <div class="sd-tip-row"><span>${t('国内游客')}</span>${visitors}</div>
     ${rows}
     <div class="sd-tip-row"><span>${t('游客量等级')}</span><b>${t(heatLevel(item.visitors, heatMin.value, heatMax.value))}</b></div>
     <div class="sd-tip-row"><span>${t('全省排名')}</span><b>${t('第 {rank} / {total} 位', { rank: tourismRank.get(short) ?? '', total: cityTourism.length })}</b></div>
@@ -799,7 +802,7 @@ function buildCityAnchors(): L.LayerGroup {
       L.circleMarker([c.lat, c.lng], {
         pane: 'sd-anchor',
         className: 'sd-anchor-dot sd-anchor-cap sd-px-dot',
-        radius: 11,
+        radius: 8,
         stroke: false,
         fillColor: '#1B5E96',
         fillOpacity: 0.18,
@@ -808,7 +811,7 @@ function buildCityAnchors(): L.LayerGroup {
       L.circleMarker([c.lat, c.lng], {
         pane: 'sd-anchor',
         className: 'sd-anchor-dot sd-anchor-cap sd-px-dot',
-        radius: 6.2,
+        radius: 4.6,
         color: '#FFFFFF',
         weight: 2,
         fillColor: '#1B5E96',
@@ -820,7 +823,7 @@ function buildCityAnchors(): L.LayerGroup {
     L.circleMarker([c.lat, c.lng], {
       pane: 'sd-anchor',
       className: 'sd-anchor-dot sd-px-dot',
-      radius: 4.2,
+      radius: 3,
       color: '#2E6FA8',
       weight: 1.8,
       opacity: 0.95,
@@ -1167,8 +1170,8 @@ async function ensureCityGeo(city: ShandongCity): Promise<void> {
 }
 
 const VIEW_PADDING = {
-  paddingTopLeft: [240, 96] as [number, number],
-  paddingBottomRight: [260, 140] as [number, number],
+  paddingTopLeft: [60, 60] as [number, number],
+  paddingBottomRight: [260, 64] as [number, number],
 }
 
 function scopeBounds(): L.LatLngBounds | null {
@@ -1262,6 +1265,7 @@ async function applyScope(next: ScopeId) {
     if (isCityScope(next)) {
       await ensureCityGeo(next)
       if (scope.value !== next) return
+      layers.county = true
     } else {
       countyRows.value = []
     }
@@ -1420,6 +1424,12 @@ onBeforeUnmount(() => {
   background: var(--bg-primary);
 }
 
+/* 缩放控件避开右下角的图层面板按钮，四个角只保留“+” */
+.home-page :deep(.leaflet-bottom.leaflet-right) {
+  bottom: calc(50% + 16px);
+  transform: translateY(50%);
+}
+
 .map-headline {
   position: absolute;
   top: 18px;
@@ -1452,10 +1462,25 @@ onBeforeUnmount(() => {
   backdrop-filter: blur(6px);
   box-shadow: var(--shadow-card);
 }
+.heat-legend.collapsed {
+  width: auto;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+.legend-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.heat-legend.collapsed .legend-head-row { margin-bottom: 0; }
 .legend-head {
   font-size: 12px;
   color: var(--text-gold);
-  margin-bottom: 8px;
 }
 .legend-bar {
   height: 10px;
@@ -1756,11 +1781,49 @@ onBeforeUnmount(() => {
 .panel-toggle {
   cursor: pointer;
   color: var(--text-muted);
+  font-family: inherit;
   font-size: 16px;
   padding: 0 4px;
   line-height: 1;
+  border: none;
+  background: transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
 .panel-toggle:hover { color: var(--text-gold); }
+
+.float-panel.collapsed {
+  width: auto;
+  min-width: 0;
+  max-width: none;
+  border-color: transparent;
+  background: transparent;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+.float-panel.collapsed .panel-head {
+  padding: 0;
+  border-bottom: none;
+}
+.float-panel.collapsed .panel-toggle,
+.heat-legend.collapsed .panel-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--border-light);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  box-shadow: var(--shadow-card);
+  color: var(--text-gold);
+  font-size: 20px;
+}
+.float-panel.collapsed .panel-toggle:hover,
+.heat-legend.collapsed .panel-toggle:hover {
+  border-color: var(--color-gold);
+}
 
 .panel-body { padding: 12px; }
 
@@ -1794,15 +1857,6 @@ onBeforeUnmount(() => {
   cursor: pointer;
 }
 .layer-item input { accent-color: var(--color-gold); }
-.layer-note {
-  margin-top: 8px;
-  padding-top: 8px;
-  border-top: 1px solid var(--border-color);
-  max-width: 210px;
-  font-size: 11px;
-  line-height: 1.7;
-  color: var(--text-muted);
-}
 .dot {
   width: 8px; height: 8px; border-radius: 50%;
   display: inline-block;

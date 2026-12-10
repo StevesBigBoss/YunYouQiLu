@@ -302,11 +302,6 @@ export interface CityPromotion {
   effect: number
 }
 
-export interface BrandEvent {
-  name: string
-  data: Record<string, number>
-}
-
 export interface WaterInfo {
   level: number
   flow: number

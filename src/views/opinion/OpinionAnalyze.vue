@@ -15,9 +15,6 @@
 
     <div class="common-card">
       <div class="card-title">{{ t('各平台评论分布 · {scope}', { scope: scopeLabel }) }}</div>
-      <div class="card-note">
-        {{ t('统计全部 {n} 个话题下的 {comments} 条评论样本；平台分布与情感构成随上方平台、情感筛选联动。', { n: summary.topics, comments: summary.comments }) }}
-      </div>
       <table class="common-table">
         <thead>
           <tr>
@@ -44,26 +41,6 @@
         </tbody>
       </table>
     </div>
-
-    <div class="common-card">
-      <div class="card-title">{{ t('高赞评论样本 · {scope}', { scope: scopeLabel }) }}</div>
-      <div class="card-note">{{ t('按点赞数排序，展示全部话题下的代表性公开评论。') }}</div>
-      <div class="hot-comments">
-        <div v-for="c in hotComments" :key="c.id" class="hot-comment">
-          <div class="hot-meta">
-            <span class="tag" :class="platformTag(c.platform)">{{ t(c.platform) }}</span>
-            <span class="hot-city">{{ t('{city}市', { city: c.city }) }}</span>
-            <span class="tag" :class="sentTag(c.sentiment)">{{ sentLabel(c.sentiment) }}</span>
-            <span class="hot-likes">♥ {{ c.likes.toLocaleString() }}</span>
-          </div>
-          <div class="hot-text">{{ c.content }}</div>
-          <div class="hot-keywords">
-            <span v-for="k in c.keywords" :key="k" class="keyword-tag">{{ k }}</span>
-          </div>
-        </div>
-        <div v-if="!hotComments.length" class="empty-tip">{{ t('当前筛选条件下暂无评论') }}</div>
-      </div>
-    </div>
   </div>
 </template>
 
@@ -74,9 +51,9 @@ import { scopeLabel } from '../../config/scopeData'
 import { useSocialOpinion } from '../../config/scopeSocial'
 import { themeLegend, themeTitle } from '../../config/theme'
 import { t } from '../../config/i18n'
-import type { SocialComment, SocialPlatform } from '../../mock/socialOpinion'
+import type { SocialPlatform } from '../../mock/socialOpinion'
 
-const { summary, byPlatform, warning, hotComments } = useSocialOpinion()
+const { summary, byPlatform, warning } = useSocialOpinion()
 
 const maxPlatformCount = computed(() => Math.max(...byPlatform.value.map((r) => r.count), 1))
 
@@ -151,13 +128,6 @@ function platformTag(platform: SocialPlatform): string {
   }
   return map[platform]
 }
-
-function sentLabel(s: SocialComment['sentiment']): string {
-  return s === 'positive' ? t('正面') : s === 'negative' ? t('负面') : t('中性')
-}
-function sentTag(s: SocialComment['sentiment']): string {
-  return s === 'positive' ? 'tag-green' : s === 'negative' ? 'tag-red' : 'tag-blue'
-}
 </script>
 
 <style scoped>
@@ -222,56 +192,5 @@ function sentTag(s: SocialComment['sentiment']): string {
   transform: translateY(-50%);
   font-size: 12px;
   color: var(--text-primary);
-}
-.hot-comments {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-.hot-comment {
-  padding: 10px 12px;
-  border-radius: 4px;
-  background: var(--bg-secondary);
-}
-.hot-meta {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 5px;
-}
-.hot-city {
-  font-size: 11px;
-  color: var(--text-secondary);
-}
-.hot-likes {
-  margin-left: auto;
-  font-size: 11px;
-  color: var(--text-muted);
-  font-family: 'DIN', 'Arial', sans-serif;
-}
-.hot-text {
-  font-size: 13px;
-  line-height: 1.6;
-  color: var(--text-primary);
-}
-.hot-keywords {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  margin-top: 6px;
-}
-.keyword-tag {
-  font-size: 10px;
-  color: var(--text-gold);
-  background: rgba(var(--rgb-gold), 0.1);
-  border-radius: 3px;
-  padding: 1px 5px;
-}
-.empty-tip {
-  grid-column: 1 / -1;
-  padding: 20px;
-  text-align: center;
-  font-size: 13px;
-  color: var(--text-muted);
 }
 </style>

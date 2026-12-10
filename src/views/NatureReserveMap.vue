@@ -8,6 +8,8 @@
         :legend-title="t('各市自然保护区数量（处）')"
         :headline-title="t('自然保护区地图 · {scope}', { scope: scopeLabel })"
         :point-groups="natureGroups"
+        :zoom-offset="0.55"
+        instant-intro
         @select="onSelectCity"
         @point-select="onPointSelect"
       >
@@ -133,19 +135,6 @@
           </table>
         </div>
 
-        <div class="common-card">
-          <div class="card-title">
-            {{ t('人类活动干扰点位 · {scope}', { scope: scopeLabel }) }}
-            <span class="tag tag-red">{{ t('与灾难监控联动') }}</span>
-          </div>
-          <div v-for="c in conflictRows" :key="c.id" class="conflict-item">
-            <div class="conflict-name"><AppIcon name="warn" :size="13" /> {{ tv(c.name) }}</div>
-            <div class="conflict-reason">{{ tv(c.reason) }}</div>
-          </div>
-          <div v-if="!conflictRows.length" class="monitor-empty">{{ t('当前范围内没有生态红线冲突点位') }}</div>
-        </div>
-
-        <ImageGallery page="nature" :title="t('保护区实景图集')" />
       </div>
     </div>
   </div>
@@ -155,10 +144,9 @@
 import { computed, ref, watch } from 'vue'
 import CityChoropleth from '../components/common/CityChoropleth.vue'
 import ChartCard from '../components/common/ChartCard.vue'
-import ImageGallery from '../components/common/ImageGallery.vue'
 import AppIcon from '../components/common/AppIcon.vue'
 import {
-  mockReserves, mockSpeciesPoints, mockConflictList, mockReserveCityStats, mockResourceList,
+  mockReserves, mockSpeciesPoints, mockReserveCityStats,
 } from '../mock'
 import { PROTECTED_ANIMALS, type ProtectedAnimal } from '../mock/animalImages'
 import { themeColors, themeTitle } from '../config/theme'
@@ -249,13 +237,6 @@ const speciesRows = computed<SpeciesPoint[]>(() => {
     lat: 0,
   }))
 })
-
-const conflictRows = computed(() =>
-  mockConflictList.filter((c) => {
-    const res = mockResourceList.find((r) => r.name === c.name || r.id === c.id)
-    return res ? inScope(res.city) : true
-  }),
-)
 
 function shortCity(name: string): string {
   return name.replace(/市$/, '')
@@ -349,7 +330,7 @@ function onSelectCity(city: string) {
 <style scoped>
 .nature-page {
   display: flex;
-  height: calc(100vh - 56px - 32px);
+  height: calc(100vh - var(--topbar-height) - 32px);
   gap: 12px;
 }
 .map-side {

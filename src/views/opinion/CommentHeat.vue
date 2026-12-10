@@ -29,12 +29,6 @@
         <ChartCard :title="t('各平台评论量（按情感构成）· {scope}', { scope: scopeLabel })" :option="platformBarOption" height="480px" />
       </div>
     </div>
-
-    <div class="data-note">
-      {{ t('着色口径：按评论关联城市归集（评论文本/视频标题提及城市，否则按话题归属城市），当前范围「{scope}」共 {n} 条评论样本，来自 {topics} 个话题（{from} ~ {to}）。', { scope: scopeLabel, n: summary.comments, topics: summary.topics, from: dateRange.from || '—', to: dateRange.to || '—' }) }}
-      {{ t('评论样本随平台、情感筛选联动；地图颜色只反映样本分布，不代表平台全量互动。') }}
-      {{ t('数据为哔哩哔哩、抖音、微博公开评论/帖子样本；区县热力按市级评论量分配，仅作演示。') }}
-    </div>
   </div>
 </template>
 
@@ -44,7 +38,7 @@ import L from 'leaflet'
 import type { GeoJsonObject } from 'geojson'
 import ChartCard from '../../components/common/ChartCard.vue'
 import MapContainer from '../../components/common/MapContainer.vue'
-import { dateRangeOf, useSocialOpinion } from '../../config/scopeSocial'
+import { useSocialOpinion } from '../../config/scopeSocial'
 import { inScope, jitter, scope, scopeCity, scopeLabel } from '../../config/scopeData'
 import { scopeCities, switchScopeToCity } from '../../config/cityScope'
 import {
@@ -60,8 +54,7 @@ import { themeAccent, themeLegend } from '../../config/theme'
 import { t, tv, locale } from '../../config/i18n'
 import shandongGeoJson from '../../mock/shandong_cities.json'
 
-const { summary, byCity, byPlatform, comments } = useSocialOpinion()
-const dateRange = computed(() => dateRangeOf(comments.value))
+const { summary, byCity, byPlatform } = useSocialOpinion()
 
 const PLAIN_BACKGROUND = 'var(--map-bg, radial-gradient(ellipse at 50% 42%, #FCFEFC 0%, #F1F6F1 46%, #E3EBE4 100%))'
 
@@ -84,11 +77,6 @@ function heatColor(value: number): string {
 const cityValueMap = computed(() => {
   const m = new Map<string, number>()
   byCity.value.forEach((c) => { if (c.count > 0) m.set(c.city, c.count) })
-  return m
-})
-const cityComments = computed(() => {
-  const m = new Map<string, string[]>()
-  byCity.value.forEach((c) => { if (c.count > 0) m.set(c.city, c.comments) })
   return m
 })
 
@@ -127,17 +115,11 @@ function cityPopup(name: string, v: number | undefined): string {
   }
   if (v === undefined) {
     return `<div style="font-size:13px"><b style="color:var(--text-gold)">${tv(name)}</b><br/>
-      ${t('当前筛选下暂无该市评论')}<br/><span style="color:#8C8C8C;font-size:11px">${t('单击该市：切换分析范围')}</span></div>`
+      ${t('当前筛选下暂无该市评论')}</div>`
   }
-  const list = (cityComments.value.get(name) ?? []).slice(0, 3)
-    .map((content) => `<div style="margin-top:3px;line-height:1.5;color:#5A5A5A">· ${content}</div>`)
-    .join('')
-  const more = v > 3 ? `<div style="margin-top:3px;color:#8C8C8C">${t('…共 {n} 条', { n: v })}</div>` : ''
-  return `<div style="font-size:13px;max-width:240px">
+  return `<div style="font-size:13px">
     <b style="color:var(--text-gold)">${tv(name)}</b><br/>
     ${t('评论样本：')}<span style="font-weight:700">${v}</span> ${t('条')}
-    ${list}${more}
-    <div style="margin-top:3px;color:#8C8C8C;font-size:11px">${t('单击该市：切换分析范围')}</div>
   </div>`
 }
 
@@ -304,6 +286,7 @@ async function onMapReady(map: L.Map) {
     paddingTopLeft: [18, 18],
     paddingBottomRight: [18, 18],
     duration: 750,
+    zoomOffset: 0.4,
   })
 
   scheduleCountyLayer()

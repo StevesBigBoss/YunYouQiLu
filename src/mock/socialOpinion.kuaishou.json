@@ -1,0 +1,8064 @@
+{
+  "meta": {
+    "source": "快手",
+    "fetchedAt": "2026-12-09T00:00:00.000Z",
+    "keywords": [
+      "快手山东旅游热议",
+      "快手青岛旅游热议",
+      "快手济南旅游热议",
+      "快手泰山旅游热议",
+      "快手淄博烧烤热议",
+      "快手威海旅游热议",
+      "快手烟台旅游热议",
+      "快手日照旅游热议"
+    ],
+    "note": "快手公开搜索页与公开视频评论区；按话题选取公开视频，保留评论区前排与滚动加载的公开评论样本（每话题最多 5 个视频、合计最多 80 条）；作者昵称与账号链接未写入数据；评论时间按页面相对时间换算，情感与关键词为本地词表启发式标注。"
+  },
+  "topics": [
+    {
+      "id": "kuaishou-01",
+      "title": "快手山东旅游热议",
+      "platform": "快手",
+      "heat": 1.56,
+      "posts": 1084,
+      "views": 0,
+      "engagement": 6.9,
+      "trend": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cities": [
+        "济南",
+        "烟台",
+        "威海",
+        "潍坊"
+      ],
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博",
+        "泰安",
+        "威海",
+        "烟台",
+        "日照",
+        "台儿庄",
+        "泰山",
+        "崂山"
+      ],
+      "sourceUrl": "https://www.kuaishou.com/search/%E5%B1%B1%E4%B8%9C%E6%97%85%E6%B8%B8"
+    },
+    {
+      "id": "kuaishou-02",
+      "title": "快手青岛旅游热议",
+      "platform": "快手",
+      "heat": 1.89,
+      "posts": 791,
+      "views": 0,
+      "engagement": 4.2,
+      "trend": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "cities": [
+        "青岛"
+      ],
+      "keywords": [
+        "青岛",
+        "栈桥",
+        "崂山",
+        "八大关",
+        "五四广场",
+        "海鸥",
+        "金沙滩"
+      ],
+      "sourceUrl": "https://www.kuaishou.com/search/%E9%9D%92%E5%B2%9B%E6%97%85%E6%B8%B8?source=NewReco"
+    },
+    {
+      "id": "kuaishou-03",
+      "title": "快手济南旅游热议",
+      "platform": "快手",
+      "heat": 34.59,
+      "posts": 5563,
+      "views": 0,
+      "engagement": 1.6,
+      "trend": [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cities": [
+        "济南"
+      ],
+      "keywords": [
+        "济南",
+        "趵突泉",
+        "大明湖",
+        "千佛山",
+        "芙蓉街",
+        "宽厚里",
+        "泉城"
+      ],
+      "sourceUrl": "https://www.kuaishou.com/search/%E6%B5%8E%E5%8D%97%E6%97%85%E6%B8%B8?source=NewReco"
+    },
+    {
+      "id": "kuaishou-04",
+      "title": "快手泰山旅游热议",
+      "platform": "快手",
+      "heat": 11.7,
+      "posts": 7141,
+      "views": 0,
+      "engagement": 6.1,
+      "trend": [
+        3,
+        4,
+        4,
+        5,
+        4,
+        7,
+        3
+      ],
+      "cities": [
+        "泰安"
+      ],
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门",
+        "十八盘",
+        "岱庙",
+        "日出"
+      ],
+      "sourceUrl": "https://www.kuaishou.com/search/%E6%B3%B0%E5%B1%B1%E6%97%85%E6%B8%B8?source=NewReco"
+    },
+    {
+      "id": "kuaishou-05",
+      "title": "快手淄博烧烤热议",
+      "platform": "快手",
+      "heat": 21.36,
+      "posts": 2894,
+      "views": 0,
+      "engagement": 1.4,
+      "trend": [
+        2,
+        1,
+        1,
+        0,
+        0,
+        7,
+        1
+      ],
+      "cities": [
+        "淄博"
+      ],
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼",
+        "临淄",
+        "周村",
+        "博山"
+      ],
+      "sourceUrl": "https://www.kuaishou.com/search/%E6%B7%84%E5%8D%9A%E7%83%A7%E7%83%A4?source=NewReco"
+    },
+    {
+      "id": "kuaishou-06",
+      "title": "快手威海旅游热议",
+      "platform": "快手",
+      "heat": 5.39,
+      "posts": 9097,
+      "views": 0,
+      "engagement": 16.9,
+      "trend": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "cities": [
+        "威海"
+      ],
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山",
+        "荣成",
+        "火炬八街",
+        "那香海"
+      ],
+      "sourceUrl": "https://www.kuaishou.com/search/%E5%A8%81%E6%B5%B7%E6%97%85%E6%B8%B8?source=NewReco"
+    },
+    {
+      "id": "kuaishou-07",
+      "title": "快手烟台旅游热议",
+      "platform": "快手",
+      "heat": 0.55,
+      "posts": 251,
+      "views": 0,
+      "engagement": 4.6,
+      "trend": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "cities": [
+        "烟台"
+      ],
+      "keywords": [
+        "烟台",
+        "蓬莱",
+        "养马岛",
+        "长岛",
+        "金沙滩",
+        "烟台山",
+        "龙口"
+      ],
+      "sourceUrl": "https://www.kuaishou.com/search/%E7%83%9F%E5%8F%B0%E6%97%85%E6%B8%B8?source=NewReco"
+    },
+    {
+      "id": "kuaishou-08",
+      "title": "快手日照旅游热议",
+      "platform": "快手",
+      "heat": 1.46,
+      "posts": 956,
+      "views": 0,
+      "engagement": 6.6,
+      "trend": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cities": [
+        "日照"
+      ],
+      "keywords": [
+        "日照",
+        "万平口",
+        "灯塔",
+        "山海天",
+        "赶海",
+        "东夷小镇",
+        "五莲"
+      ],
+      "sourceUrl": "https://www.kuaishou.com/search/%E6%97%A5%E7%85%A7%E6%97%85%E6%B8%B8?source=NewReco"
+    }
+  ],
+  "comments": [
+    {
+      "id": "kuaishou-01-01",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "烟台",
+      "sentiment": "neutral",
+      "content": "烟台一游，世界尽在眼前！",
+      "keywords": [
+        "烟台"
+      ],
+      "likes": 0,
+      "date": "2026-11-09"
+    },
+    {
+      "id": "kuaishou-01-02",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "祖龍曾去過煙台",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-01-03",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "把煙台打造成花園城市. 煙台人，人人愛煙台",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-01-04",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "烟台",
+      "sentiment": "positive",
+      "content": "好美的烟台国庆假期值得一去",
+      "keywords": [
+        "烟台"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-01-05",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "烟台",
+      "sentiment": "negative",
+      "content": "去不了国，那就去烟台吧，去了烟台就等去了全国",
+      "keywords": [
+        "烟台"
+      ],
+      "likes": 0,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-01-06",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "东炮台=布拉格",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-01-07",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "negative",
+      "content": "千万别去那边热得要死，而且丑得要死，去了等于白去",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-01-08",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "烟台",
+      "sentiment": "positive",
+      "content": "烟台海也太美了吧",
+      "keywords": [
+        "烟台"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-01-09",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "烟台",
+      "sentiment": "neutral",
+      "content": "这是去了烟台，哪都不用去了，这就等于环游世界",
+      "keywords": [
+        "烟台"
+      ],
+      "likes": 1,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-01-10",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "positive",
+      "content": "景色好美啊",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-01-11",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "positive",
+      "content": "美景多多 美不胜收",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-01-12",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "烟台",
+      "sentiment": "positive",
+      "content": "烟台美景，世界一景！",
+      "keywords": [
+        "烟台"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-01-13",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "两个岛我都去过，还是济州岛好",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 1,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-01-14",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "威海市齐盾保安服务有限公司员工入职第一年公司不交社保。员工生病按要求交材料申请延长医疗期，单位找借口不批，还在合同到期违规不续签，解除劳动关系。4月解除关系到现在没给离职补偿金。\n威海国企，周一到周五每天工作10小时，每个星期周六周日必有一天10小时，每个月都是最低工资标准，公司安排的工作，竟然不认同这是加班。",
+      "keywords": [
+        "威海",
+        "服务"
+      ],
+      "likes": 1,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-01-15",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "positive",
+      "content": "真的好美也",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-01-16",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "两大两小多少钱",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-01-17",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "船上有共享充电宝吗",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-01-18",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "烟台",
+      "sentiment": "neutral",
+      "content": "在烟台我的手机在上公交车上的的时候被偷了！小偷太多！",
+      "keywords": [
+        "烟台",
+        "公交"
+      ],
+      "likes": 1,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-01-19",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "烟台",
+      "sentiment": "positive",
+      "content": "养马岛赶海挺好玩，可以逮螃蟹🦀",
+      "keywords": [
+        "养马岛",
+        "赶海"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-01-20",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "positive",
+      "content": "好美的风景",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-01-21",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "positive",
+      "content": "风景真好",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-01-22",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "烟台",
+      "sentiment": "negative",
+      "content": "去不了缅北就去烟台吧，到了烟台跟去缅北一样，被打被讹被敲诈，完全体会到了缅北的感觉",
+      "keywords": [
+        "烟台"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-01-23",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "有没有北京去的团",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-01-24",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "太好了，感谢你的分享",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-01-25",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "positive",
+      "content": "窑头路东篱小灶推荐给同事之后，现在我们整个办公室都常来吃。",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-12-06"
+    },
+    {
+      "id": "kuaishou-01-26",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "这个拆了么？",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-11-23"
+    },
+    {
+      "id": "kuaishou-01-27",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "兜里没钱旅游个屁呀",
+      "keywords": [
+        "旅游"
+      ],
+      "likes": 0,
+      "date": "2026-11-22"
+    },
+    {
+      "id": "kuaishou-01-28",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "济南大明湖和趵突泉。趵突泉就是三个泉眼。喷不出啥来",
+      "keywords": [
+        "趵突泉",
+        "大明湖",
+        "济南"
+      ],
+      "likes": 0,
+      "date": "2026-11-09"
+    },
+    {
+      "id": "kuaishou-01-29",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "历下亭",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-11-09"
+    },
+    {
+      "id": "kuaishou-01-30",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "positive",
+      "content": "好地方好风景要去参观！",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-11-09"
+    },
+    {
+      "id": "kuaishou-01-31",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "趵突泉附近根本停不下车，，张口停车费50，，80，，到了就看到三个眼在鼓包，，",
+      "keywords": [
+        "趵突泉",
+        "停车"
+      ],
+      "likes": 0,
+      "date": "2026-11-09"
+    },
+    {
+      "id": "kuaishou-01-32",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "negative",
+      "content": "你快拉倒吧，这几个地方都不好玩",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 3,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-01-33",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "两人2w预算能玩多久？",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-01-34",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "恒隆广场？",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-01-35",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "青铜山溶洞",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 1,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-01-36",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "正玩呢",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-01-37",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "十一济南见",
+      "keywords": [
+        "济南"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-01-38",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "是免费的吗",
+      "keywords": [
+        "免费"
+      ],
+      "likes": 0,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-01-39",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "positive",
+      "content": "我想去西藏旅游，有没有带团的？求带",
+      "keywords": [
+        "旅游"
+      ],
+      "likes": 0,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-01-40",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "龙门山，青铜山大峡谷，黄金谷山，都可以啊",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-01-41",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "都不怎么样",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-01-42",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "我快逛吐了",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-01-43",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "来过了",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-01-44",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "南部山区好点，能洗光定",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-01-45",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "negative",
+      "content": "都不好玩",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 2,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-01-46",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "positive",
+      "content": "想去商场的就去济南环宇城个人感觉推荐的这几个地方都没什么意思",
+      "keywords": [
+        "济南"
+      ],
+      "likes": 1,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-01-47",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "你说的我去过四个",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-01-48",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "negative",
+      "content": "趵突泉就是个小公园，不值",
+      "keywords": [
+        "趵突泉",
+        "公园"
+      ],
+      "likes": 2,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-01-49",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "在济南没地方住了",
+      "keywords": [
+        "济南"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-01-50",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "跟着主播游祖国大好河山，看风景，涨知识了～～",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-01-51",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "太夸张，趵突泉~火炬八街？哈哈",
+      "keywords": [
+        "火炬八街",
+        "趵突泉"
+      ],
+      "likes": 0,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-01-52",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "火炬八街根本不配",
+      "keywords": [
+        "火炬八街"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-01-53",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "看景不如听景好",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-01-54",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "趵突泉前天去过了，人太.多了没逛多久就出来了",
+      "keywords": [
+        "趵突泉"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-01-55",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "positive",
+      "content": "我是山东的。欢迎全国朋友们来我们山东旅游玩玩",
+      "keywords": [
+        "山东",
+        "旅游"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-01-56",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "positive",
+      "content": "只喜欢海边",
+      "keywords": [
+        "海边"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-01-57",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "大明湖哎呀",
+      "keywords": [
+        "大明湖"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-01-58",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "positive",
+      "content": "山东的确很美",
+      "keywords": [
+        "山东"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-01-59",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "烟台",
+      "sentiment": "neutral",
+      "content": "烟台一个没么？！",
+      "keywords": [
+        "烟台"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-01-60",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "positive",
+      "content": "真美下个目标",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-01-61",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "去这些地方，感受生活的美好！",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-01-62",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "烟台",
+      "sentiment": "neutral",
+      "content": "我去过这些地方，都没你拍的景色美，，，而且山东最美的海岸应该是烟台，我去过全国近200个地级市，好像还没看到海岸比烟台美的",
+      "keywords": [
+        "烟台",
+        "山东"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-01-63",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "最美的风景",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-01-64",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "四个没去过",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-01-65",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "positive",
+      "content": "这风景太治愈了，去！",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-01-66",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "有机会去一趟",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-06-12"
+    },
+    {
+      "id": "kuaishou-01-67",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "去过一半",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-06-12"
+    },
+    {
+      "id": "kuaishou-01-68",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "positive",
+      "content": "好美的地方",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-06-12"
+    },
+    {
+      "id": "kuaishou-01-69",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "还是环渤海区域气候宜人。",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-06-12"
+    },
+    {
+      "id": "kuaishou-01-70",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "positive",
+      "content": "月底准备去玩，一家三口，预算6-7Q。请专业的推荐几个好玩的地方，不想去太热的地方。最好有山有水。",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 1,
+      "date": "2026-06-12"
+    },
+    {
+      "id": "kuaishou-01-71",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "潍坊",
+      "sentiment": "neutral",
+      "content": "我只去过山东青州古城和大峡谷",
+      "keywords": [
+        "青州",
+        "古城",
+        "山东"
+      ],
+      "likes": 0,
+      "date": "2026-06-12"
+    },
+    {
+      "id": "kuaishou-01-72",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "positive",
+      "content": "山东最美的十四个旅游景点攻略，是打卡的好地方。",
+      "keywords": [
+        "景点",
+        "攻略",
+        "打卡",
+        "山东"
+      ],
+      "likes": 0,
+      "date": "2026-06-12"
+    },
+    {
+      "id": "kuaishou-01-73",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "我去过4个.崂山.㤗山.大明湖.趵突泉.",
+      "keywords": [
+        "趵突泉",
+        "大明湖",
+        "崂山"
+      ],
+      "likes": 0,
+      "date": "2026-06-12"
+    },
+    {
+      "id": "kuaishou-01-74",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "去过八个地方",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-06-12"
+    },
+    {
+      "id": "kuaishou-01-75",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "这是哪里来着",
+      "keywords": [
+        "山东",
+        "济南",
+        "青岛",
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-01-76",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "neutral",
+      "content": "日照榜上无名",
+      "keywords": [
+        "日照"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-01-77",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "positive",
+      "content": "趵突泉最好看",
+      "keywords": [
+        "趵突泉"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-01-78",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济宁",
+      "sentiment": "neutral",
+      "content": "水泊梁山是几A",
+      "keywords": [
+        "梁山"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-01-79",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "原来八仙过海在山东",
+      "keywords": [
+        "山东"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-01-80",
+      "topicId": "kuaishou-01",
+      "platform": "快手",
+      "city": "临沂",
+      "sentiment": "positive",
+      "content": "俺光知道俺们沂蒙山抗日根据地，我们这边村村都有烈士陵园，什么5A 8A的，没有保家卫国的长辈，在好看有什么用",
+      "keywords": [
+        "沂蒙山"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-02-01",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "早安，新的一天顺顺利利",
+      "keywords": [
+        "青岛",
+        "栈桥",
+        "崂山",
+        "八大关"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-02-02",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "positive",
+      "content": "海边好美",
+      "keywords": [
+        "海边"
+      ],
+      "likes": 0,
+      "date": "2026-12-03"
+    },
+    {
+      "id": "kuaishou-02-03",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "定位发一个",
+      "keywords": [
+        "青岛",
+        "栈桥",
+        "崂山",
+        "八大关"
+      ],
+      "likes": 0,
+      "date": "2026-11-09"
+    },
+    {
+      "id": "kuaishou-02-04",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "positive",
+      "content": "好美啊，我也想去",
+      "keywords": [
+        "青岛",
+        "栈桥",
+        "崂山",
+        "八大关"
+      ],
+      "likes": 0,
+      "date": "2025-12-09"
+    },
+    {
+      "id": "kuaishou-02-05",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "positive",
+      "content": "好想去海边玩",
+      "keywords": [
+        "海边"
+      ],
+      "likes": 0,
+      "date": "2025-12-09"
+    },
+    {
+      "id": "kuaishou-02-06",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "这里是青岛栈桥，",
+      "keywords": [
+        "青岛",
+        "栈桥"
+      ],
+      "likes": 0,
+      "date": "2025-12-09"
+    },
+    {
+      "id": "kuaishou-02-07",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "positive",
+      "content": "昨天下雨我也去了，景色真好",
+      "keywords": [
+        "青岛",
+        "栈桥",
+        "崂山",
+        "八大关"
+      ],
+      "likes": 0,
+      "date": "2025-12-09"
+    },
+    {
+      "id": "kuaishou-02-08",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "前天去的，人真的很多",
+      "keywords": [
+        "青岛",
+        "栈桥",
+        "崂山",
+        "八大关"
+      ],
+      "likes": 0,
+      "date": "2025-12-09"
+    },
+    {
+      "id": "kuaishou-02-09",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "你取着的这个音乐好听",
+      "keywords": [
+        "青岛",
+        "栈桥",
+        "崂山",
+        "八大关"
+      ],
+      "likes": 1,
+      "date": "2025-12-09"
+    },
+    {
+      "id": "kuaishou-02-10",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "20年前的到现在一直没去",
+      "keywords": [
+        "青岛",
+        "栈桥",
+        "崂山",
+        "八大关"
+      ],
+      "likes": 0,
+      "date": "2025-12-09"
+    },
+    {
+      "id": "kuaishou-02-11",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "青岛",
+      "keywords": [
+        "青岛"
+      ],
+      "likes": 0,
+      "date": "2025-12-09"
+    },
+    {
+      "id": "kuaishou-02-12",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "站桥吗",
+      "keywords": [
+        "青岛",
+        "栈桥",
+        "崂山",
+        "八大关"
+      ],
+      "likes": 0,
+      "date": "2025-12-09"
+    },
+    {
+      "id": "kuaishou-02-13",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "negative",
+      "content": "天哪，刚自驾回来，说真的，就人多，住宿贵，热，体验过不好。",
+      "keywords": [
+        "自驾",
+        "住宿",
+        "人多"
+      ],
+      "likes": 0,
+      "date": "2025-12-09"
+    },
+    {
+      "id": "kuaishou-02-14",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "十年没去了",
+      "keywords": [
+        "青岛",
+        "栈桥",
+        "崂山",
+        "八大关"
+      ],
+      "likes": 0,
+      "date": "2025-12-09"
+    },
+    {
+      "id": "kuaishou-02-15",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "positive",
+      "content": "好是挺好，就是坐船太晕了",
+      "keywords": [
+        "青岛",
+        "栈桥",
+        "崂山",
+        "八大关"
+      ],
+      "likes": 0,
+      "date": "2025-12-09"
+    },
+    {
+      "id": "kuaishou-02-16",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "我们青岛就是美，啥时候人都多",
+      "keywords": [
+        "青岛"
+      ],
+      "likes": 0,
+      "date": "2025-12-09"
+    },
+    {
+      "id": "kuaishou-02-17",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "这是栈桥",
+      "keywords": [
+        "栈桥"
+      ],
+      "likes": 0,
+      "date": "2025-12-09"
+    },
+    {
+      "id": "kuaishou-02-18",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "positive",
+      "content": "我们即墨古城欢迎大家来",
+      "keywords": [
+        "古城"
+      ],
+      "likes": 0,
+      "date": "2025-12-09"
+    },
+    {
+      "id": "kuaishou-02-19",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "positive",
+      "content": "漂亮",
+      "keywords": [
+        "青岛",
+        "栈桥",
+        "崂山",
+        "八大关"
+      ],
+      "likes": 0,
+      "date": "2025-12-09"
+    },
+    {
+      "id": "kuaishou-02-20",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "在哪里请你吃饭",
+      "keywords": [
+        "青岛",
+        "栈桥",
+        "崂山",
+        "八大关"
+      ],
+      "likes": 0,
+      "date": "2025-12-09"
+    },
+    {
+      "id": "kuaishou-02-21",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "我去过",
+      "keywords": [
+        "青岛",
+        "栈桥",
+        "崂山",
+        "八大关"
+      ],
+      "likes": 0,
+      "date": "2025-12-09"
+    },
+    {
+      "id": "kuaishou-02-22",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "positive",
+      "content": "好玩不",
+      "keywords": [
+        "青岛",
+        "栈桥",
+        "崂山",
+        "八大关"
+      ],
+      "likes": 0,
+      "date": "2025-12-09"
+    },
+    {
+      "id": "kuaishou-02-23",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "这是青岛哪里",
+      "keywords": [
+        "青岛"
+      ],
+      "likes": 1,
+      "date": "2025-12-09"
+    },
+    {
+      "id": "kuaishou-02-24",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "支持一下好不好 支持都是刘亦菲彭于晏 不支持也是",
+      "keywords": [
+        "青岛",
+        "栈桥",
+        "崂山",
+        "八大关"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-02-25",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "妈妈",
+      "keywords": [
+        "青岛",
+        "栈桥",
+        "崂山",
+        "八大关"
+      ],
+      "likes": 0,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-02-26",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "positive",
+      "content": "我喜欢",
+      "keywords": [
+        "青岛",
+        "栈桥",
+        "崂山",
+        "八大关"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-02-27",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "作者打卡十一天可以回关吗",
+      "keywords": [
+        "打卡"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-02-28",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "支持好不好（作者很可爱触雷删）",
+      "keywords": [
+        "青岛",
+        "栈桥",
+        "崂山",
+        "八大关"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-02-29",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "欣庆",
+      "keywords": [
+        "青岛",
+        "栈桥",
+        "崂山",
+        "八大关"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-02-30",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "哇宝宝",
+      "keywords": [
+        "青岛",
+        "栈桥",
+        "崂山",
+        "八大关"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-02-31",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "去年",
+      "keywords": [
+        "青岛",
+        "栈桥",
+        "崂山",
+        "八大关"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-02-32",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "去了",
+      "keywords": [
+        "青岛",
+        "栈桥",
+        "崂山",
+        "八大关"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-02-33",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "好友位姐姐",
+      "keywords": [
+        "青岛",
+        "栈桥",
+        "崂山",
+        "八大关"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-02-34",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "青岛一定要两个人去 才有意义",
+      "keywords": [
+        "青岛"
+      ],
+      "likes": 4,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-02-35",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "宝宝",
+      "keywords": [
+        "青岛",
+        "栈桥",
+        "崂山",
+        "八大关"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-02-36",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "positive",
+      "content": "好看",
+      "keywords": [
+        "青岛",
+        "栈桥",
+        "崂山",
+        "八大关"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-02-37",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "negative",
+      "content": "过2天走了 不过现在7.8月份酒店不便宜哦",
+      "keywords": [
+        "酒店"
+      ],
+      "likes": 5,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-02-38",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "想要",
+      "keywords": [
+        "青岛",
+        "栈桥",
+        "崂山",
+        "八大关"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-02-39",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "positive",
+      "content": "我也想去青岛",
+      "keywords": [
+        "青岛"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-02-40",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "烟台得看天气，如果下雨或阴天海不蓝是清澈的",
+      "keywords": [
+        "烟台",
+        "天气",
+        "阴天"
+      ],
+      "likes": 0,
+      "date": "2026-12-06"
+    },
+    {
+      "id": "kuaishou-02-41",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "背景音乐是什么",
+      "keywords": [
+        "青岛",
+        "栈桥",
+        "崂山",
+        "八大关"
+      ],
+      "likes": 0,
+      "date": "2026-11-19"
+    },
+    {
+      "id": "kuaishou-02-42",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "我去过两个海的地方，一个是乌海第2个是大连我舅舅和舅妈去过，过青岛三次了",
+      "keywords": [
+        "青岛"
+      ],
+      "likes": 0,
+      "date": "2026-11-18"
+    },
+    {
+      "id": "kuaishou-02-43",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "positive",
+      "content": "但是呢，我去过的地方只有大连也挺好的",
+      "keywords": [
+        "青岛",
+        "栈桥",
+        "崂山",
+        "八大关"
+      ],
+      "likes": 0,
+      "date": "2026-11-18"
+    },
+    {
+      "id": "kuaishou-02-44",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "negative",
+      "content": "青岛一点也不好玩，我去了八次呢没有什么好玩的，日照还好玩，烟台还没有去过",
+      "keywords": [
+        "青岛",
+        "烟台",
+        "日照"
+      ],
+      "likes": 0,
+      "date": "2026-11-09"
+    },
+    {
+      "id": "kuaishou-02-45",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "positive",
+      "content": "五天后出发，就按这个推荐来",
+      "keywords": [
+        "青岛",
+        "栈桥",
+        "崂山",
+        "八大关"
+      ],
+      "likes": 0,
+      "date": "2026-11-09"
+    },
+    {
+      "id": "kuaishou-02-46",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "positive",
+      "content": "想去威海拍照📸",
+      "keywords": [
+        "威海",
+        "拍照"
+      ],
+      "likes": 0,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-02-47",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "negative",
+      "content": "24年夏天，女儿把她心爱的本本丢在了青岛博物馆，闺女一直牵挂它，希望有缘人捡到了，跟我联系，谢谢！两年了，孩子还一直挂念，里面有还会写字以来写的日记，和在青岛博物馆多处观后感，本本不值钱，内容无价，自从青岛博物馆回来后孩子再也没写过日记！！！",
+      "keywords": [
+        "青岛",
+        "夏天",
+        "孩子"
+      ],
+      "likes": 1,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-02-48",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "positive",
+      "content": "本溪大峡谷云端荡绳太出片了",
+      "keywords": [
+        "出片"
+      ],
+      "likes": 0,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-02-49",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "烟台有夜市吗",
+      "keywords": [
+        "烟台"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-02-50",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "真实又走心，看完心里暖暖的💛",
+      "keywords": [
+        "青岛",
+        "栈桥",
+        "崂山",
+        "八大关"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-02-51",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "你这视角太独特了，一眼就爱上👀",
+      "keywords": [
+        "青岛",
+        "栈桥",
+        "崂山",
+        "八大关"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-02-52",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "青岛有住宿的吗",
+      "keywords": [
+        "青岛",
+        "住宿"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-02-53",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "今天来的烟台",
+      "keywords": [
+        "烟台"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-02-54",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "到烟台可以吗",
+      "keywords": [
+        "烟台"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-02-55",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "positive",
+      "content": "想去玩",
+      "keywords": [
+        "青岛",
+        "栈桥",
+        "崂山",
+        "八大关"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-02-56",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "天津出发有车吗？",
+      "keywords": [
+        "青岛",
+        "栈桥",
+        "崂山",
+        "八大关"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-02-57",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "威海有一个错了，应该是海源公园。",
+      "keywords": [
+        "威海",
+        "公园"
+      ],
+      "likes": 1,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-02-58",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "推荐一下烟台住宿",
+      "keywords": [
+        "烟台",
+        "住宿"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-02-59",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "青岛现在还有海鸥吗",
+      "keywords": [
+        "青岛"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-02-60",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "如果游玩青岛算了吧，远不如威海烟台",
+      "keywords": [
+        "青岛",
+        "烟台",
+        "威海"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-02-61",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "青岛没有去（美容院应聘）烟台南大街汗蒸馆（曲大母指痛）",
+      "keywords": [
+        "青岛",
+        "烟台"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-02-62",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "positive",
+      "content": "青岛住哪里便宜",
+      "keywords": [
+        "青岛"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-02-63",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "positive",
+      "content": "想去，但看着又感觉啥都没有意思",
+      "keywords": [
+        "青岛",
+        "栈桥",
+        "崂山",
+        "八大关"
+      ],
+      "likes": 5,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-02-64",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "青岛多少钱",
+      "keywords": [
+        "青岛"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-02-65",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "neutral",
+      "content": "养马岛不免费！！！！！",
+      "keywords": [
+        "养马岛",
+        "免费"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-02-66",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "negative",
+      "content": "我去过养马岛那里人太多了去年我们去过然后还有蓬莱格那里是水上乐园",
+      "keywords": [
+        "养马岛",
+        "蓬莱"
+      ],
+      "likes": 1,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-02-67",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "positive",
+      "content": "威海好地方",
+      "keywords": [
+        "威海"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-02-68",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "positive",
+      "content": "好想去看看大海和美丽的风景",
+      "keywords": [
+        "青岛",
+        "栈桥",
+        "崂山",
+        "八大关"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-02-69",
+      "topicId": "kuaishou-02",
+      "platform": "快手",
+      "city": "青岛",
+      "sentiment": "positive",
+      "content": "去山东一定要去这三座城市",
+      "keywords": [
+        "山东"
+      ],
+      "likes": 3,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-03-01",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "喵～",
+      "keywords": [
+        "济南",
+        "趵突泉",
+        "大明湖",
+        "千佛山"
+      ],
+      "likes": 1,
+      "date": "2026-12-09"
+    },
+    {
+      "id": "kuaishou-03-02",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "positive",
+      "content": "好幸福",
+      "keywords": [
+        "济南",
+        "趵突泉",
+        "大明湖",
+        "千佛山"
+      ],
+      "likes": 0,
+      "date": "2026-12-05"
+    },
+    {
+      "id": "kuaishou-03-03",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "济南趵突泉我也去过",
+      "keywords": [
+        "趵突泉",
+        "济南"
+      ],
+      "likes": 0,
+      "date": "2026-11-28"
+    },
+    {
+      "id": "kuaishou-03-04",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "你们要去的济南是济南趵突泉吗",
+      "keywords": [
+        "趵突泉",
+        "济南"
+      ],
+      "likes": 0,
+      "date": "2026-11-28"
+    },
+    {
+      "id": "kuaishou-03-05",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "大于5个字",
+      "keywords": [
+        "济南",
+        "趵突泉",
+        "大明湖",
+        "千佛山"
+      ],
+      "likes": 0,
+      "date": "2026-11-20"
+    },
+    {
+      "id": "kuaishou-03-06",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "小潘到底是男的还是女的？",
+      "keywords": [
+        "济南",
+        "趵突泉",
+        "大明湖",
+        "千佛山"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-03-07",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "最好的你们",
+      "keywords": [
+        "济南",
+        "趵突泉",
+        "大明湖",
+        "千佛山"
+      ],
+      "likes": 0,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-03-08",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "今天才学济南的冬天",
+      "keywords": [
+        "济南",
+        "冬天"
+      ],
+      "likes": 0,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-03-09",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "那二郎，哈哈哈😄",
+      "keywords": [
+        "济南",
+        "趵突泉",
+        "大明湖",
+        "千佛山"
+      ],
+      "likes": 1,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-03-10",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "哇塞 济南 我是济南济阳的",
+      "keywords": [
+        "济南"
+      ],
+      "likes": 1,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-03-11",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "未成年咋开的酒店？",
+      "keywords": [
+        "酒店"
+      ],
+      "likes": 1,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-03-12",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "positive",
+      "content": "好喜欢他们的生活",
+      "keywords": [
+        "济南",
+        "趵突泉",
+        "大明湖",
+        "千佛山"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-03-13",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "最甜情侣看雯七二朗、小涵小潘",
+      "keywords": [
+        "济南",
+        "趵突泉",
+        "大明湖",
+        "千佛山"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-03-14",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "其实我感觉雯雯和小潘穿情侣装有点…..",
+      "keywords": [
+        "济南",
+        "趵突泉",
+        "大明湖",
+        "千佛山"
+      ],
+      "likes": 6,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-03-15",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "涵潘绝配",
+      "keywords": [
+        "济南",
+        "趵突泉",
+        "大明湖",
+        "千佛山"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-03-16",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "雯雯和小涵好可爱呀",
+      "keywords": [
+        "济南",
+        "趵突泉",
+        "大明湖",
+        "千佛山"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-03-17",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "可以",
+      "keywords": [
+        "济南",
+        "趵突泉",
+        "大明湖",
+        "千佛山"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-03-18",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "那个酒店多少钱一天呀",
+      "keywords": [
+        "酒店"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-03-19",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "就是啊",
+      "keywords": [
+        "济南",
+        "趵突泉",
+        "大明湖",
+        "千佛山"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-03-20",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "想要雯雯这个裤子链接（私截致歉）",
+      "keywords": [
+        "济南",
+        "趵突泉",
+        "大明湖",
+        "千佛山"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-03-21",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "我们就在茶百道那里拍了个照",
+      "keywords": [
+        "济南",
+        "趵突泉",
+        "大明湖",
+        "千佛山"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-03-22",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "我们也在那儿旅游过",
+      "keywords": [
+        "旅游"
+      ],
+      "likes": 1,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-03-23",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "positive",
+      "content": "他们好幸福",
+      "keywords": [
+        "济南",
+        "趵突泉",
+        "大明湖",
+        "千佛山"
+      ],
+      "likes": 1,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-03-24",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "潘潘！",
+      "keywords": [
+        "济南",
+        "趵突泉",
+        "大明湖",
+        "千佛山"
+      ],
+      "likes": 1,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-03-25",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "negative",
+      "content": "趵突泉最没意思",
+      "keywords": [
+        "趵突泉"
+      ],
+      "likes": 0,
+      "date": "2026-11-21"
+    },
+    {
+      "id": "kuaishou-03-26",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "7/8/9/10/12/15/17/18没去过其他的都去过",
+      "keywords": [
+        "济南",
+        "趵突泉",
+        "大明湖",
+        "千佛山"
+      ],
+      "likes": 0,
+      "date": "2026-11-17"
+    },
+    {
+      "id": "kuaishou-03-27",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "negative",
+      "content": "超然楼40元，只是一个现代建筑。逛北京几千年的景点都没这么贵。太把自己当回事了。",
+      "keywords": [
+        "景点"
+      ],
+      "likes": 0,
+      "date": "2026-11-09"
+    },
+    {
+      "id": "kuaishou-03-28",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "今天刚打卡济南",
+      "keywords": [
+        "济南",
+        "打卡"
+      ],
+      "likes": 0,
+      "date": "2026-11-09"
+    },
+    {
+      "id": "kuaishou-03-29",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "我3个地方没去",
+      "keywords": [
+        "济南",
+        "趵突泉",
+        "大明湖",
+        "千佛山"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-03-30",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "破烂的超然楼，弄个灯好像多好似的",
+      "keywords": [
+        "济南",
+        "趵突泉",
+        "大明湖",
+        "千佛山"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-03-31",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "我去过11个",
+      "keywords": [
+        "济南",
+        "趵突泉",
+        "大明湖",
+        "千佛山"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-03-32",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "positive",
+      "content": "美丽中国济南",
+      "keywords": [
+        "济南"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-03-33",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "济南最多的车，早高峰的电动车",
+      "keywords": [
+        "济南"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-03-34",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "在济南上学",
+      "keywords": [
+        "济南"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-03-35",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "除了没去的都去了",
+      "keywords": [
+        "济南",
+        "趵突泉",
+        "大明湖",
+        "千佛山"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-03-36",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "positive",
+      "content": "祖国的大好河山真好看",
+      "keywords": [
+        "济南",
+        "趵突泉",
+        "大明湖",
+        "千佛山"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-03-37",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "都还不如动物园",
+      "keywords": [
+        "济南",
+        "趵突泉",
+        "大明湖",
+        "千佛山"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-03-38",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "positive",
+      "content": "很多地方不咋滴，怎么没有青铜山大峡谷，还是不错的",
+      "keywords": [
+        "济南",
+        "趵突泉",
+        "大明湖",
+        "千佛山"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-03-39",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "你可以不用来。也没有死皮赖脸请您来济南。\n多吃蔬菜。找个阳光好的地方晒晒太阳。对您的身体好。对您的嘴叉子也有好处。",
+      "keywords": [
+        "济南"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-03-40",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "positive",
+      "content": "别信，骗外地人的，好玩的地方都不出名，找本地人打听。",
+      "keywords": [
+        "济南",
+        "趵突泉",
+        "大明湖",
+        "千佛山"
+      ],
+      "likes": 1,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-03-41",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "夏天热死。冬天冷死",
+      "keywords": [
+        "冬天",
+        "夏天"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-03-42",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "腊山河公园是最容易勿略又最有文化底蕴的免费小众景点。",
+      "keywords": [
+        "景点",
+        "公园",
+        "免费"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-03-43",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "negative",
+      "content": "不值得去，进济南到处都花钱，我原来进济南都不用花一分钱就行，现在进济南最少花10元，而且时间多绕了半个小时，悲哀啊。",
+      "keywords": [
+        "济南"
+      ],
+      "likes": 2,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-03-44",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "positive",
+      "content": "我看到没有这么好看",
+      "keywords": [
+        "济南",
+        "趵突泉",
+        "大明湖",
+        "千佛山"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-03-45",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "千佛山去过一次，大明湖我随便去。我就住在附近。",
+      "keywords": [
+        "大明湖",
+        "千佛山"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-03-46",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "有钱走遍天涯，没钱寸步难行",
+      "keywords": [
+        "济南",
+        "趵突泉",
+        "大明湖",
+        "千佛山"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-03-47",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "全去过",
+      "keywords": [
+        "济南",
+        "趵突泉",
+        "大明湖",
+        "千佛山"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-03-48",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "四面荷花三面柳，一城山色半城湖",
+      "keywords": [
+        "济南",
+        "趵突泉",
+        "大明湖",
+        "千佛山"
+      ],
+      "likes": 1,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-03-49",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "开头是什么地方",
+      "keywords": [
+        "济南",
+        "趵突泉",
+        "大明湖",
+        "千佛山"
+      ],
+      "likes": 1,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-03-50",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "去过十四个",
+      "keywords": [
+        "济南",
+        "趵突泉",
+        "大明湖",
+        "千佛山"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-03-51",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "我去过可不这样嗷",
+      "keywords": [
+        "济南",
+        "趵突泉",
+        "大明湖",
+        "千佛山"
+      ],
+      "likes": 0,
+      "date": "2026-12-05"
+    },
+    {
+      "id": "kuaishou-03-52",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "为什么我遇到的全是一条条被喂成猪大黑鱼",
+      "keywords": [
+        "济南",
+        "趵突泉",
+        "大明湖",
+        "千佛山"
+      ],
+      "likes": 0,
+      "date": "2026-12-01"
+    },
+    {
+      "id": "kuaishou-03-53",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "去年冬天",
+      "keywords": [
+        "冬天"
+      ],
+      "likes": 0,
+      "date": "2026-11-30"
+    },
+    {
+      "id": "kuaishou-03-54",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "其实还好",
+      "keywords": [
+        "济南",
+        "趵突泉",
+        "大明湖",
+        "千佛山"
+      ],
+      "likes": 0,
+      "date": "2026-11-28"
+    },
+    {
+      "id": "kuaishou-03-55",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "不如九寨沟",
+      "keywords": [
+        "济南",
+        "趵突泉",
+        "大明湖",
+        "千佛山"
+      ],
+      "likes": 0,
+      "date": "2026-11-25"
+    },
+    {
+      "id": "kuaishou-03-56",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "positive",
+      "content": "水上水下，第一泉真漂亮",
+      "keywords": [
+        "济南",
+        "趵突泉",
+        "大明湖",
+        "千佛山"
+      ],
+      "likes": 0,
+      "date": "2026-11-23"
+    },
+    {
+      "id": "kuaishou-03-57",
+      "topicId": "kuaishou-03",
+      "platform": "快手",
+      "city": "济南",
+      "sentiment": "neutral",
+      "content": "趵突泉，泉水清澈见底，三股水柱昼夜不息喷涌，宛如三条洁白玉带，在碧波中翩翩起舞！点赞",
+      "keywords": [
+        "趵突泉"
+      ],
+      "likes": 0,
+      "date": "2026-11-20"
+    },
+    {
+      "id": "kuaishou-04-01",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "positive",
+      "content": "爬泰山真的是好壮观。",
+      "keywords": [
+        "泰山"
+      ],
+      "likes": 0,
+      "date": "2026-12-09"
+    },
+    {
+      "id": "kuaishou-04-02",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "有一禾中言兑不上一来的反胃",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-11-28"
+    },
+    {
+      "id": "kuaishou-04-03",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "配爬是什么价？",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-11-27"
+    },
+    {
+      "id": "kuaishou-04-04",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "人家所谓的陪爬大部分都是录视频",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-04-05",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "这个行业不允许出现在泰山，这是圣地，不容低俗",
+      "keywords": [
+        "泰山"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-04-06",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "山媛",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-04-07",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "欣赏不来瑜伽裤",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-04-08",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "good",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-04-09",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "去爬了干啥",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-04-10",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "圈子会玩",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-04-11",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "有钱烧的",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-04-12",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "positive",
+      "content": "为啥这么多人说瑜伽裤 不好！ 我就觉得很好呀 大家不要带有色的眼镜看事物\n这衣物 方便 轻松 还耐看",
+      "keywords": [
+        "方便"
+      ],
+      "likes": 0,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-04-13",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "你要不会写标题就别写了写了别人也看不懂",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-04-14",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "隔着屏幕谁闻到了屁味的举手🙌🏻",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-04-15",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "negative",
+      "content": "刚开始谁搁这儿乱扔垃圾呢！一看，哦！这仨爬泰山的终于爬上去了啊",
+      "keywords": [
+        "泰山"
+      ],
+      "likes": 0,
+      "date": "2026-12-08"
+    },
+    {
+      "id": "kuaishou-04-16",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "没有那么累的",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-12-08"
+    },
+    {
+      "id": "kuaishou-04-17",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "泰山顶看日出",
+      "keywords": [
+        "泰山",
+        "日出"
+      ],
+      "likes": 0,
+      "date": "2026-12-07"
+    },
+    {
+      "id": "kuaishou-04-18",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "爬山爬山  爬到最后才是真的山",
+      "keywords": [
+        "爬山"
+      ],
+      "likes": 0,
+      "date": "2026-12-04"
+    },
+    {
+      "id": "kuaishou-04-19",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "艾玛，憋死我了",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-12-01"
+    },
+    {
+      "id": "kuaishou-04-20",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "看得我都喘不上气来",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-11-19"
+    },
+    {
+      "id": "kuaishou-04-21",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "平时疏于锻炼！",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-11-09"
+    },
+    {
+      "id": "kuaishou-04-22",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "自己都笑场了",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-11-09"
+    },
+    {
+      "id": "kuaishou-04-23",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "那一年我也去爬泰山去",
+      "keywords": [
+        "泰山"
+      ],
+      "likes": 0,
+      "date": "2026-11-09"
+    },
+    {
+      "id": "kuaishou-04-24",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "爬上来直接五杀",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-11-09"
+    },
+    {
+      "id": "kuaishou-04-25",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "看的我喉咙干痒",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-11-09"
+    },
+    {
+      "id": "kuaishou-04-26",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "确实是爬上来了",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-11-09"
+    },
+    {
+      "id": "kuaishou-04-27",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "哎妈呀，差点憋死我",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-04-28",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "下山应该做一个滑梯",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-04-29",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "跟末日丧尸似的",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 2,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-04-30",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "扔东西挺有劲的",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-04-31",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "吓死我了，乍一看以为僵尸爬上来了",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-04-32",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "感觉像僵尸",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-04-33",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "爬个山至于吗？",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-04-34",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "寒山寺如何",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-12-09"
+    },
+    {
+      "id": "kuaishou-04-35",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "这样说的话，我真的想试一下看看是不是真的？",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-12-09"
+    },
+    {
+      "id": "kuaishou-04-36",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "去爬",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-12-08"
+    },
+    {
+      "id": "kuaishou-04-37",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "positive",
+      "content": "我一定要去爬",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-12-08"
+    },
+    {
+      "id": "kuaishou-04-38",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "试试一起去",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-12-08"
+    },
+    {
+      "id": "kuaishou-04-39",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "是的",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-12-08"
+    },
+    {
+      "id": "kuaishou-04-40",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "这算是一个带表性建筑了吧那天不走运半路上下雨了",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-12-07"
+    },
+    {
+      "id": "kuaishou-04-41",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "有没有，带她出去旅游因为照片没拍好，而提出分手的",
+      "keywords": [
+        "旅游"
+      ],
+      "likes": 0,
+      "date": "2026-12-07"
+    },
+    {
+      "id": "kuaishou-04-42",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "蛙趣蛙趣",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-12-07"
+    },
+    {
+      "id": "kuaishou-04-43",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "量力而行吧！游玩别伤了自己",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-12-06"
+    },
+    {
+      "id": "kuaishou-04-44",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "在很久之前看到这些视频，我以为泰山有多累多累。直到今天自己去体验了一下，感觉也就那样吧。说的好严重。",
+      "keywords": [
+        "泰山"
+      ],
+      "likes": 0,
+      "date": "2026-12-06"
+    },
+    {
+      "id": "kuaishou-04-45",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "那年国泰民安的表演里面就有我",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-12-06"
+    },
+    {
+      "id": "kuaishou-04-46",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "等中考之后一起爬泰山好吗",
+      "keywords": [
+        "泰山"
+      ],
+      "likes": 1,
+      "date": "2026-12-06"
+    },
+    {
+      "id": "kuaishou-04-47",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "这就是我不想爬山",
+      "keywords": [
+        "爬山"
+      ],
+      "likes": 0,
+      "date": "2026-12-05"
+    },
+    {
+      "id": "kuaishou-04-48",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "为啥我和她互相搀扶着爬到山顶，过了半年还是分了",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-12-05"
+    },
+    {
+      "id": "kuaishou-04-49",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "你们真的不害怕下山的时候摔下去吗",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-12-05"
+    },
+    {
+      "id": "kuaishou-04-50",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "要不？",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-12-05"
+    },
+    {
+      "id": "kuaishou-04-51",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "人性不需要测试 任何人都不靠谱 权衡利弊后上一秒爱你的人 下一刻都会无影无踪",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-12-04"
+    },
+    {
+      "id": "kuaishou-04-52",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "应该不会吧",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-12-04"
+    },
+    {
+      "id": "kuaishou-04-53",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "爬泰山前单身，现在还是单身。",
+      "keywords": [
+        "泰山"
+      ],
+      "likes": 0,
+      "date": "2026-12-04"
+    },
+    {
+      "id": "kuaishou-04-54",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "元旦就去爬！",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-12-03"
+    },
+    {
+      "id": "kuaishou-04-55",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "小时候走路上学，上一坡下一坡的，不上学时候去割猪草牛草，背起上一坡下一坡，栽种庄稼时候也是全靠背，爬坡下坡走的够够的，长大以后好不容易终于脱离苦海，俺才不去爬山活受罪呢",
+      "keywords": [
+        "爬山"
+      ],
+      "likes": 0,
+      "date": "2026-12-03"
+    },
+    {
+      "id": "kuaishou-04-56",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "试试",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-12-03"
+    },
+    {
+      "id": "kuaishou-04-57",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "一个人晚上四个多小时就干上去了",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-12-02"
+    },
+    {
+      "id": "kuaishou-04-58",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "接接接",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-12-08"
+    },
+    {
+      "id": "kuaishou-04-59",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "其实我这个不爬山我也能看，因为我上学起得比较早",
+      "keywords": [
+        "爬山"
+      ],
+      "likes": 0,
+      "date": "2026-12-06"
+    },
+    {
+      "id": "kuaishou-04-60",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "人山人海",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-11-09"
+    },
+    {
+      "id": "kuaishou-04-61",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "这个好像染发了吧",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-11-09"
+    },
+    {
+      "id": "kuaishou-04-62",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "本以为是盗视频的，结果是我没关注",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 1,
+      "date": "2026-11-09"
+    },
+    {
+      "id": "kuaishou-04-63",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "接福",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-11-09"
+    },
+    {
+      "id": "kuaishou-04-64",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "暑假爬的泰山！怎么说呢，走一走，歇一歇还是能爬上去的。然后警告一下，其实到南天门距离山顶还有一段距离，并不是很近",
+      "keywords": [
+        "南天门",
+        "泰山"
+      ],
+      "likes": 1,
+      "date": "2026-11-09"
+    },
+    {
+      "id": "kuaishou-04-65",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "上回我姐姐带我两个外甥去过，我有一个小外甥，他带着我姐姐，还有我哥哥一起上去的。直接就爬到顶了",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-04-66",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "扎头发",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-04-67",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "其实也不用这么麻烦吧，我们农村就有",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-04-68",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "为什么我感觉他长得有点像范特西？",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 1,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-04-69",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "他泰山一爬不欠。",
+      "keywords": [
+        "泰山"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-04-70",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "总结：你们想看",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-04-71",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "negative",
+      "content": "不行了，我看见了，跟我一样同款的书包",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-04-72",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "“你们想看吗”“你们想看”\n每次都有这几句",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-04-73",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "前排",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 1,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-04-74",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "感觉你长的像成成大王",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-04-75",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "接了",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-04-76",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "好浪漫的时间点!",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-04-77",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "9月29号去的，9月30号回来的",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 1,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-04-78",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "我去我去，我弟弟他6岁，我姥姥她57岁，我妈37岁还有我一起爬",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-04-79",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "去过不是很累就是下山的时候腿有点疼",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-04-80",
+      "topicId": "kuaishou-04",
+      "platform": "快手",
+      "city": "泰安",
+      "sentiment": "neutral",
+      "content": "差点累死",
+      "keywords": [
+        "泰山",
+        "泰安",
+        "红门",
+        "南天门"
+      ],
+      "likes": 1,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-05-01",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "positive",
+      "content": "窑头路东篱小灶可是我私藏的下饭小馆，便宜好吃，物美价廉，真心安利给爱吃家常菜的朋友",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-11-26"
+    },
+    {
+      "id": "kuaishou-05-02",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "其实说破天就是烟熏味的大饼卷肉",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-05-03",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "我还以为只是那个蘸错的视频呢",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-05-04",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "我发现了，我只爱吃皮",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-05-05",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "你的美食分享总是那么有爱，每次看完都忍不住想动手试试，感谢你的灵感！",
+      "keywords": [
+        "美食"
+      ],
+      "likes": 0,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-05-06",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "positive",
+      "content": "淄博欢迎你",
+      "keywords": [
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-05-07",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "positive",
+      "content": "推荐一家",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-05-08",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "我就是大理人",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-05-09",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "negative",
+      "content": "不好吃",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-06-12"
+    },
+    {
+      "id": "kuaishou-05-10",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "negative",
+      "content": "我觉得这个饼不太好吃 但串很香",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-06-12"
+    },
+    {
+      "id": "kuaishou-05-11",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "这是几几年",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 1,
+      "date": "2026-06-12"
+    },
+    {
+      "id": "kuaishou-05-12",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "positive",
+      "content": "觉得还是没有沂水炸串好吃",
+      "keywords": [
+        "沂水"
+      ],
+      "likes": 0,
+      "date": "2026-06-12"
+    },
+    {
+      "id": "kuaishou-05-13",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "我试过",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-06-12"
+    },
+    {
+      "id": "kuaishou-05-14",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "negative",
+      "content": "不知道怎么回事，到那时候得自己考，也不知道是人家店串的原因，还是我爹烤的原因，难吃的要死",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-06-12"
+    },
+    {
+      "id": "kuaishou-05-15",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "来徐州",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-06-12"
+    },
+    {
+      "id": "kuaishou-05-16",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "我去年去吃了，人可多了",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-06-12"
+    },
+    {
+      "id": "kuaishou-05-17",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "武汉加油",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-06-12"
+    },
+    {
+      "id": "kuaishou-05-18",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "negative",
+      "content": "淄博烧烤真的不好吃不要来！！",
+      "keywords": [
+        "淄博烧烤"
+      ],
+      "likes": 0,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-05-19",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "饿了饿了",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-05-20",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "这个好",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 1,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-05-21",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "positive",
+      "content": "好想去",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-12-06"
+    },
+    {
+      "id": "kuaishou-05-22",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "先说你是男是女？",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-05-23",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "你怎么干吃不胖",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-05-24",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "这烤猪蹄我真还没吃过呢，看到就来食欲了",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-05-25",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "positive",
+      "content": "拍的真好，来滨州拍一期啊",
+      "keywords": [
+        "滨州"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-05-26",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "又出来一个，解子。",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 1,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-05-27",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "位置在哪",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-05-28",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "positive",
+      "content": "好烧烤好吃太有食欲了。",
+      "keywords": [
+        "烧烤"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-05-29",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "positive",
+      "content": "我相信淄博肯定有好吃的烧烤，但是我上次在步行街对过吃的那个淄博烧烤一家人闹肚子两天，",
+      "keywords": [
+        "淄博烧烤"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-05-30",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "有些太忙的店",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-05-31",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "negative",
+      "content": "别去，我是淄博的，我去过他那里一回，他就是摆摆而已，他那里的肉少的要命，千万别去",
+      "keywords": [
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-05-32",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "男的，女的",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-05-33",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "positive",
+      "content": "看着不错啊",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-05-34",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "positive",
+      "content": "淄博烧烤吃的是人间烟火气，人情世故，氛围特别好，味道一般，不喜勿喷，人气大不如前，",
+      "keywords": [
+        "淄博烧烤"
+      ],
+      "likes": 0,
+      "date": "2026-06-12"
+    },
+    {
+      "id": "kuaishou-05-35",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "positive",
+      "content": "来解放路十路口，临沂最便宜的烧烤，",
+      "keywords": [
+        "临沂",
+        "烧烤"
+      ],
+      "likes": 0,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-05-36",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "主播，你又胖了",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-05-37",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "你吃那么多为什么还那么瘦啊",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-05-38",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "好远啊",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-05-39",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "碳碳咋还是那么瘦",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-05-40",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "我一个月才1500块钱的工资，这一顿饭得多少钱",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-05-41",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "和 东北  烧烤 没个比",
+      "keywords": [
+        "烧烤"
+      ],
+      "likes": 2,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-05-42",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "碳碳是男的还是女的，有没有人知道",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-05-43",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "那黄粉是啥",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-05-44",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "大哥，你是男是女",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 1,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-05-45",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "一定要来",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-12-06"
+    },
+    {
+      "id": "kuaishou-05-46",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "没来宝鸡吃美食就真的不会了",
+      "keywords": [
+        "美食"
+      ],
+      "likes": 0,
+      "date": "2026-12-06"
+    },
+    {
+      "id": "kuaishou-05-47",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "来宝鸡吃美食",
+      "keywords": [
+        "美食"
+      ],
+      "likes": 0,
+      "date": "2026-12-06"
+    },
+    {
+      "id": "kuaishou-05-48",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "小子，来宝鸡吃",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-12-06"
+    },
+    {
+      "id": "kuaishou-05-49",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "来昆明的龙头街星期三。",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-12-06"
+    },
+    {
+      "id": "kuaishou-05-50",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "我10月多去的时候怎么没有",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-12-06"
+    },
+    {
+      "id": "kuaishou-05-51",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "还得是要有钱",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 1,
+      "date": "2026-12-02"
+    },
+    {
+      "id": "kuaishou-05-52",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "去过淄博也去过这个八大局特别好八大局这个街道有很多的这个紫梅饼和锅贴",
+      "keywords": [
+        "八大局",
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-12-01"
+    },
+    {
+      "id": "kuaishou-05-53",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "人山人海的活动",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-12-01"
+    },
+    {
+      "id": "kuaishou-05-54",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "有钱人",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-11-30"
+    },
+    {
+      "id": "kuaishou-05-55",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "有钱就是豪横",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-11-29"
+    },
+    {
+      "id": "kuaishou-05-56",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "那个老板娘真有格局",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 1,
+      "date": "2026-11-28"
+    },
+    {
+      "id": "kuaishou-05-57",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "商业街哪里没有？",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-11-28"
+    },
+    {
+      "id": "kuaishou-05-58",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "什么时候再去，我去找你",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-11-28"
+    },
+    {
+      "id": "kuaishou-05-59",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "他的钱包永远是个迷",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-11-27"
+    },
+    {
+      "id": "kuaishou-05-60",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "positive",
+      "content": "淄博应该感谢你，我就是看了你的视频去的，确实很值得一去",
+      "keywords": [
+        "淄博"
+      ],
+      "likes": 0,
+      "date": "2026-11-27"
+    },
+    {
+      "id": "kuaishou-05-61",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "negative",
+      "content": "感觉八大局没有前两年实在了有点商业化了，有一家卖手工辣条的60一斤。价格太贵了",
+      "keywords": [
+        "八大局",
+        "商业化"
+      ],
+      "likes": 0,
+      "date": "2026-11-26"
+    },
+    {
+      "id": "kuaishou-05-62",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "positive",
+      "content": "他的粉色真幸福",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-11-23"
+    },
+    {
+      "id": "kuaishou-05-63",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "negative",
+      "content": "千万别去牧羊村烧烤，服务态度太差了，钱挣多了，店大欺客",
+      "keywords": [
+        "烧烤",
+        "服务"
+      ],
+      "likes": 0,
+      "date": "2026-11-22"
+    },
+    {
+      "id": "kuaishou-05-64",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "positive",
+      "content": "我去的时候没这么热闹啊？！",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-11-21"
+    },
+    {
+      "id": "kuaishou-05-65",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "positive",
+      "content": "我也想去",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-11-20"
+    },
+    {
+      "id": "kuaishou-05-66",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "能来昆明步行街吗？",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-11-20"
+    },
+    {
+      "id": "kuaishou-05-67",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "positive",
+      "content": "好吃又好玩哇哦🎉",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-11-17"
+    },
+    {
+      "id": "kuaishou-05-68",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "人真多啊",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-11-15"
+    },
+    {
+      "id": "kuaishou-05-69",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "只能说发展太速度了",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-11-09"
+    },
+    {
+      "id": "kuaishou-05-70",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "大爷怎么流鼻血了",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-11-09"
+    },
+    {
+      "id": "kuaishou-05-71",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "positive",
+      "content": "济南东篱小灶好吃",
+      "keywords": [
+        "济南"
+      ],
+      "likes": 0,
+      "date": "2026-12-07"
+    },
+    {
+      "id": "kuaishou-05-72",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "我又吃不了",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-12-03"
+    },
+    {
+      "id": "kuaishou-05-73",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "好久没听到这首歌了！",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-11-30"
+    },
+    {
+      "id": "kuaishou-05-74",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "6，你直牛",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-11-22"
+    },
+    {
+      "id": "kuaishou-05-75",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "我也是行车900公里来淄博就是为了这一口烧烤",
+      "keywords": [
+        "淄博",
+        "烧烤"
+      ],
+      "likes": 0,
+      "date": "2026-11-22"
+    },
+    {
+      "id": "kuaishou-05-76",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "我们班同学有人叫彭子博",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-11-21"
+    },
+    {
+      "id": "kuaishou-05-77",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "negative",
+      "content": "后悔那时候没吃淄博烧烤了吗",
+      "keywords": [
+        "淄博烧烤"
+      ],
+      "likes": 0,
+      "date": "2026-11-14"
+    },
+    {
+      "id": "kuaishou-05-78",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "淄博烧烤",
+      "keywords": [
+        "淄博烧烤"
+      ],
+      "likes": 0,
+      "date": "2026-11-14"
+    },
+    {
+      "id": "kuaishou-05-79",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "你那个酱蘸料都弄的少一点有的烧烤店都很咸吃着吃完一个之后至少得喝一吨水",
+      "keywords": [
+        "烧烤"
+      ],
+      "likes": 1,
+      "date": "2026-11-09"
+    },
+    {
+      "id": "kuaishou-05-80",
+      "topicId": "kuaishou-05",
+      "platform": "快手",
+      "city": "淄博",
+      "sentiment": "neutral",
+      "content": "最晚",
+      "keywords": [
+        "淄博",
+        "烧烤",
+        "八大局",
+        "小饼"
+      ],
+      "likes": 0,
+      "date": "2026-11-09"
+    },
+    {
+      "id": "kuaishou-06-01",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "这个是威海哪里？",
+      "keywords": [
+        "威海"
+      ],
+      "likes": 0,
+      "date": "2026-12-08"
+    },
+    {
+      "id": "kuaishou-06-02",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "在山东",
+      "keywords": [
+        "山东"
+      ],
+      "likes": 0,
+      "date": "2026-12-06"
+    },
+    {
+      "id": "kuaishou-06-03",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "辽宁距离首尔只有400公里",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 0,
+      "date": "2026-11-25"
+    },
+    {
+      "id": "kuaishou-06-04",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "你这在哪拍的",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 0,
+      "date": "2026-11-22"
+    },
+    {
+      "id": "kuaishou-06-05",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "真的吗",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 0,
+      "date": "2026-11-09"
+    },
+    {
+      "id": "kuaishou-06-06",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "我去过了",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-06-07",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "positive",
+      "content": "威海玩了5天，总结出一个不踩雷攻略：韩国零食、威海特产直接点外卖，先筛销量高的店。韩国人、朝鲜族朋友和本地人长期回购出来的热门款，比自己随便挑靠谱多了。",
+      "keywords": [
+        "威海",
+        "攻略"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-06-08",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "正经地说，赐我一个威海的朋友",
+      "keywords": [
+        "威海"
+      ],
+      "likes": 0,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-06-09",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "我去了威海全是那种韩式的那种风格",
+      "keywords": [
+        "威海"
+      ],
+      "likes": 0,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-06-10",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "来了",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 2,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-06-11",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "威海我来啦！",
+      "keywords": [
+        "威海"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-06-12",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "到了",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-06-13",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "对面是不是富士山？",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-06-14",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "@他不会来到太平洋了",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-06-15",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "青岛对面这是韩国好吧",
+      "keywords": [
+        "青岛"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-06-16",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "欧尼你能不能从海里游过来找我",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 25,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-06-17",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "去年不是有个人用皮划艇划过去了吗",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 12,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-06-18",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "positive",
+      "content": "啊啊啊 好想威海呀",
+      "keywords": [
+        "威海"
+      ],
+      "likes": 3,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-06-19",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "求歌名",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 0,
+      "date": "2026-04-13"
+    },
+    {
+      "id": "kuaishou-06-20",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "歌名是啥",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 0,
+      "date": "2026-03-14"
+    },
+    {
+      "id": "kuaishou-06-21",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "威海的对面是韩国 那我的对岸会是谁呢",
+      "keywords": [
+        "威海"
+      ],
+      "likes": 0,
+      "date": "2026-03-14"
+    },
+    {
+      "id": "kuaishou-06-22",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "啥时候下雪了",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 0,
+      "date": "2026-02-12"
+    },
+    {
+      "id": "kuaishou-06-23",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "这是威海哪个景区？",
+      "keywords": [
+        "威海",
+        "景区"
+      ],
+      "likes": 4,
+      "date": "2026-02-12"
+    },
+    {
+      "id": "kuaishou-06-24",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "对的。可惜看不到",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 0,
+      "date": "2026-02-12"
+    },
+    {
+      "id": "kuaishou-06-25",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "在威海玩了5天，最想提醒大家的一件事，买韩国零食、威海特产，一定，一定，一定，用外卖！重要的问题说三遍，姐妹们，销量高的韩国店和特产店优先看，毕竟韩国人、朝鲜族人、本地人早就替你试过很多遍了。",
+      "keywords": [
+        "威海"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-06-26",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "开学之前带孩子去玩了三天晒黑好几个度",
+      "keywords": [
+        "孩子"
+      ],
+      "likes": 0,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-06-27",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "的确是那样",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-06-28",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "我去过我去过威海那里超级热的",
+      "keywords": [
+        "威海"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-06-29",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "不是，我家咋成这样了？",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-06-30",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "negative",
+      "content": "刚回来，谁去谁后悔",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-06-31",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "positive",
+      "content": "去威4天能4人能花多钱？？，我想去",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-06-32",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "威海哪里滩",
+      "keywords": [
+        "威海"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-06-33",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "我在泰安，离威海多远",
+      "keywords": [
+        "泰安",
+        "威海"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-06-34",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "海水浴场人潮涌，活力全开！",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 1,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-06-35",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "我月底去，人不会也这么多吧",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 1,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-06-36",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "我也去过几天威海",
+      "keywords": [
+        "威海"
+      ],
+      "likes": 1,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-06-37",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "有谁知道威海有共享自行车吗",
+      "keywords": [
+        "威海"
+      ],
+      "likes": 1,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-06-38",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "现在，现场我就在这里，",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-06-39",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "这是去遭罪的",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-06-40",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "我靠，别来烟台，耽误我干活",
+      "keywords": [
+        "烟台"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-06-41",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "negative",
+      "content": "到好时候了，威海国际海水浴浴场又到了人挤人的时候了",
+      "keywords": [
+        "威海"
+      ],
+      "likes": 1,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-06-42",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "是高区那里吗",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-06-43",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "不收费",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-06-44",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "这两天天气不热，二十五六度。",
+      "keywords": [
+        "天气"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-06-45",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "海水平静吗，能下海吧",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-06-46",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "去年去的时候没这么的人多",
+      "keywords": [
+        "人多"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-06-47",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "来大草原吧，太凉快了",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 3,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-06-48",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "可以搭帐篷吗？自己带的",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-06-49",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "positive",
+      "content": "我六月分去的  人少  拍照不错",
+      "keywords": [
+        "拍照",
+        "人少"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-06-50",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "人真多",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-06-51",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "这人也太多了",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-06-52",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "本地人没去过",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 1,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-06-53",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "这么多人吗，还有住的地方吗？打算最近去",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-06-54",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "大美威海",
+      "keywords": [
+        "威海"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-06-55",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "我去年7月18号去的这里",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-06-56",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "positive",
+      "content": "美丽的海边",
+      "keywords": [
+        "海边"
+      ],
+      "likes": 0,
+      "date": "2026-06-12"
+    },
+    {
+      "id": "kuaishou-06-57",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "就是人多",
+      "keywords": [
+        "人多"
+      ],
+      "likes": 0,
+      "date": "2026-06-12"
+    },
+    {
+      "id": "kuaishou-06-58",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "下雪的时候再去",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 0,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-06-59",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "positive",
+      "content": "真漂亮",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 0,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-06-60",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "咱也打个卡",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 0,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-06-61",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "西涝台烟墩后",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 0,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-06-62",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "筷子尝遍百味，却最懂空碗的寂寞",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 1,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-06-63",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "岁月失语，惟石能言，时光留痕",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 0,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-06-64",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "这两天去的。美",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 1,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-06-65",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "威海火炬八街",
+      "keywords": [
+        "火炬八街",
+        "威海"
+      ],
+      "likes": 2,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-06-66",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "人多吗明早就到了",
+      "keywords": [
+        "人多"
+      ],
+      "likes": 0,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-06-67",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "positive",
+      "content": "欢迎各位来消费",
+      "keywords": [
+        "消费"
+      ],
+      "likes": 1,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-06-68",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "拍的美",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 1,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-06-69",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "八廓街吗？",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 1,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-06-70",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "这个地方，山东哪里？",
+      "keywords": [
+        "山东"
+      ],
+      "likes": 1,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-06-71",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "这是威海哪里",
+      "keywords": [
+        "威海"
+      ],
+      "likes": 1,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-06-72",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "positive",
+      "content": "魅力威海欢迎全国各地的朋友来做客",
+      "keywords": [
+        "威海"
+      ],
+      "likes": 2,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-06-73",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "positive",
+      "content": "景区，好热闹",
+      "keywords": [
+        "景区"
+      ],
+      "likes": 1,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-06-74",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "那个沉船还在吗",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 2,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-06-75",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "我去过\n布鲁维斯后不要晚上看看不清\n国际海水浴场可以，但是可能有人往里尿\n那香海也可以\n神雕山峡口动物园很大，腿可能会报废",
+      "keywords": [
+        "那香海"
+      ],
+      "likes": 1,
+      "date": "2026-11-25"
+    },
+    {
+      "id": "kuaishou-06-76",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "确实很忧郁的",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 0,
+      "date": "2026-11-22"
+    },
+    {
+      "id": "kuaishou-06-77",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "我是威海入",
+      "keywords": [
+        "威海"
+      ],
+      "likes": 0,
+      "date": "2026-11-09"
+    },
+    {
+      "id": "kuaishou-06-78",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "去过",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 0,
+      "date": "2026-11-09"
+    },
+    {
+      "id": "kuaishou-06-79",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "neutral",
+      "content": "想你的风吹到了威海",
+      "keywords": [
+        "威海"
+      ],
+      "likes": 0,
+      "date": "2026-11-09"
+    },
+    {
+      "id": "kuaishou-06-80",
+      "topicId": "kuaishou-06",
+      "platform": "快手",
+      "city": "威海",
+      "sentiment": "positive",
+      "content": "4月份还下雪吗4月份想去",
+      "keywords": [
+        "威海",
+        "刘公岛",
+        "成山头",
+        "猫头山"
+      ],
+      "likes": 0,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "kuaishou-07-01",
+      "topicId": "kuaishou-07",
+      "platform": "快手",
+      "city": "烟台",
+      "sentiment": "positive",
+      "content": "祖国的山山水水，处处人间仙境，自然美景令人陶醉。每个景点美景各有千秋，值得大家去欣赏。谢谢快手极速版平台分享旅游推荐官",
+      "keywords": [
+        "景点",
+        "旅游"
+      ],
+      "likes": 0,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-07-02",
+      "topicId": "kuaishou-07",
+      "platform": "快手",
+      "city": "烟台",
+      "sentiment": "neutral",
+      "content": "一下午能玩玩吗",
+      "keywords": [
+        "烟台",
+        "蓬莱",
+        "养马岛",
+        "长岛"
+      ],
+      "likes": 0,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-07-03",
+      "topicId": "kuaishou-07",
+      "platform": "快手",
+      "city": "烟台",
+      "sentiment": "neutral",
+      "content": "一天能玩完吗",
+      "keywords": [
+        "烟台",
+        "蓬莱",
+        "养马岛",
+        "长岛"
+      ],
+      "likes": 0,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-07-04",
+      "topicId": "kuaishou-07",
+      "platform": "快手",
+      "city": "烟台",
+      "sentiment": "neutral",
+      "content": "跟着攻略去旅行",
+      "keywords": [
+        "攻略",
+        "旅行"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-07-05",
+      "topicId": "kuaishou-07",
+      "platform": "快手",
+      "city": "烟台",
+      "sentiment": "neutral",
+      "content": "这是烟台哪里",
+      "keywords": [
+        "烟台"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-07-06",
+      "topicId": "kuaishou-07",
+      "platform": "快手",
+      "city": "烟台",
+      "sentiment": "neutral",
+      "content": "这是大庆湿地公园，我们这，",
+      "keywords": [
+        "公园"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-07-07",
+      "topicId": "kuaishou-07",
+      "platform": "快手",
+      "city": "烟台",
+      "sentiment": "neutral",
+      "content": "瞎搞，把烟台海边搞瞎了",
+      "keywords": [
+        "烟台",
+        "海边"
+      ],
+      "likes": 0,
+      "date": "2026-06-12"
+    },
+    {
+      "id": "kuaishou-07-08",
+      "topicId": "kuaishou-07",
+      "platform": "快手",
+      "city": "烟台",
+      "sentiment": "neutral",
+      "content": "俺烟台啥时候成南方了",
+      "keywords": [
+        "烟台"
+      ],
+      "likes": 0,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-07-09",
+      "topicId": "kuaishou-07",
+      "platform": "快手",
+      "city": "烟台",
+      "sentiment": "neutral",
+      "content": "烟台这椰子树，是真椰子树吗？",
+      "keywords": [
+        "烟台"
+      ],
+      "likes": 0,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-07-10",
+      "topicId": "kuaishou-07",
+      "platform": "快手",
+      "city": "烟台",
+      "sentiment": "neutral",
+      "content": "模型",
+      "keywords": [
+        "烟台",
+        "蓬莱",
+        "养马岛",
+        "长岛"
+      ],
+      "likes": 0,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-07-11",
+      "topicId": "kuaishou-07",
+      "platform": "快手",
+      "city": "烟台",
+      "sentiment": "neutral",
+      "content": "烟台会有椰子树",
+      "keywords": [
+        "烟台"
+      ],
+      "likes": 1,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-07-12",
+      "topicId": "kuaishou-07",
+      "platform": "快手",
+      "city": "烟台",
+      "sentiment": "neutral",
+      "content": "椰子树都是假的",
+      "keywords": [
+        "烟台",
+        "蓬莱",
+        "养马岛",
+        "长岛"
+      ],
+      "likes": 1,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-07-13",
+      "topicId": "kuaishou-07",
+      "platform": "快手",
+      "city": "烟台",
+      "sentiment": "neutral",
+      "content": "烟台大学东边",
+      "keywords": [
+        "烟台"
+      ],
+      "likes": 1,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-07-14",
+      "topicId": "kuaishou-07",
+      "platform": "快手",
+      "city": "烟台",
+      "sentiment": "neutral",
+      "content": "烟台椰子树冬天咋办",
+      "keywords": [
+        "烟台",
+        "冬天"
+      ],
+      "likes": 3,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-07-15",
+      "topicId": "kuaishou-07",
+      "platform": "快手",
+      "city": "烟台",
+      "sentiment": "neutral",
+      "content": "确实是烟台，莱山海边",
+      "keywords": [
+        "烟台",
+        "海边"
+      ],
+      "likes": 0,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-07-16",
+      "topicId": "kuaishou-07",
+      "platform": "快手",
+      "city": "烟台",
+      "sentiment": "positive",
+      "content": "好美，好想去",
+      "keywords": [
+        "烟台",
+        "蓬莱",
+        "养马岛",
+        "长岛"
+      ],
+      "likes": 1,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-07-17",
+      "topicId": "kuaishou-07",
+      "platform": "快手",
+      "city": "烟台",
+      "sentiment": "neutral",
+      "content": "好像是龙口",
+      "keywords": [
+        "龙口"
+      ],
+      "likes": 0,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-07-18",
+      "topicId": "kuaishou-07",
+      "platform": "快手",
+      "city": "烟台",
+      "sentiment": "neutral",
+      "content": "这是烟台什么地方",
+      "keywords": [
+        "烟台"
+      ],
+      "likes": 1,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-07-19",
+      "topicId": "kuaishou-07",
+      "platform": "快手",
+      "city": "烟台",
+      "sentiment": "neutral",
+      "content": "我去过烟台海边没有见过。",
+      "keywords": [
+        "烟台",
+        "海边"
+      ],
+      "likes": 2,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-07-20",
+      "topicId": "kuaishou-07",
+      "platform": "快手",
+      "city": "烟台",
+      "sentiment": "neutral",
+      "content": "我还以为椰子树结椰子",
+      "keywords": [
+        "烟台",
+        "蓬莱",
+        "养马岛",
+        "长岛"
+      ],
+      "likes": 0,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-07-21",
+      "topicId": "kuaishou-07",
+      "platform": "快手",
+      "city": "烟台",
+      "sentiment": "neutral",
+      "content": "这里是烟台哪里？",
+      "keywords": [
+        "烟台"
+      ],
+      "likes": 0,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-08-01",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "neutral",
+      "content": "派出所里送",
+      "keywords": [
+        "日照",
+        "万平口",
+        "灯塔",
+        "山海天"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-08-02",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "positive",
+      "content": "来日照住宿推荐第三海水浴场这边。日照游玩中心位置，去哪里都方便",
+      "keywords": [
+        "日照",
+        "住宿",
+        "方便"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-08-03",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "neutral",
+      "content": "本地人，随便问",
+      "keywords": [
+        "日照",
+        "万平口",
+        "灯塔",
+        "山海天"
+      ],
+      "likes": 0,
+      "date": "2026-07-12"
+    },
+    {
+      "id": "kuaishou-08-04",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "positive",
+      "content": "日照真的好玩吗",
+      "keywords": [
+        "日照"
+      ],
+      "likes": 0,
+      "date": "2026-06-12"
+    },
+    {
+      "id": "kuaishou-08-05",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "neutral",
+      "content": "直接去青岛就行",
+      "keywords": [
+        "青岛"
+      ],
+      "likes": 0,
+      "date": "2026-06-12"
+    },
+    {
+      "id": "kuaishou-08-06",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "neutral",
+      "content": "我今天刚从日照回来",
+      "keywords": [
+        "日照"
+      ],
+      "likes": 1,
+      "date": "2026-06-12"
+    },
+    {
+      "id": "kuaishou-08-07",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "positive",
+      "content": "来山东，一定不要错过这风景，真的很美",
+      "keywords": [
+        "山东"
+      ],
+      "likes": 0,
+      "date": "2026-06-12"
+    },
+    {
+      "id": "kuaishou-08-08",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "negative",
+      "content": "一天吵吵把火看你从哪出发",
+      "keywords": [
+        "日照",
+        "万平口",
+        "灯塔",
+        "山海天"
+      ],
+      "likes": 1,
+      "date": "2026-06-12"
+    },
+    {
+      "id": "kuaishou-08-09",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "positive",
+      "content": "去过了，没有那么好，但也不错",
+      "keywords": [
+        "日照",
+        "万平口",
+        "灯塔",
+        "山海天"
+      ],
+      "likes": 0,
+      "date": "2026-06-12"
+    },
+    {
+      "id": "kuaishou-08-10",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "neutral",
+      "content": "第一次来山东，你一定不要错过这风景",
+      "keywords": [
+        "山东"
+      ],
+      "likes": 0,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-08-11",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "neutral",
+      "content": "自驾游最自由",
+      "keywords": [
+        "自驾游"
+      ],
+      "likes": 0,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-08-12",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "neutral",
+      "content": "关于日照旅游的所有问题，评论区里有问必答，实话实说",
+      "keywords": [
+        "日照",
+        "旅游"
+      ],
+      "likes": 0,
+      "date": "2026-05-13"
+    },
+    {
+      "id": "kuaishou-08-13",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "neutral",
+      "content": "赶海只能捡点小海螺，石头蟹",
+      "keywords": [
+        "赶海"
+      ],
+      "likes": 0,
+      "date": "2026-11-26"
+    },
+    {
+      "id": "kuaishou-08-14",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "neutral",
+      "content": "在哪里？怎么去",
+      "keywords": [
+        "日照",
+        "万平口",
+        "灯塔",
+        "山海天"
+      ],
+      "likes": 0,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-08-15",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "neutral",
+      "content": "你很明白，请问退潮和长潮倒底是怎么回事",
+      "keywords": [
+        "日照",
+        "万平口",
+        "灯塔",
+        "山海天"
+      ],
+      "likes": 0,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-08-16",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "neutral",
+      "content": "现在去哪里赶海才最好？",
+      "keywords": [
+        "赶海"
+      ],
+      "likes": 0,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-08-17",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "positive",
+      "content": "现在哪些地方港台最漂亮，能感到这些感觉。",
+      "keywords": [
+        "日照",
+        "万平口",
+        "灯塔",
+        "山海天"
+      ],
+      "likes": 0,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-08-18",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "neutral",
+      "content": "网上赶海视频是为了钓鱼",
+      "keywords": [
+        "赶海"
+      ],
+      "likes": 0,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-08-19",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "neutral",
+      "content": "去哪个海都人比石头还多",
+      "keywords": [
+        "日照",
+        "万平口",
+        "灯塔",
+        "山海天"
+      ],
+      "likes": 0,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-08-20",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "neutral",
+      "content": "不怕核污染了么",
+      "keywords": [
+        "日照",
+        "万平口",
+        "灯塔",
+        "山海天"
+      ],
+      "likes": 0,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-08-21",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "negative",
+      "content": "日照，再也不去了，太坑了",
+      "keywords": [
+        "日照"
+      ],
+      "likes": 0,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-08-22",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "neutral",
+      "content": "你他喵的也是假的",
+      "keywords": [
+        "日照",
+        "万平口",
+        "灯塔",
+        "山海天"
+      ],
+      "likes": 0,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-08-23",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "neutral",
+      "content": "看你也是网上",
+      "keywords": [
+        "日照",
+        "万平口",
+        "灯塔",
+        "山海天"
+      ],
+      "likes": 0,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-08-24",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "neutral",
+      "content": "嗯我就相信你",
+      "keywords": [
+        "日照",
+        "万平口",
+        "灯塔",
+        "山海天"
+      ],
+      "likes": 0,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-08-25",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "positive",
+      "content": "好想赶海",
+      "keywords": [
+        "赶海"
+      ],
+      "likes": 0,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-08-26",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "neutral",
+      "content": "在哪里",
+      "keywords": [
+        "日照",
+        "万平口",
+        "灯塔",
+        "山海天"
+      ],
+      "likes": 0,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-08-27",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "neutral",
+      "content": "海边当地人赶海的都快比海鲜多少，还能留给外地人？",
+      "keywords": [
+        "赶海",
+        "海边",
+        "海鲜"
+      ],
+      "likes": 0,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-08-28",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "neutral",
+      "content": "明天去怎么找你",
+      "keywords": [
+        "日照",
+        "万平口",
+        "灯塔",
+        "山海天"
+      ],
+      "likes": 0,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-08-29",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "neutral",
+      "content": "日照都是骗人的。",
+      "keywords": [
+        "日照"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-08-30",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "neutral",
+      "content": "多少钱住宿",
+      "keywords": [
+        "住宿"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-08-31",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "neutral",
+      "content": "在我们这边一桶一桶的真的不是梦",
+      "keywords": [
+        "日照",
+        "万平口",
+        "灯塔",
+        "山海天"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-08-32",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "neutral",
+      "content": "现在还有一群说是潜水直播抓货的，作为一个海边长大的人，我看了都想笑，太假了，只能忽悠内地人！",
+      "keywords": [
+        "海边"
+      ],
+      "likes": 2,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-08-33",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "neutral",
+      "content": "耍那么多视频你的视频是最真实的",
+      "keywords": [
+        "日照",
+        "万平口",
+        "灯塔",
+        "山海天"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-08-34",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "neutral",
+      "content": "27-28号能赶海吗",
+      "keywords": [
+        "赶海"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-08-35",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "neutral",
+      "content": "只能退几百米",
+      "keywords": [
+        "日照",
+        "万平口",
+        "灯塔",
+        "山海天"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-08-36",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "neutral",
+      "content": "我去的地方沙子上面全是洞，一挖都是螃蟹",
+      "keywords": [
+        "日照",
+        "万平口",
+        "灯塔",
+        "山海天"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-08-37",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "negative",
+      "content": "这个不好玩",
+      "keywords": [
+        "日照",
+        "万平口",
+        "灯塔",
+        "山海天"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-08-38",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "neutral",
+      "content": "一招",
+      "keywords": [
+        "日照",
+        "万平口",
+        "灯塔",
+        "山海天"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-08-39",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "neutral",
+      "content": "在什么地方赶海",
+      "keywords": [
+        "赶海"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-08-40",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "neutral",
+      "content": "说的实话",
+      "keywords": [
+        "日照",
+        "万平口",
+        "灯塔",
+        "山海天"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-08-41",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "positive",
+      "content": "谁推荐一个地方，不用必须赶到海货",
+      "keywords": [
+        "日照",
+        "万平口",
+        "灯塔",
+        "山海天"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-08-42",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "neutral",
+      "content": "赶海需要看赶海表，你以为什么时候去都有？",
+      "keywords": [
+        "赶海"
+      ],
+      "likes": 1,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-08-43",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "neutral",
+      "content": "昨晚去的！工具不少，东西几本没有",
+      "keywords": [
+        "日照",
+        "万平口",
+        "灯塔",
+        "山海天"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-08-44",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "positive",
+      "content": "真的喜欢赶海",
+      "keywords": [
+        "赶海"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-08-45",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "positive",
+      "content": "赶海就是玩的*要求不要那么高*玩得开心就好",
+      "keywords": [
+        "赶海"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-08-46",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "positive",
+      "content": "很不错的地方！",
+      "keywords": [
+        "日照",
+        "万平口",
+        "灯塔",
+        "山海天"
+      ],
+      "likes": 0,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "kuaishou-08-47",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "neutral",
+      "content": "能捡着贝壳和海星一类的吗？明天我们就要去日照了",
+      "keywords": [
+        "日照"
+      ],
+      "likes": 1,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-08-48",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "positive",
+      "content": "风景真好，值得一看",
+      "keywords": [
+        "日照",
+        "万平口",
+        "灯塔",
+        "山海天"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-08-49",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "neutral",
+      "content": "8月1号，下午几点涨潮，几点退潮",
+      "keywords": [
+        "日照",
+        "万平口",
+        "灯塔",
+        "山海天"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-08-50",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "neutral",
+      "content": "看我给的攻略，去玩吧",
+      "keywords": [
+        "攻略"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-08-51",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "positive",
+      "content": "我们刚从日照回来，玩了六天挺好的呀，视频里那个老张涮鲜强烈推荐，他家海鲜粥真的巨好喝",
+      "keywords": [
+        "日照",
+        "海鲜"
+      ],
+      "likes": 6,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-08-52",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "neutral",
+      "content": "我们每次去日照洗海澡，都会去东夷小镇打卡那个老红糖珍珠鲜牛乳",
+      "keywords": [
+        "东夷小镇",
+        "日照",
+        "打卡"
+      ],
+      "likes": 1,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-08-53",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "neutral",
+      "content": "关于日照旅游的所有问题，都可以直接打在评论区里，本地土著主打一个实话实说有问必答",
+      "keywords": [
+        "日照",
+        "旅游"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    },
+    {
+      "id": "kuaishou-08-54",
+      "topicId": "kuaishou-08",
+      "platform": "快手",
+      "city": "日照",
+      "sentiment": "neutral",
+      "content": "8月的号玩的东西和住宿会不会涨价？",
+      "keywords": [
+        "住宿"
+      ],
+      "likes": 0,
+      "date": "2026-08-11"
+    }
+  ]
+}

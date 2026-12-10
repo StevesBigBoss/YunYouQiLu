@@ -3,10 +3,11 @@ import { readManifest, writeManifest, writeNormalized, PROJECT_ROOT } from './li
 import { sleep } from './lib/util.mjs'
 import * as weather from './sources/weather.mjs'
 import * as quake from './sources/quake.mjs'
+import * as alerts from './sources/alerts.mjs'
 import * as heritage from './sources/heritage.mjs'
 import * as news from './sources/news.mjs'
 
-const SOURCES = [weather, quake, heritage, news]
+const SOURCES = [weather, quake, alerts, heritage, news]
 
 const argv = process.argv.slice(2)
 if (argv.includes('--list') || argv.includes('-l')) {

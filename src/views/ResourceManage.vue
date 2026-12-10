@@ -37,13 +37,25 @@
         >
           <div class="map-headline">{{ t('资源点位管理地图 · 点击 / 拖动点位') }}</div>
 
-          <div class="map-legend">
-            <div class="legend-head">{{ t('资源点状态') }}</div>
-            <div class="legend-row"><i class="dot normal"></i>{{ t('正常') }}<b>{{ statusCounts.normal }}</b></div>
-            <div class="legend-row"><i class="dot warn"></i>{{ t('维护中') }}<b>{{ statusCounts.maintain }}</b></div>
-            <div class="legend-row"><i class="dot off"></i>{{ t('已关闭') }}<b>{{ statusCounts.closed }}</b></div>
-            <div class="legend-row"><i class="dot conflict"></i>{{ t('红线冲突') }}<b>{{ conflictCount }}</b></div>
-            <div class="legend-tip">{{ t('点击点位：编辑 / 删除；拖动选中点位：调整坐标') }}</div>
+          <div class="map-legend" :class="{ collapsed: legendCollapsed }">
+            <div class="legend-head-row">
+              <div v-show="!legendCollapsed" class="legend-head">{{ t('资源点状态') }}</div>
+              <button
+                class="panel-toggle"
+                type="button"
+                :aria-label="legendCollapsed ? t('展开') : t('收起')"
+                @click="legendCollapsed = !legendCollapsed"
+              >
+                {{ legendCollapsed ? '+' : '–' }}
+              </button>
+            </div>
+            <template v-if="!legendCollapsed">
+              <div class="legend-row"><i class="dot normal"></i>{{ t('正常') }}<b>{{ statusCounts.normal }}</b></div>
+              <div class="legend-row"><i class="dot warn"></i>{{ t('维护中') }}<b>{{ statusCounts.maintain }}</b></div>
+              <div class="legend-row"><i class="dot off"></i>{{ t('已关闭') }}<b>{{ statusCounts.closed }}</b></div>
+              <div class="legend-row"><i class="dot conflict"></i>{{ t('红线冲突') }}<b>{{ conflictCount }}</b></div>
+              <div class="legend-tip">{{ t('点击点位：编辑 / 删除；拖动选中点位：调整坐标') }}</div>
+            </template>
           </div>
 
           <div v-if="mode === 'add'" class="map-add-tip">
@@ -354,6 +366,7 @@ function loadResources(): EditableResource[] {
 const resources = ref<EditableResource[]>(loadResources())
 const mode = ref<EditorMode>('view')
 const selectedId = ref('')
+const legendCollapsed = ref(true)
 const keyword = ref('')
 const filterType = ref('all')
 const filterCity = ref('all')
@@ -598,7 +611,7 @@ async function setupAdminBase(m: L.Map) {
     }).addTo(m)
 
     refreshCityLabels()
-    m.fitBounds(cityLayer.getBounds(), { padding: [22, 22], animate: false })
+    m.fitBounds(cityLayer.getBounds(), { padding: [14, 14], animate: false })
   } catch (err) {
     console.error(err)
   }
@@ -1177,6 +1190,50 @@ onBeforeUnmount(() => {
   font-weight: 700;
   color: var(--text-gold);
 }
+.legend-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.legend-head-row .legend-head { margin-bottom: 0; }
+.map-legend:not(.collapsed) .legend-head-row { margin-bottom: 6px; }
+.panel-toggle {
+  cursor: pointer;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 16px;
+  padding: 0 4px;
+  line-height: 1;
+  border: none;
+  background: transparent;
+  transition: color 0.2s ease;
+}
+.panel-toggle:hover { color: var(--text-gold); }
+.map-legend.collapsed {
+  min-width: 0;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+.map-legend.collapsed .legend-head-row { gap: 0; }
+.map-legend.collapsed .panel-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--border-light);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  box-shadow: var(--shadow-card);
+  color: var(--text-gold);
+  font-size: 20px;
+}
 .legend-row {
   display: flex;
   align-items: center;
@@ -1271,9 +1328,9 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  width: 24px;
-  height: 24px;
-  border: 2px solid #FFFFFF;
+  width: 19px;
+  height: 19px;
+  border: 1.5px solid #FFFFFF;
   border-radius: 50%;
   background: var(--res-color, var(--color-gold));
   color: #FFFFFF;

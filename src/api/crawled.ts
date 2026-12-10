@@ -1,5 +1,6 @@
 import weatherJson from '../../data/normalized/weather.json'
 import quakeJson from '../../data/normalized/quake.json'
+import alertsJson from '../../data/normalized/alerts.json'
 import heritageJson from '../../data/normalized/heritage.json'
 import newsJson from '../../data/normalized/news.json'
 import { CITY_CENTERS, cityOfArea, citiesInText, distanceKm } from '../config/shandongRegions'
@@ -65,6 +66,27 @@ interface RawQuakeFile {
   events: RawQuakeEvent[]
 }
 
+interface RawAlert {
+  id: string
+  areaId: string
+  areaName: string
+  city: string
+  type: string
+  level: string
+  title: string
+  issuedAt: string
+  lng: number | null
+  lat: number | null
+  url: string
+}
+interface RawAlertFile {
+  source: string
+  note: string
+  fetchedAt: string
+  count: number
+  alerts: RawAlert[]
+}
+
 interface RawHeritageItem {
   id: string
   num: string
@@ -110,6 +132,7 @@ interface RawNewsFile {
 export const dataFetchedAt = {
   weather: (weatherJson as unknown as RawWeatherFile).fetchedAt,
   quake: (quakeJson as unknown as RawQuakeFile).fetchedAt,
+  alerts: (alertsJson as unknown as RawAlertFile).fetchedAt,
   heritage: (heritageJson as unknown as RawHeritageFile).fetchedAt,
   news: (newsJson as unknown as RawNewsFile).fetchedAt,
 }
@@ -119,6 +142,8 @@ export const dataSources = {
   weatherAttribution: (weatherJson as unknown as RawWeatherFile).attribution,
   quake: (quakeJson as unknown as RawQuakeFile).source,
   quakeNote: (quakeJson as unknown as RawQuakeFile).note,
+  alerts: (alertsJson as unknown as RawAlertFile).source,
+  alertsNote: (alertsJson as unknown as RawAlertFile).note,
   heritage: (heritageJson as unknown as RawHeritageFile).source,
   news: (newsJson as unknown as RawNewsFile).source,
   newsNote: (newsJson as unknown as RawNewsFile).note,
@@ -305,6 +330,42 @@ export const quakeInsideCount = quakeEvents.filter((e) => e.insideShandong).leng
 export const quakeMaxMagnitude = quakeEvents.length
   ? Math.max(...quakeEvents.map((e) => e.magnitude))
   : 0
+
+
+const ALERT_LEVELS = ['蓝色', '黄色', '橙色', '红色'] as const
+
+export interface OfficialAlert {
+  id: string
+  areaId: string
+  areaName: string
+  city: string
+  type: string
+  level: AlertLevel | ''
+  title: string
+  issuedAt: string
+  lng: number | null
+  lat: number | null
+  url: string
+}
+
+const alertsFile = alertsJson as unknown as RawAlertFile
+
+export const officialAlerts: OfficialAlert[] = alertsFile.alerts.map((a) => ({
+  id: a.id,
+  areaId: a.areaId,
+  areaName: a.areaName,
+  city: a.city,
+  type: a.type,
+  level: (ALERT_LEVELS as readonly string[]).includes(a.level) ? (a.level as AlertLevel) : '',
+  title: a.title,
+  issuedAt: a.issuedAt,
+  lng: a.lng,
+  lat: a.lat,
+  url: a.url,
+}))
+
+export const alertsFetchedAt = alertsFile.fetchedAt
+export const alertsTotal = officialAlerts.length
 
 
 export interface HeritageRecord {

@@ -5,7 +5,7 @@ import type {
   ResourceTreeNode, ResourceItem, ConflictItem,
   SentimentData, TrendItem, PlatformDist, TopicItem, OpinionAnalysis,
   WordCloudItem, CommentHeat,
-  AccountItem, MarketingTopic, CityPromotion, BrandEvent,
+  AccountItem, MarketingTopic, CityPromotion,
   WaterInfo, WeatherWarn, GeoHazard, FlowWarn, VideoPoint,
   DisasterPredictions, DisasterWarning,
   HeritageItem, ThemeRoute,
@@ -514,12 +514,6 @@ export const mockCityPromotion: CityPromotion[] = [
   { city: '郑州', effect: 58 },
   { city: '徐州', effect: 52 },
   { city: '南京', effect: 45 },
-]
-
-export const mockBrandEvents: BrandEvent[] = [
-  { name: '沿着黄河遇见海', data: { 曝光量: 520000000, 互动量: 1250000, 转化率: 3.2, 带动收入: 8600 } },
-  { name: '黄河文化旅游季', data: { 曝光量: 280000000, 互动量: 680000, 转化率: 2.8, 带动收入: 5200 } },
-  { name: '山东非遗购物节', data: { 曝光量: 150000000, 互动量: 420000, 转化率: 4.1, 带动收入: 3800 } },
 ]
 
 export const mockWaterInfo: WaterInfo = { level: 42.6, flow: 2850, flood: '正常' }

@@ -10,6 +10,7 @@
     "data:sample": "node scripts/use_sample_data.mjs",
     "refresh:social": "node scripts/refresh-social-daily.mjs",
     "import:weibo": "node scripts/import-weibo-social.mjs",
+    "import:kuaishou": "node scripts/import-kuaishou-social.mjs",
     "check:snapshots": "node scripts/check_snapshots.mjs"
   },
   "dependencies": {

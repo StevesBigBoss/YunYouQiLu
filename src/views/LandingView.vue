@@ -23,17 +23,15 @@
 
       <h2
         class="hero-tagline"
-        :aria-label="t('聚焦山东沿黄文旅数据：旅游景点、饮食文化、客流监测、文旅产业、文旅资源、生态舆情、灾害监测、文化遗产、智慧营销')"
+        :aria-label="t('服务山东文旅数据：旅游景点、饮食文化、客流监测、文旅产业、文旅资源、生态舆情、灾害监测、文化遗产、智慧营销')"
       >
-        <span class="tag-static">{{ t('聚焦山东沿黄') }}</span>
+        <span class="tag-static">{{ t('服务山东') }}</span>
         <span class="rotator" aria-hidden="true">
           <Transition name="word" mode="out-in">
             <span :key="featureIndex" class="rot-word">{{ t(FEATURES[featureIndex]) }}</span>
           </Transition>
         </span>
       </h2>
-
-      <p class="hero-note">{{ t('地图、图表与舆情一屏总览 · 文旅数据全景看板') }}</p>
 
       <div class="hero-actions">
         <button class="hero-btn ghost" type="button" @click="enterAsVisitor">{{ t('游客登录') }}</button>
@@ -42,8 +40,6 @@
     </main>
 
     <ImageMarquee class="landing-strip" />
-
-    <footer class="landing-foot">{{ t('山东沿黄九市文旅数据 · 演示环境') }}</footer>
   </div>
 </template>
 
@@ -194,8 +190,7 @@ function goLogin() {
 .hero-name { animation-delay: 0.12s; }
 .hero-sub { animation-delay: 0.18s; }
 .hero-tagline { animation-delay: 0.24s; }
-.hero-note { animation-delay: 0.3s; }
-.hero-actions { animation-delay: 0.36s; }
+.hero-actions { animation-delay: 0.3s; }
 @keyframes hero-rise {
   from {
     opacity: 0;
@@ -285,13 +280,6 @@ html:not([data-locale='zh-CN']):not([data-locale='zh-TW']) .hero-sub {
   opacity: 0;
 }
 
-.hero-note {
-  margin: 10px 0 0;
-  font-size: 14px;
-  letter-spacing: 1px;
-  color: var(--text-muted);
-}
-
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -340,18 +328,6 @@ html:not([data-locale='zh-CN']):not([data-locale='zh-TW']) .hero-sub {
   z-index: 1;
   margin-top: 26px;
   animation: hero-rise 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) 0.42s backwards;
-}
-
-.landing-foot {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 22px;
-  z-index: 1;
-  text-align: center;
-  font-size: 12px;
-  letter-spacing: 1px;
-  color: var(--text-muted);
 }
 
 @media (prefers-reduced-motion: reduce) {

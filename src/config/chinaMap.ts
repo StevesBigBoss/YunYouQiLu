@@ -52,6 +52,8 @@ export interface NationalIntroOptions {
   paddingBottomRight?: L.PointExpression
   hold?: number
   duration?: number
+  /** 落点额外放大级数，仅影响初始定位 */
+  zoomOffset?: number
   onHoldStart?: () => void
   onDollyStart?: () => void
   onFinish?: () => void
@@ -294,6 +296,7 @@ function freezeStrokes(map: L.Map, container: HTMLElement): StrokeKeeper {
 export function playNationalIntro(map: L.Map, options: NationalIntroOptions): () => void {
   const hold = options.hold ?? 550
   const duration = options.duration ?? 2000
+  const zoomOffset = options.zoomOffset ?? 0
   const paddingTopLeft = L.point(options.paddingTopLeft ?? [24, 24])
   const paddingBottomRight = L.point(options.paddingBottomRight ?? [24, 24])
   const container = map.getContainer()
@@ -375,7 +378,12 @@ export function playNationalIntro(map: L.Map, options: NationalIntroOptions): ()
     halt()
     settleStrokes()
     setMapInputLocked(map, false)
-    map.fitBounds(options.focus, withViewReset({ paddingTopLeft, paddingBottomRight, animate: false }))
+    const landing = focusView(map, options.focus, paddingTopLeft, paddingBottomRight)
+    if (landing && zoomOffset) {
+      map.setView(landing.center, landing.zoom + zoomOffset, withViewReset({ animate: false }))
+    } else {
+      map.fitBounds(options.focus, withViewReset({ paddingTopLeft, paddingBottomRight, animate: false }))
+    }
     restoreBounds()
     releaseWheelZoom()
     options.onFinish?.()
@@ -383,8 +391,10 @@ export function playNationalIntro(map: L.Map, options: NationalIntroOptions): ()
 
   const recordLandingZoom = (): { center: L.LatLng; zoom: number } | null => {
     const view = focusView(map, options.focus, paddingTopLeft, paddingBottomRight)
-    if (view) container.dataset.sdLandingZoom = String(view.zoom)
-    return view
+    if (!view) return null
+    const landing = { center: view.center, zoom: view.zoom + zoomOffset }
+    container.dataset.sdLandingZoom = String(landing.zoom)
+    return landing
   }
 
   const dolly = (target: { center: L.LatLng; zoom: number }) => {

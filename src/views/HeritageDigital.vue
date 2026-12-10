@@ -64,25 +64,37 @@
               <div class="headline-title">{{ t('齐鲁文化遗产数字化地图 · {scope}', { scope: scopeLabel }) }}</div>
             </div>
 
-            <div class="map-legend">
-              <div class="legend-head">{{ t('非遗项目数（项 · 按申报地区归市）· {scope}', { scope: scopeLabel }) }}</div>
-              <div class="legend-bar" :style="{ background: countGradient }"></div>
-              <div class="legend-axis">
-                <span>0</span>
-                <span class="legend-hint">{{ t('少') }} <AppIcon name="arrow-right" :size="11" /> {{ t('多') }}</span>
-                <span>{{ maxCityCount }}</span>
+            <div class="map-legend" :class="{ collapsed: legendCollapsed }">
+              <div class="legend-head-row">
+                <div v-show="!legendCollapsed" class="legend-head">{{ t('非遗项目数（项 · 按申报地区归市）· {scope}', { scope: scopeLabel }) }}</div>
+                <button
+                  class="panel-toggle"
+                  type="button"
+                  :aria-label="legendCollapsed ? t('展开') : t('收起')"
+                  @click="legendCollapsed = !legendCollapsed"
+                >
+                  {{ legendCollapsed ? '+' : '–' }}
+                </button>
               </div>
-              <div class="legend-foot">
-                <span class="legend-swatch no-data"></span>{{ t('无记录 / 不在分析范围') }}
-              </div>
-              <div class="legend-foot legend-bubble-foot">
-                <span class="legend-bubble small"></span>
-                <span class="legend-bubble big"></span>
-                {{ t('圆点大小 = 县区项目数（按申报地区归属）') }}
-              </div>
-              <div class="legend-foot legend-source">
-                {{ t('数据：') }}{{ tv(dataSources.heritage) }}{{ scopeNoCityNote }}
-              </div>
+              <template v-if="!legendCollapsed">
+                <div class="legend-bar" :style="{ background: countGradient }"></div>
+                <div class="legend-axis">
+                  <span>0</span>
+                  <span class="legend-hint">{{ t('少') }} <AppIcon name="arrow-right" :size="11" /> {{ t('多') }}</span>
+                  <span>{{ maxCityCount }}</span>
+                </div>
+                <div class="legend-foot">
+                  <span class="legend-swatch no-data"></span>{{ t('无记录 / 不在分析范围') }}
+                </div>
+                <div class="legend-foot legend-bubble-foot">
+                  <span class="legend-bubble small"></span>
+                  <span class="legend-bubble big"></span>
+                  {{ t('圆点大小 = 县区项目数（按申报地区归属）') }}
+                </div>
+                <div class="legend-foot legend-source">
+                  {{ t('数据：') }}{{ tv(dataSources.heritage) }}{{ scopeNoCityNote }}
+                </div>
+              </template>
             </div>
           </MapContainer>
         </div>
@@ -144,6 +156,7 @@ const category = ref('全部')
 const keyword = ref('')
 
 const selectedId = ref(scopeItems.value[0]?.id || '')
+const legendCollapsed = ref(true)
 
 const filteredList = computed<HeritageRecord[]>(() => {
   const kw = keyword.value.trim()
@@ -291,7 +304,7 @@ const countyGroups = computed(() => {
 })
 
 function bubbleRadius(count: number): number {
-  return 4.5 + Math.min(4, count - 1) * 1.8
+  return 3.5 + Math.min(4, count - 1) * 1.3
 }
 
 function bubblePopupHtml(g: { city: string; county: string; items: HeritageRecord[] }, total: number): string {
@@ -607,6 +620,7 @@ async function setupHeritageMap(map: L.Map) {
     paddingTopLeft: [24, 74],
     paddingBottomRight: [24, 24],
     duration: 750,
+    zoomOffset: 0,
   })
   scheduleCountyLayer()
 }
@@ -672,7 +686,7 @@ watch(locale, () => {
 
 <style scoped>
 .heritage-page {
-  height: calc(100vh - 56px - 32px);
+  height: calc(100vh - var(--topbar-height) - 32px);
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -868,6 +882,50 @@ watch(locale, () => {
   font-size: 12px;
   color: var(--text-gold);
   margin-bottom: 6px;
+}
+.legend-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.legend-head-row .legend-head { margin-bottom: 0; }
+.map-legend:not(.collapsed) .legend-head-row { margin-bottom: 6px; }
+.panel-toggle {
+  cursor: pointer;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 16px;
+  padding: 0 4px;
+  line-height: 1;
+  border: none;
+  background: transparent;
+  transition: color 0.2s ease;
+}
+.panel-toggle:hover { color: var(--text-gold); }
+.map-legend.collapsed {
+  width: auto;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+.map-legend.collapsed .legend-head-row { gap: 0; }
+.map-legend.collapsed .panel-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--border-light);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  box-shadow: var(--shadow-card);
+  color: var(--text-gold);
+  font-size: 20px;
 }
 .legend-bar {
   height: 8px;

@@ -16,10 +16,10 @@ html[data-theme="cream"] {
   --bg-secondary: #E7EBE7;
   --bg-card: #FFFFFF;
   --bg-card-hover: #F5F8F5;
-  --bg-sidebar: #ECF0EC;
+  --bg-sidebar: #E6F5EA;
   --bg-topbar: #FFFFFF;
   --bg-input: #FFFFFF;
-  --submenu-bg: rgba(231, 235, 231, 0.7);
+  --submenu-bg: rgba(218, 240, 224, 0.7);
 
   --border-color: #DFE3DF;
   --border-light: #D0D5D0;
@@ -38,7 +38,7 @@ html[data-theme="cream"] {
 
   --sidebar-width: 220px;
   --sidebar-collapsed-width: 60px;
-  --topbar-height: 56px;
+  --topbar-height: 64px;
 
   --gradient-gold: linear-gradient(135deg, #26D07C 0%, #00A052 100%);
   --gradient-blue: linear-gradient(135deg, #1B3A5C 0%, #2E5C86 100%);
@@ -472,6 +472,15 @@ html[data-theme] .promo-hint {
 html[data-theme] .sd-city-label-inner .sd-city-name {
   color: var(--map-label-name);
   text-shadow: var(--map-label-shadow);
+}
+html[data-theme] .sd-city-label-inner .sd-city-name,
+html[data-theme] .sd-city-label-inner .sd-city-num,
+html[data-theme] .sd-city-label-inner .sd-city-heat,
+html[data-theme] .sd-city-label-inner .sd-city-risk {
+  font-size: 13px;
+}
+html[data-theme] .sd-city-label-inner.hot .sd-city-name {
+  font-size: 14px;
 }
 html[data-theme] .sd-city-label-inner .sd-city-num,
 html[data-theme] .sd-city-label-inner .sd-city-heat,
