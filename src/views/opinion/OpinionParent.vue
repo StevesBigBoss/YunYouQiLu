@@ -40,13 +40,6 @@
           </div>
         </div>
       </div>
-      <div class="data-note">
-        {{ t('数据源：哔哩哔哩公开搜索/评论、抖音公开视频评论样本、微博公开搜索帖子样本（每日更新，最近抓取 {date}）。', { date: fetchedAt }) }}
-        {{ t('当前范围「{scope}」共 {topics} 个话题、{n} 条评论样本（{from} ~ {to}）。', { scope: scopeLabel, topics: summary.topics, n: summary.comments, from: sampleRange.from, to: sampleRange.to }) }}
-        {{ t('评论关联城市按评论文本或视频标题提及城市、否则按话题归属城市归档；情感为关键词词表自动标注，仅供参考。') }}
-        {{ t('抖音/微博样本来自公开视频评论区与公开搜索页帖子，按日人工抽样；平台、情感筛选联动本页全部图表。') }}
-        {{ scopeFilterNote }}
-      </div>
     </template>
 
     <router-view v-else />
@@ -61,8 +54,8 @@ import FilterBar from '../../components/common/FilterBar.vue'
 import StatCard from '../../components/common/StatCard.vue'
 import ChartCard from '../../components/common/ChartCard.vue'
 import MapContainer from '../../components/common/MapContainer.vue'
-import { dateRangeOf, useSocialOpinion } from '../../config/scopeSocial'
-import { SOCIAL_DATA_META, SOCIAL_PLATFORMS } from '../../mock/socialOpinion'
+import { useSocialOpinion } from '../../config/scopeSocial'
+import { SOCIAL_PLATFORMS } from '../../mock/socialOpinion'
 import { scopeLabel, scope } from '../../config/scopeData'
 import {
   CHINA_CENTER, CHINA_ZOOM, bindRiverZoomEmphasis, buildYellowRiverLayer, ensureRiverPane, playNationalIntro, setupNationalBase,
@@ -82,15 +75,13 @@ const filterState = reactive<FilterState>({
 })
 provide('filterState', filterState)
 
-const fetchedAt = SOCIAL_DATA_META.fetchedAt ? SOCIAL_DATA_META.fetchedAt.slice(0, 10) : '—'
-
 function onFilterUpdate(val: FilterState | undefined) {
   if (val) Object.assign(filterState, val)
 }
 function onFilterChange() {
 }
 
-const { summary, byCity, byPlatform, trend, comments } = useSocialOpinion(40, filterState)
+const { summary, byCity, byPlatform, trend } = useSocialOpinion(40, filterState)
 
 const isOverview = computed(() => route.path === '/opinion')
 
@@ -98,8 +89,6 @@ const trendWindow = computed(() => ({
   from: trend.value[0]?.date ?? '—',
   to: trend.value[trend.value.length - 1]?.date ?? '—',
 }))
-
-const sampleRange = computed(() => dateRangeOf(comments.value))
 
 const sentimentPieOption = computed<Record<string, unknown>>(() => ({
   tooltip: { trigger: 'item', formatter: '{b}: {c}%' },
@@ -165,12 +154,6 @@ const platformBarOption = computed<Record<string, unknown>>(() => ({
 
 
 const PLAIN_BACKGROUND = 'var(--map-bg, radial-gradient(ellipse at 50% 42%, #FCFEFC 0%, #F1F6F1 46%, #E3EBE4 100%))'
-
-const scopeFilterNote = computed(() =>
-  scope.value === 'all'
-    ? t('地图与统计覆盖全部 16 市，未出现关联评论样本的城市不着色。')
-    : t('范围口径：「{scope}」内的评论样本参与统计，地图只对有关联评论样本的城市着色。', { scope: scopeLabel.value }),
-)
 
 let opinionMap: L.Map | null = null
 let cityLayer: L.LayerGroup | null = null
@@ -262,10 +245,5 @@ watch(locale, () => {
   height: 280px;
   border-radius: 4px;
   overflow: hidden;
-}
-.data-note {
-  font-size: 11px;
-  line-height: 1.7;
-  color: var(--text-muted);
 }
 </style>

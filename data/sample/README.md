@@ -8,12 +8,13 @@ node scripts/use_sample_data.mjs
 # or: cp -r data/sample/normalized data/normalized
 ```
 
-The snapshot contains four files that the Vue build imports:
+The snapshot contains five files that the Vue build imports:
 
 | File | Rows | Source | Status |
 |---|---|---|---|
 | `normalized/weather.json` | 16 cities | Open-Meteo (CC BY 4.0) | Real public data, fetched 2026-11-02 |
 | `normalized/quake.json` | 20 events | USGS FDSN Event API | Real public data, fetched 2026-11-02 |
+| `normalized/alerts.json` | 0 alerts | product.weather.com.cn warning feed | Empty snapshot (no active warnings at fetch time) |
 | `normalized/heritage.json` | 190 items | ihchina.cn national ICH list | Real public data, fetched 2026-11-02 |
 | `normalized/news.json` | 79 headlines | Ministry of Culture and Tourism, Xinhua Shandong, Dazhong | Real public headlines, fetched 2026-11-02 |
 
