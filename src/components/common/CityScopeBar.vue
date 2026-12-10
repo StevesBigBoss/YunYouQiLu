@@ -1,6 +1,5 @@
 <template>
   <div class="scope-bar">
-    <span class="scope-label">{{ t('分析范围') }}</span>
     <button
       class="scope-chip"
       :class="{ active: scope === 'all' }"
@@ -55,9 +54,9 @@ function onSelect(e: Event) {
   white-space: nowrap;
 }
 .scope-chip {
-  padding: 3px 10px;
+  padding: 4px 11px;
   font-family: inherit;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--text-secondary);
   background: var(--surface-glass-strong, rgba(255, 255, 255, 0.9));
   border: 1px solid var(--border-light);
@@ -77,9 +76,9 @@ function onSelect(e: Event) {
   font-weight: 600;
 }
 .scope-select {
-  padding: 3px 8px;
+  padding: 4px 9px;
   font-family: inherit;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--text-primary);
   background: var(--surface-glass-strong, rgba(255, 255, 255, 0.9));
   border: 1px solid var(--border-light);

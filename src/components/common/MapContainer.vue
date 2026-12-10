@@ -23,6 +23,8 @@ const props = withDefaults(defineProps<{
   baseMap?: boolean
   baseBackground?: string
   zoomSnap?: number
+  wheelPxPerZoomLevel?: number
+  zoomAnimation?: boolean
 }>(), {
   center: () => [36.5, 117.5],
   zoom: 6,
@@ -33,6 +35,8 @@ const props = withDefaults(defineProps<{
   baseMap: true,
   baseBackground: 'radial-gradient(ellipse at 50% 42%, #12304F 0%, #0B1B2E 46%, #060E1A 100%)',
   zoomSnap: 1,
+  wheelPxPerZoomLevel: 60,
+  zoomAnimation: true,
 })
 
 const emit = defineEmits<{
@@ -69,6 +73,8 @@ function initMap() {
     minZoom: props.minZoom,
     maxZoom: props.maxZoom,
     zoomSnap: props.zoomSnap,
+    wheelPxPerZoomLevel: props.wheelPxPerZoomLevel,
+    zoomAnimation: props.zoomAnimation,
     scrollWheelZoom: props.scrollWheelZoom,
     doubleClickZoom: true,
     dragging: true,

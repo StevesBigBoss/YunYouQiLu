@@ -16,54 +16,78 @@
       <div class="headline-title">{{ t(headlineTitle) }}</div>
     </div>
 
-    <div class="layer-legend" :class="{ 'panel-idle': !layerPanelVisible }">
-      <div class="legend-title">{{ t('图层') }}</div>
-      <label v-for="row in layerRows" :key="row.key" class="legend-item">
-        <input type="checkbox" :checked="row.on" @change="toggleLayer(row.key)" />
-        <span
-          class="legend-dot"
-          :class="{ ring: row.ring }"
-          :style="{ background: row.ring ? '#FFFFFF' : (row.dot || row.color), borderColor: row.color }"
-        ></span>
-        {{ row.label }}
-      </label>
+    <div class="layer-legend" :class="{ 'panel-idle': !layerPanelVisible && !layerCollapsed, collapsed: layerCollapsed }">
+      <div class="legend-head-row">
+        <div v-show="!layerCollapsed" class="legend-title">{{ t('图层') }}</div>
+        <button
+          class="panel-toggle"
+          type="button"
+          :aria-label="layerCollapsed ? t('展开') : t('收起')"
+          @click="layerCollapsed = !layerCollapsed"
+        >
+          {{ layerCollapsed ? '+' : '–' }}
+        </button>
+      </div>
+      <template v-if="!layerCollapsed">
+        <label v-for="row in layerRows" :key="row.key" class="legend-item">
+          <input type="checkbox" :checked="row.on" @change="toggleLayer(row.key)" />
+          <span
+            class="legend-dot"
+            :class="{ ring: row.ring }"
+            :style="{ background: row.ring ? '#FFFFFF' : (row.dot || row.color), borderColor: row.color }"
+          ></span>
+          {{ row.label }}
+        </label>
+      </template>
     </div>
 
-    <div class="choropleth-legend">
-      <div class="legend-head">{{ t(legendTitle) }}</div>
-      <template v-if="categorical">
-        <div class="legend-chips">
-          <span
-            v-for="chip in cityChips"
-            :key="chip.city"
-            class="legend-chip"
-            :class="{ dim: chip.value === undefined }"
-          >
-            <i class="legend-chip-dot" :style="{ background: chip.dot }"></i>{{ t(chip.name) }}<b>{{ chip.value === undefined ? '—' : chip.value }}</b>
-          </span>
-        </div>
-        <div class="legend-axis">
-          <span class="legend-hint">{{ t('十六市各有固定色，只作区分；范围外的市灰显，数量见图上数字与悬停提示') }}</span>
-        </div>
-      </template>
-      <template v-else>
-        <div class="legend-bar" :style="{ background: legendGradient }"></div>
-        <div class="legend-axis">
-          <span>{{ minValue }} {{ t(unit) }}</span>
-          <span class="legend-hint">{{ t('少') }} <AppIcon name="arrow-right" :size="11" /> {{ t('多') }}</span>
-          <span>{{ maxValue }} {{ t(unit) }}（{{ t(maxCity) }}）</span>
-        </div>
-      </template>
-      <div class="legend-foot">
-        <span class="legend-swatch heat"></span>
-        <span v-if="selectedCity" class="legend-selected">
-          {{ t('已选 {city} · {value} {unit}', { city: selectedCity, value: selectedValue, unit: t(unit) }) }}
-        </span>
-        <span v-else>{{ t('点击地市查看明细') }}</span>
+    <div class="choropleth-legend" :class="{ collapsed: legendCollapsed }">
+      <div class="legend-head-row">
+        <div v-show="!legendCollapsed" class="legend-head">{{ t(legendTitle) }}</div>
+        <button
+          class="panel-toggle"
+          type="button"
+          :aria-label="legendCollapsed ? t('展开') : t('收起')"
+          @click="legendCollapsed = !legendCollapsed"
+        >
+          {{ legendCollapsed ? '+' : '–' }}
+        </button>
       </div>
-      <div class="legend-foot"><span class="legend-swatch no-data"></span>{{ noDataHint }}</div>
-      <div class="legend-foot"><span class="legend-swatch china"></span>{{ t('其他省份 · 全国底图（非聚焦）') }}</div>
-      <slot name="legend-extra" />
+      <template v-if="!legendCollapsed">
+        <template v-if="categorical">
+          <div class="legend-chips">
+            <span
+              v-for="chip in cityChips"
+              :key="chip.city"
+              class="legend-chip"
+              :class="{ dim: chip.value === undefined }"
+            >
+              <i class="legend-chip-dot" :style="{ background: chip.dot }"></i>{{ t(chip.name) }}<b>{{ chip.value === undefined ? '—' : chip.value }}</b>
+            </span>
+          </div>
+          <div class="legend-axis">
+            <span class="legend-hint">{{ t('十六市各有固定色，只作区分；范围外的市灰显，数量见图上数字与悬停提示') }}</span>
+          </div>
+        </template>
+        <template v-else>
+          <div class="legend-bar" :style="{ background: legendGradient }"></div>
+          <div class="legend-axis">
+            <span>{{ minValue }} {{ t(unit) }}</span>
+            <span class="legend-hint">{{ t('少') }} <AppIcon name="arrow-right" :size="11" /> {{ t('多') }}</span>
+            <span>{{ maxValue }} {{ t(unit) }}（{{ t(maxCity) }}）</span>
+          </div>
+        </template>
+        <div class="legend-foot">
+          <span class="legend-swatch heat"></span>
+          <span v-if="selectedCity" class="legend-selected">
+            {{ t('已选 {city} · {value} {unit}', { city: selectedCity, value: selectedValue, unit: t(unit) }) }}
+          </span>
+          <span v-else>{{ t('点击地市查看明细') }}</span>
+        </div>
+        <div class="legend-foot"><span class="legend-swatch no-data"></span>{{ noDataHint }}</div>
+        <div class="legend-foot"><span class="legend-swatch china"></span>{{ t('其他省份 · 全国底图（非聚焦）') }}</div>
+        <slot name="legend-extra" />
+      </template>
     </div>
   </div>
 </template>
@@ -106,6 +130,8 @@ const props = withDefaults(defineProps<{
   focus?: { city: string; county: string; label?: string } | null
   pointGroups?: MapPointGroup[]
   colorMode?: 'heat' | 'categorical'
+  zoomOffset?: number
+  instantIntro?: boolean
 }>(), {
   unit: '处',
   valueLabel: '数量',
@@ -114,6 +140,8 @@ const props = withDefaults(defineProps<{
   focus: null,
   pointGroups: () => [],
   colorMode: 'heat',
+  zoomOffset: 0.4,
+  instantIntro: false,
 })
 
 const emit = defineEmits<{
@@ -123,11 +151,13 @@ const emit = defineEmits<{
 
 const PLAIN_BACKGROUND = 'var(--map-bg, radial-gradient(ellipse at 50% 42%, #FCFEFC 0%, #F1F6F1 46%, #E3EBE4 100%))'
 const VIEW_PADDING = {
-  paddingTopLeft: [30, 24] as [number, number],
-  paddingBottomRight: [30, 200] as [number, number],
+  paddingTopLeft: [24, 24] as [number, number],
+  paddingBottomRight: [24, 104] as [number, number],
 }
 
 const layerPanelVisible = ref(false)
+const layerCollapsed = ref(true)
+const legendCollapsed = ref(true)
 
 const selectedCity = ref('')
 
@@ -546,7 +576,7 @@ function rebuildPointLayer() {
         : L.circleMarker([p.lat, p.lng], {
           pane: 'sd-poi',
           className: 'sd-px-dot',
-          radius: 5.5,
+          radius: 4,
           fillColor: '#FFFFFF',
           color: color || '#2E6FA8',
           weight: 2,
@@ -675,7 +705,9 @@ async function setup(m: L.Map) {
     focus: scopeBounds() ?? choropleth.getBounds(),
     paddingTopLeft: VIEW_PADDING.paddingTopLeft,
     paddingBottomRight: VIEW_PADDING.paddingBottomRight,
-    duration: 750,
+    duration: props.instantIntro ? 1 : 750,
+    hold: props.instantIntro ? 0 : 550,
+    zoomOffset: props.zoomOffset,
   })
   rebuildPointLayer()
   void syncCountyLayer()
@@ -752,6 +784,50 @@ function bindLayerPanelTier(m: L.Map) {
   color: var(--text-gold);
   margin-bottom: 6px;
 }
+.legend-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.legend-head-row .legend-title { margin-bottom: 0; }
+.layer-legend:not(.collapsed) .legend-head-row { margin-bottom: 6px; }
+.panel-toggle {
+  cursor: pointer;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 16px;
+  padding: 0 4px;
+  line-height: 1;
+  border: none;
+  background: transparent;
+  transition: color 0.2s ease;
+}
+.panel-toggle:hover { color: var(--text-gold); }
+.layer-legend.collapsed {
+  min-width: 0;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+.layer-legend.collapsed .legend-head-row { gap: 0; }
+.layer-legend.collapsed .panel-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--border-light);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  box-shadow: var(--shadow-card);
+  color: var(--text-gold);
+  font-size: 20px;
+}
 .layer-legend .legend-item {
   display: flex;
   align-items: center;
@@ -804,6 +880,32 @@ function bindLayerPanelTier(m: L.Map) {
   font-weight: 700;
   color: var(--text-gold);
   margin-bottom: 6px;
+}
+.choropleth-legend .legend-head-row .legend-head { margin-bottom: 0; }
+.choropleth-legend:not(.collapsed) .legend-head-row { margin-bottom: 6px; }
+.choropleth-legend.collapsed {
+  width: auto;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+.choropleth-legend.collapsed .legend-head-row { gap: 0; }
+.choropleth-legend.collapsed .panel-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--border-light);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  box-shadow: var(--shadow-card);
+  color: var(--text-gold);
+  font-size: 20px;
 }
 .legend-bar {
   height: 9px;
@@ -1002,11 +1104,11 @@ function bindLayerPanelTier(m: L.Map) {
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  width: 22px;
-  height: 22px;
+  width: 18px;
+  height: 18px;
   color: #FFFFFF;
   background: var(--mark-color, var(--color-gold));
-  border: 2px solid #FFFFFF;
+  border: 1.5px solid #FFFFFF;
   border-radius: 50%;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
 }

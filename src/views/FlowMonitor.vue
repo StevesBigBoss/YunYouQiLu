@@ -1,10 +1,8 @@
 <template>
   <div class="flow-monitor">
-    <FilterBar v-model="filter" :show-platform="false" :show-sentiment="false" />
-
     <div class="grid grid-3">
       <StatCard
-        :title="t('实时客流（今日）')"
+        :title="t('今日客流（按日更新）')"
         :value="realtime.total"
         :unit="t('人次')"
         :yoy="realtime.yoy"
@@ -25,11 +23,10 @@
           <thead>
             <tr>
               <th>{{ t('景区名称') }}</th>
-              <th>{{ t('当前客流') }}</th>
+              <th>{{ t('当日客流') }}</th>
               <th>{{ t('承载量') }}</th>
               <th>{{ t('使用率') }}</th>
               <th>{{ t('预警等级') }}</th>
-              <th>{{ t('操作') }}</th>
             </tr>
           </thead>
           <tbody>
@@ -46,9 +43,6 @@
                 </div>
               </td>
               <td><span class="tag" :class="levelTag(w.level)">{{ tv(w.level) }}</span></td>
-              <td>
-                <button class="btn" @click="emergency(w.spot)">{{ t('应急指挥') }}</button>
-              </td>
             </tr>
           </tbody>
         </table>
@@ -56,44 +50,16 @@
       <ChartCard :title="t('游客消费偏好 · {scope}', { scope: scopeLabel })" :option="consumeOption" height="300px" />
     </div>
 
-    <ChartCard :title="t('客流趋势 · {scope}', { scope: scopeLabel })" :option="trendOption" height="300px">
-      <template #extra>
-        <div class="btn-group">
-          <button
-            v-for="m in trendModes"
-            :key="m.value"
-            class="btn"
-            :class="{ active: trendMode === m.value }"
-            @click="trendMode = m.value"
-          >{{ t(m.label) }}</button>
-        </div>
-      </template>
-    </ChartCard>
-
-    <div class="grid grid-2">
-      <ChartCard :title="t('迁入迁出客流对比 · {scope}', { scope: scopeLabel })" :option="migrationOption" height="280px" />
-      <StatCard
-        :title="t('过夜游客比例')"
-        :value="overnightRate"
-        unit="%"
-        :decimals="1"
-        icon="moon"
-      />
-    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { computed } from 'vue'
 import StatCard from '../components/common/StatCard.vue'
 import ChartCard from '../components/common/ChartCard.vue'
-import FilterBar from '../components/common/FilterBar.vue'
 import {
   mockRealtimeFlow,
   mockProfile,
-  mockFlowTrend,
-  mockMigration,
-  mockOvernightRate,
   mockScenicSpots,
   mockHomeData,
 } from '../mock'
@@ -109,8 +75,6 @@ import {
 } from '../config/scopeData'
 import type { FlowWarning } from '../types'
 
-const filter = ref({ timeRange: '7d', region: 'all', platform: 'all', sentiment: 'all' })
-
 const realtime = computed(() => ({
   total: scaleNum(mockRealtimeFlow.total, 'flow-total'),
   yoy: scalePercent(mockRealtimeFlow.yoy, 'flow-yoy', 0.25),
@@ -122,8 +86,6 @@ const profile = computed(() => ({
   age: normalizePercent(mockProfile.age, 'flow-age'),
   consume: normalizePercent(mockProfile.consume, 'flow-consume'),
 }))
-
-const overnightRate = computed(() => scalePercent(mockOvernightRate, 'flow-overnight', 0.2))
 
 const ALL_SPOTS = [
   ...mockScenicSpots.map((s) => ({ name: s.name, city: s.city, flow: s.flow, capacity: s.capacity })),
@@ -192,56 +154,6 @@ const consumeOption = computed<Record<string, unknown>>(() => ({
   ],
 }))
 
-type TrendMode = 'day' | 'week' | 'month'
-const trendMode = ref<TrendMode>('day')
-const trendModes: { label: string; value: TrendMode }[] = [
-  { label: '日', value: 'day' },
-  { label: '周', value: 'week' },
-  { label: '月', value: 'month' },
-]
-const trendOption = computed<Record<string, unknown>>(() => {
-  const mode = trendMode.value
-  const data = mockFlowTrend[mode].map((d, i) => ({
-    date: d.date,
-    value: scaleNum(d.value, `trend-${mode}-${i}`, 0.05),
-  }))
-  return {
-    tooltip: { trigger: 'axis' },
-    grid: { left: 60, right: 30, top: 20, bottom: 30 },
-    xAxis: { type: 'category', boundaryGap: false, data: data.map((d) => d.date) },
-    yAxis: { type: 'value' },
-    series: [
-      {
-        name: t('客流量'),
-        type: 'line',
-        smooth: true,
-        areaStyle: { opacity: 0.15 },
-        data: data.map((d) => d.value),
-      },
-    ],
-  }
-})
-
-const migrationOption = computed<Record<string, unknown>>(() => {
-  const cities = Array.from(
-    new Set([...mockMigration.in.map((i) => i.city), ...mockMigration.out.map((o) => o.city)]),
-  )
-  const inMap = Object.fromEntries(mockMigration.in.map((i) => [i.city, scaleNum(i.value, `mig-in-${i.city}`, 0.12)]))
-  const outMap = Object.fromEntries(mockMigration.out.map((o) => [o.city, scaleNum(o.value, `mig-out-${o.city}`, 0.12)]))
-  return {
-    tooltip: { trigger: 'axis' },
-    legend: { bottom: 0 },
-    grid: { left: 60, right: 20, top: 20, bottom: 40 },
-    xAxis: { type: 'category', data: cities.map((c) => tv(c)) },
-    yAxis: { type: 'value' },
-    series: [
-      { name: t('迁入'), type: 'bar', data: cities.map((c) => inMap[c] ?? 0) },
-      { name: t('迁出'), type: 'bar', data: cities.map((c) => outMap[c] ?? 0) },
-    ],
-  }
-})
-
-
 function levelTag(level: FlowWarning['level']): string {
   switch (level) {
     case '正常':
@@ -260,10 +172,6 @@ function levelTag(level: FlowWarning['level']): string {
 function usagePercent(w: FlowWarning): number {
   return Math.round((w.flow / w.capacity) * 100)
 }
-
-function emergency(spot: string) {
-  alert(t('正在为【{spot}】启动应急指挥调度...', { spot }))
-}
 </script>
 
 <style scoped>
@@ -281,16 +189,6 @@ function emergency(spot: string) {
 }
 .grid-2 {
   grid-template-columns: repeat(2, 1fr);
-}
-.btn-group {
-  display: inline-flex;
-  gap: 6px;
-}
-.btn-group .btn.active {
-  background: var(--gradient-gold);
-  color: #1b3a5c;
-  border: none;
-  font-weight: 600;
 }
 .usage {
   display: flex;

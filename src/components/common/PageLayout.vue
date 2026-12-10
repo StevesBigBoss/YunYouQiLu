@@ -49,14 +49,12 @@
     <div class="main-area">
       <header class="topbar">
         <div class="topbar-left">
-          <span class="platform-title" :title="t('“云游齐鲁”山东沿黄文旅数智传播平台')">
-            {{ t('“云游齐鲁”山东沿黄文旅数智传播平台') }}
+          <span class="platform-title" :title="t('山东沿黄文旅数智传播平台')">
+            {{ t('山东沿黄文旅数智传播平台') }}
           </span>
-          <span class="demo-badge" :title="t('山东沿黄九市文旅数据 · 演示环境')">{{ t('演示数据') }}</span>
         </div>
         <CityScopeBar class="topbar-scope" />
         <div class="topbar-right">
-          <span class="update-time">{{ t('数据更新：{time}', { time: updateTime }) }}</span>
           <LanguageSwitcher />
           <ThemeSwitcher />
           <UserMenu />
@@ -71,7 +69,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import BrandLogo from './BrandLogo.vue'
 import AppIcon from './AppIcon.vue'
@@ -80,16 +78,12 @@ import ThemeSwitcher from './ThemeSwitcher.vue'
 import UserMenu from './UserMenu.vue'
 import CityScopeBar from './CityScopeBar.vue'
 import { t } from '../../config/i18n'
-import { isAdmin } from '../../config/userProfile'
-import { TOURISM_STATS_FETCHED_AT } from '../../data/tourismStats'
 
 const route = useRoute()
 const router = useRouter()
 
 const isCollapsed = ref(false)
 const expandedMenus = ref<string[]>(['/opinion'])
-
-const updateTime = TOURISM_STATS_FETCHED_AT
 
 interface MenuChild { path: string; title: string }
 interface MenuItem { path: string; title: string; icon: string; adminOnly?: boolean; children?: MenuChild[] }
@@ -102,7 +96,7 @@ const allMenuItems: MenuItem[] = [
   { path: '/nature', title: '自然环境保护区图', icon: 'leaf' },
   { path: '/flow', title: '客流监测与预警', icon: 'flow' },
   { path: '/industry', title: '文旅产业分析', icon: 'industry' },
-  { path: '/resource', title: '管理员入口', icon: 'resource', adminOnly: true },
+  { path: '/resource', title: '文旅资源管理', icon: 'resource' },
   {
     path: '/opinion', title: '生态环境治理舆情分析', icon: 'opinion',
     children: [
@@ -110,16 +104,17 @@ const allMenuItems: MenuItem[] = [
       { path: '/opinion/analyze', title: '舆情分析' },
       { path: '/opinion/wordcloud', title: '评论词云' },
       { path: '/opinion/heat', title: '评论热力' },
+      { path: '/opinion/news', title: '新闻标题分析' },
     ],
   },
   { path: '/marketing', title: '智慧营销与新媒体矩阵', icon: 'marketing' },
   { path: '/disaster', title: '灾难监控和预测', icon: 'disaster' },
 ]
 
-const menuItems = computed(() => allMenuItems.filter((item) => !item.adminOnly || isAdmin.value))
+const menuItems = allMenuItems
 
 function isActive(path: string) {
-  return route.path === path
+  return route.path === path || (path === '/industry' && route.path.startsWith('/industry/'))
 }
 
 function isParentActive(path: string) {
@@ -168,7 +163,7 @@ function openParent(path: string) {
   flex-shrink: 0;
 }
 .logo-text {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--text-gold);
   white-space: nowrap;
@@ -200,7 +195,7 @@ function openParent(path: string) {
   border-right: 3px solid var(--color-gold);
 }
 .page-layout.collapsed .nav-item { justify-content: center; gap: 0; padding-left: 0; padding-right: 0; }
-.nav-text { flex: 1; font-size: 13px; line-height: 1.35; white-space: normal; }
+.nav-text { flex: 1; font-size: 14px; line-height: 1.35; white-space: normal; }
 .nav-arrow {
   display: inline-flex;
   color: var(--text-muted);
@@ -213,7 +208,7 @@ function openParent(path: string) {
 }
 .submenu-item {
   padding: 8px 16px 8px 48px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--text-muted);
   cursor: pointer;
   transition: all 0.2s;
@@ -225,7 +220,7 @@ function openParent(path: string) {
   padding: 10px 16px;
   border-top: 1px solid var(--border-color);
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 13px;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -269,7 +264,7 @@ function openParent(path: string) {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  font-size: 17px;
+  font-size: 20px;
   font-weight: 700;
   background: var(--gradient-gold);
   -webkit-background-clip: text;

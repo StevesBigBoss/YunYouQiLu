@@ -10,6 +10,7 @@
         :headline-title="t('饮食文化地图 · {scope}', { scope: scopeLabel })"
         :focus="focusTarget"
         :point-groups="foodGroups"
+        :zoom-offset="-0.5"
         @select="onSelectCity"
         @point-select="onPointSelect"
       >
@@ -317,7 +318,7 @@ const barOption = computed<Record<string, unknown>>(() => {
 <style scoped>
 .food-page {
   display: flex;
-  height: calc(100vh - 56px - 32px);
+  height: calc(100vh - var(--topbar-height) - 32px);
   gap: 12px;
 }
 .map-side {

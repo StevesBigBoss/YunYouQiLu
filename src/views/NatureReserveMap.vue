@@ -8,6 +8,8 @@
         :legend-title="t('各市自然保护区数量（处）')"
         :headline-title="t('自然保护区地图 · {scope}', { scope: scopeLabel })"
         :point-groups="natureGroups"
+        :zoom-offset="-0.5"
+        instant-intro
         @select="onSelectCity"
         @point-select="onPointSelect"
       >
@@ -89,6 +91,31 @@
         <ChartCard :title="t('保护区等级分布')" :option="pieOption" height="220px" />
 
         <div class="common-card">
+          <div class="card-title">{{ t('重点保护动物影像') }}</div>
+          <div class="animal-grid">
+            <figure v-for="a in PROTECTED_ANIMALS" :key="a.name" class="animal-item">
+              <div class="animal-thumb">
+                <img
+                  class="animal-img"
+                  :src="a.photo"
+                  :alt="t('{name}保护动物影像', { name: tv(a.name) })"
+                  :title="t('双击放大查看')"
+                  :data-zoom-caption="`${tv(a.name)} · ${tv(a.reserve)}`"
+                  :data-zoom-credit="animalCredit(a)"
+                  loading="lazy"
+                />
+                <span class="animal-level" :class="animalLevelClass(a.level)">{{ tv(a.level) }}</span>
+              </div>
+              <figcaption class="animal-name" :title="tv(a.name)">{{ tv(a.name) }}</figcaption>
+              <div class="animal-reserve" :title="tv(a.reserve)">{{ tv(a.reserve) }}</div>
+            </figure>
+          </div>
+          <div class="animal-hint">
+            {{ t('共 {n} 种', { n: PROTECTED_ANIMALS.length }) }} · {{ t('双击图片可查看大图、作者与许可信息') }}
+          </div>
+        </div>
+
+        <div class="common-card">
           <div class="card-title">{{ t('重点保护物种分布 · {scope}', { scope: scopeLabel }) }}</div>
           <table class="common-table">
             <thead>
@@ -108,19 +135,6 @@
           </table>
         </div>
 
-        <div class="common-card">
-          <div class="card-title">
-            {{ t('人类活动干扰点位 · {scope}', { scope: scopeLabel }) }}
-            <span class="tag tag-red">{{ t('与灾难监控联动') }}</span>
-          </div>
-          <div v-for="c in conflictRows" :key="c.id" class="conflict-item">
-            <div class="conflict-name"><AppIcon name="warn" :size="13" /> {{ tv(c.name) }}</div>
-            <div class="conflict-reason">{{ tv(c.reason) }}</div>
-          </div>
-          <div v-if="!conflictRows.length" class="monitor-empty">{{ t('当前范围内没有生态红线冲突点位') }}</div>
-        </div>
-
-        <ImageGallery page="nature" :title="t('保护区实景图集')" />
       </div>
     </div>
   </div>
@@ -130,11 +144,11 @@
 import { computed, ref, watch } from 'vue'
 import CityChoropleth from '../components/common/CityChoropleth.vue'
 import ChartCard from '../components/common/ChartCard.vue'
-import ImageGallery from '../components/common/ImageGallery.vue'
 import AppIcon from '../components/common/AppIcon.vue'
 import {
-  mockReserves, mockSpeciesPoints, mockConflictList, mockReserveCityStats, mockResourceList,
+  mockReserves, mockSpeciesPoints, mockReserveCityStats,
 } from '../mock'
+import { PROTECTED_ANIMALS, type ProtectedAnimal } from '../mock/animalImages'
 import { themeColors, themeTitle } from '../config/theme'
 import { t, tv } from '../config/i18n'
 import { CITY_COUNTIES } from '../config/cityCounties'
@@ -224,13 +238,6 @@ const speciesRows = computed<SpeciesPoint[]>(() => {
   }))
 })
 
-const conflictRows = computed(() =>
-  mockConflictList.filter((c) => {
-    const res = mockResourceList.find((r) => r.name === c.name || r.id === c.id)
-    return res ? inScope(res.city) : true
-  }),
-)
-
 function shortCity(name: string): string {
   return name.replace(/市$/, '')
 }
@@ -243,6 +250,16 @@ function speciesTagClass(level: string): string {
   if (level === '国家一级') return 'tag-red'
   if (level === '国家二级') return 'tag-orange'
   return 'tag-blue'
+}
+
+function animalLevelClass(level: string): string {
+  if (level === '国家一级') return 'lv1'
+  if (level === '国家二级') return 'lv2'
+  return 'lv3'
+}
+
+function animalCredit(a: ProtectedAnimal): string {
+  return t('维基共享资源 · {license} · 摄影/作者：{author}', { license: a.license, author: a.author })
 }
 
 function levelColor(level: string): string {
@@ -313,7 +330,7 @@ function onSelectCity(city: string) {
 <style scoped>
 .nature-page {
   display: flex;
-  height: calc(100vh - 56px - 32px);
+  height: calc(100vh - var(--topbar-height) - 32px);
   gap: 12px;
 }
 .map-side {
@@ -412,6 +429,61 @@ function onSelectCity(city: string) {
   white-space: nowrap;
 }
 .monitor-empty { font-size: 12px; color: var(--text-muted); padding: 4px 0; }
+
+.animal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 10px;
+}
+.animal-item { margin: 0; min-width: 0; }
+.animal-thumb {
+  position: relative;
+  border-radius: 5px;
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  background: var(--bg-secondary);
+}
+.animal-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  cursor: zoom-in;
+  transition: transform 0.25s;
+}
+.animal-item:hover .animal-img { transform: scale(1.05); }
+.animal-level {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 10px;
+  line-height: 1.5;
+  color: #fff;
+  white-space: nowrap;
+}
+.animal-level.lv1 { background: rgba(217, 79, 79, 0.88); }
+.animal-level.lv2 { background: rgba(232, 168, 56, 0.92); }
+.animal-level.lv3 { background: rgba(59, 130, 246, 0.88); }
+.animal-name {
+  margin-top: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.animal-reserve {
+  margin-top: 1px;
+  font-size: 10px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.animal-hint { margin-top: 9px; font-size: 10px; color: var(--text-muted); }
 
 .conflict-item {
   padding: 10px;

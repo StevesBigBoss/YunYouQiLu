@@ -7,6 +7,7 @@ const snapshotDir = join(root, 'data', 'normalized')
 const checks = [
   { file: 'weather.json', min: 1, keys: ['source', 'fetchedAt', 'cities'] },
   { file: 'quake.json', min: 1, keys: ['source', 'fetchedAt', 'events'] },
+  { file: 'alerts.json', min: 0, keys: ['source', 'fetchedAt', 'alerts'] },
   { file: 'heritage.json', min: 1, keys: ['source', 'fetchedAt', 'items'] },
   { file: 'news.json', min: 1, keys: ['source', 'fetchedAt', 'items'] },
 ]

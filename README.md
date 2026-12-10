@@ -123,16 +123,16 @@ The repo started as a Douyin blogger data exercise. The Django models and admin 
 - `/scenic` maps A-level scenic spots. Each spot has a visitor profile and a photo.
 - `/food` lists 36 Shandong dishes with photos and short notes. Some photos are stand-ins from Wikimedia Commons when no free shot of the dish was available.
 - `/flow` shows current visitor numbers, capacity warnings, visitor profiles, and a short trend. The numbers are synthetic.
-- `/industry` covers revenue, visitor totals, investment, spending mix, and supply capacity. The figures are demo values.
-- `/resource` is a resource ledger with a category tree, a table, and a red-line conflict list. The table is seeded with demo records.
-- `/opinion/topic`, `/opinion/analyze`, `/opinion/wordcloud`, and `/opinion/heat` are the public-opinion pages. Headlines and keywords come from the crawler; sentiment is calculated from titles, not from likes or shares.
+- `/industry` covers revenue, visitor totals, investment, spending mix, and supply capacity. The figures are demo values. `/industry/cluster` shows the K-means, SOM, and sparse-autoencoder results; `/industry/forecast` reproduces the OLS hold-out errors and 2025-2026 forecast intervals.
+- `/resource` is a resource ledger with a category tree, a table, and a red-line conflict list. The table is seeded with demo records. Guests can browse it read-only; editing controls are shown only to administrators.
+- `/opinion/topic`, `/opinion/analyze`, `/opinion/wordcloud`, and `/opinion/heat` are the social-comment public-opinion pages. `/opinion/news` analyzes the collected news headlines; its sentiment denominator is the headline count, not likes or shares.
 - `/marketing` shows an account matrix, content topics, city campaigns, and brand events. This page is mostly mock data.
 - `/disaster` combines real weather and earthquake data with demo water levels, geological hazards, and flow warnings.
 - `/heritage` maps 190 national intangible cultural heritage items by application area. Photos come from Wikimedia Commons; where no free image exists, the UI uses an AI-generated placeholder and marks it.
 
 ## Stack
 
-Vue 3.5 and TypeScript do the UI. ECharts handles charts, Leaflet handles maps, and Vite 8 builds it. The Django side runs on 4.2 LTS, uses django-simpleui for the admin, and talks to MySQL 8 through PyMySQL. The Douyin spiders are Python. The Node crawler for public weather, earthquake, heritage, and news data has no npm dependencies. The dashboard imports four JSON snapshots at build time and does not call Django at runtime, so the UI runs on its own; Django adds the admin, the Douyin models, a few account endpoints, and an optional read-only snapshot API.
+Vue 3.5 and TypeScript do the UI. ECharts handles charts, Leaflet handles maps, and Vite 8 builds it. The Django side runs on 4.2 LTS, uses django-simpleui for the admin, and talks to MySQL 8 through PyMySQL. The Douyin spiders are Python. The Node crawler for public weather, earthquake, heritage, and news data has no npm dependencies. The dashboard imports four core JSON snapshots plus an auxiliary alerts snapshot at build time and does not call Django at runtime, so the UI runs on its own; Django adds the admin, the Douyin models, a few account endpoints, an optional read-only snapshot API, and read-only analytics endpoints for city clustering, forecasts, and news analysis.
 
 ## Tests and CI
 
@@ -144,9 +144,9 @@ npm run check:snapshots
 npm run build
 ```
 
-The Django suite now has 23 tests: the original OLS, account, and cascade tests;
-the snapshot API and refresh-command tests; and the K-means, SOM, and sparse
-autoencoder tests. The test settings use SQLite in memory and do not need MySQL
+The Django suite now has 35 tests: the original OLS, account, and cascade tests;
+the snapshot API and refresh-command tests; the K-means, SOM, and sparse
+autoencoder tests; and 11 rule-based Chinese text-analysis tests. The test settings use SQLite in memory and do not need MySQL
 or a `.env` file. The GitHub Actions workflow in `.github/workflows/ci.yml` runs
 the Django tests, the forecast script, the city analytics script, the snapshot
 check, and the production build.

@@ -2,16 +2,18 @@
   <div class="resource-admin">
     <div class="admin-head common-card">
       <div class="head-main">
-        <span class="admin-chip"><AppIcon name="resource" :size="14" />{{ t('管理员入口') }}</span>
+        <span class="admin-chip"><AppIcon name="resource" :size="14" />{{ t('文旅资源管理') }}</span>
         <span class="head-title">{{ t('文旅资源管理') }}</span>
-        <span class="head-sub">{{ t('在地图上点选资源点即可编辑或删除；新增资源点时直接在地图上拾取位置。') }}</span>
+        <span v-if="isAdmin" class="head-sub">{{ t('在地图上点选资源点即可编辑或删除；新增资源点时直接在地图上拾取位置。') }}</span>
+        <span v-else class="head-sub">{{ t('当前为只读浏览模式，管理员登录后可编辑资源点。') }}</span>
       </div>
       <div class="head-actions">
         <span class="count-chip">{{ t('共 {n} 个资源点', { n: resources.length }) }}</span>
         <span v-if="conflictCount > 0" class="count-chip danger">{{ t('{n} 处红线冲突', { n: conflictCount }) }}</span>
         <button class="btn" type="button" @click="exportExcel">{{ t('导出Excel') }}</button>
-        <button class="btn" type="button" @click="resetData">{{ t('恢复演示数据') }}</button>
+        <button v-if="isAdmin" class="btn" type="button" @click="resetData">{{ t('恢复演示数据') }}</button>
         <button
+          v-if="isAdmin"
           class="btn btn-primary"
           :class="{ active: mode === 'add' }"
           type="button"
@@ -37,13 +39,25 @@
         >
           <div class="map-headline">{{ t('资源点位管理地图 · 点击 / 拖动点位') }}</div>
 
-          <div class="map-legend">
-            <div class="legend-head">{{ t('资源点状态') }}</div>
-            <div class="legend-row"><i class="dot normal"></i>{{ t('正常') }}<b>{{ statusCounts.normal }}</b></div>
-            <div class="legend-row"><i class="dot warn"></i>{{ t('维护中') }}<b>{{ statusCounts.maintain }}</b></div>
-            <div class="legend-row"><i class="dot off"></i>{{ t('已关闭') }}<b>{{ statusCounts.closed }}</b></div>
-            <div class="legend-row"><i class="dot conflict"></i>{{ t('红线冲突') }}<b>{{ conflictCount }}</b></div>
-            <div class="legend-tip">{{ t('点击点位：编辑 / 删除；拖动选中点位：调整坐标') }}</div>
+          <div class="map-legend" :class="{ collapsed: legendCollapsed }">
+            <div class="legend-head-row">
+              <div v-show="!legendCollapsed" class="legend-head">{{ t('资源点状态') }}</div>
+              <button
+                class="panel-toggle"
+                type="button"
+                :aria-label="legendCollapsed ? t('展开') : t('收起')"
+                @click="legendCollapsed = !legendCollapsed"
+              >
+                {{ legendCollapsed ? '+' : '–' }}
+              </button>
+            </div>
+            <template v-if="!legendCollapsed">
+              <div class="legend-row"><i class="dot normal"></i>{{ t('正常') }}<b>{{ statusCounts.normal }}</b></div>
+              <div class="legend-row"><i class="dot warn"></i>{{ t('维护中') }}<b>{{ statusCounts.maintain }}</b></div>
+              <div class="legend-row"><i class="dot off"></i>{{ t('已关闭') }}<b>{{ statusCounts.closed }}</b></div>
+              <div class="legend-row"><i class="dot conflict"></i>{{ t('红线冲突') }}<b>{{ conflictCount }}</b></div>
+              <div class="legend-tip">{{ t('点击点位：编辑 / 删除；拖动选中点位：调整坐标') }}</div>
+            </template>
           </div>
 
           <div v-if="mode === 'add'" class="map-add-tip">
@@ -76,7 +90,7 @@
               <option v-for="c in cityOptions" :key="c" :value="c">{{ tv(c) }}</option>
             </select>
           </div>
-          <div class="list-hint">{{ t('点击任意一条可定位到地图点位并打开编辑') }}</div>
+          <div v-if="isAdmin" class="list-hint">{{ t('点击任意一条可定位到地图点位并打开编辑') }}</div>
 
           <div class="res-list">
             <div
@@ -192,6 +206,7 @@ import { setupNationalBase } from '../config/chinaMap'
 import { nearestCity, normCity } from '../config/scopeData'
 import { themeAccent, themeAccentAlpha } from '../config/theme'
 import { locale, t, tv } from '../config/i18n'
+import { isAdmin } from '../config/userProfile'
 import { iconSvg } from '../config/icons'
 import type { AdminCityFeatureCollection, ConflictItem, ResourceItem } from '../types'
 
@@ -354,6 +369,7 @@ function loadResources(): EditableResource[] {
 const resources = ref<EditableResource[]>(loadResources())
 const mode = ref<EditorMode>('view')
 const selectedId = ref('')
+const legendCollapsed = ref(true)
 const keyword = ref('')
 const filterType = ref('all')
 const filterCity = ref('all')
@@ -478,7 +494,7 @@ function rebuildMarkers() {
     const marker = L.marker([r.lat, r.lng], {
       pane: 'res-poi',
       icon: markerIcon(r, isSelected),
-      draggable: isSelected,
+      draggable: isSelected && isAdmin.value,
       autoPan: true,
       keyboard: false,
       zIndexOffset: isSelected ? 900 : 400,
@@ -598,7 +614,7 @@ async function setupAdminBase(m: L.Map) {
     }).addTo(m)
 
     refreshCityLabels()
-    m.fitBounds(cityLayer.getBounds(), { padding: [22, 22], animate: false })
+    m.fitBounds(cityLayer.getBounds(), { padding: [14, 14], animate: false })
   } catch (err) {
     console.error(err)
   }
@@ -618,6 +634,7 @@ function onMapReady(m: L.Map) {
 }
 
 function openResource(id: string, fly: boolean) {
+  if (!isAdmin.value) return
   const r = resources.value.find((item) => item.id === id)
   if (!r) return
   selectedId.value = id
@@ -642,6 +659,7 @@ function openResource(id: string, fly: boolean) {
 }
 
 function startAdd() {
+  if (!isAdmin.value) return
   if (mode.value === 'add') {
     cancelEdit()
     return
@@ -1177,6 +1195,50 @@ onBeforeUnmount(() => {
   font-weight: 700;
   color: var(--text-gold);
 }
+.legend-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.legend-head-row .legend-head { margin-bottom: 0; }
+.map-legend:not(.collapsed) .legend-head-row { margin-bottom: 6px; }
+.panel-toggle {
+  cursor: pointer;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 16px;
+  padding: 0 4px;
+  line-height: 1;
+  border: none;
+  background: transparent;
+  transition: color 0.2s ease;
+}
+.panel-toggle:hover { color: var(--text-gold); }
+.map-legend.collapsed {
+  min-width: 0;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+.map-legend.collapsed .legend-head-row { gap: 0; }
+.map-legend.collapsed .panel-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--border-light);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  box-shadow: var(--shadow-card);
+  color: var(--text-gold);
+  font-size: 20px;
+}
 .legend-row {
   display: flex;
   align-items: center;
@@ -1271,9 +1333,9 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  width: 24px;
-  height: 24px;
-  border: 2px solid #FFFFFF;
+  width: 19px;
+  height: 19px;
+  border: 1.5px solid #FFFFFF;
   border-radius: 50%;
   background: var(--res-color, var(--color-gold));
   color: #FFFFFF;

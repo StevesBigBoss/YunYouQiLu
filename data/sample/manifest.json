@@ -9,6 +9,11 @@
     "fetchedAt": "2026-11-02T15:25:21.535Z",
     "count": 20
   },
+  "alerts": {
+    "source": "中国天气网 预警信息（product.weather.com.cn）",
+    "fetchedAt": "2026-11-02T15:25:00.000Z",
+    "count": 0
+  },
   "heritage": {
     "source": "中国非物质文化遗产网 www.ihchina.cn（国家级非遗代表性项目名录）",
     "fetchedAt": "2026-11-02T15:25:26.308Z",

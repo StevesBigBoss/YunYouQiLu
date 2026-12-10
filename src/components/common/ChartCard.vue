@@ -34,7 +34,7 @@ const isEmpty = ref(false)
 
 function initChart() {
   if (!chartRef.value) return
-  chartInstance = echarts.init(chartRef.value, CHART_THEME_NAME)
+  chartInstance = echarts.init(chartRef.value, CHART_THEME_NAME, { renderer: 'svg' })
   if (props.option) {
     chartInstance.setOption(props.option)
   }

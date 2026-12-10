@@ -1,29 +1,32 @@
-<template>
+﻿<template>
   <div class="opinion-parent">
-    <FilterBar
-      :model-value="filterState"
-      show-platform
-      show-sentiment
-      @update:model-value="onFilterUpdate"
-      @change="onFilterChange"
-    />
+    <template v-if="!isNews">
+      <FilterBar
+        :model-value="filterState"
+        :platforms="SOCIAL_PLATFORMS"
+        show-platform
+        show-sentiment
+        @update:modelValue="onFilterUpdate"
+        @change="onFilterChange"
+      />
 
-    <div class="stat-row">
-      <StatCard :title="t('报道条数（{scope}）', { scope: scopeLabel })" :value="scopeNewsTotal" :unit="t('条')" icon="news" />
-      <StatCard :title="t('正面占比')" :value="scopeNewsSentiment.positive" :unit="t('%')" icon="happy" />
-      <StatCard :title="t('中性占比')" :value="scopeNewsSentiment.neutral" :unit="t('%')" icon="neutral" />
-      <StatCard :title="t('负面占比')" :value="scopeNewsSentiment.negative" :unit="t('%')" icon="sad" />
-    </div>
+      <div class="stat-row">
+        <StatCard :title="t('监测话题（{scope}）', { scope: scopeLabel })" :value="summary.topics" :unit="t('个')" icon="opinion" />
+        <StatCard :title="t('评论样本（{scope}）', { scope: scopeLabel })" :value="summary.comments" :unit="t('条')" icon="news" />
+        <StatCard :title="t('正面占比')" :value="summary.positiveShare" :unit="t('%')" icon="happy" />
+        <StatCard :title="t('负面占比')" :value="summary.negativeShare" :unit="t('%')" icon="sad" />
+      </div>
+    </template>
 
     <template v-if="isOverview">
       <div class="chart-grid">
-        <ChartCard :title="t('情感倾向分布（词表口径）· {scope}', { scope: scopeLabel })" :option="sentimentPieOption" height="280px" />
-        <ChartCard :title="t('近 7 日发布量（{scope}，{from} ~ {to}）', { scope: scopeLabel, from: trendWindow.from, to: trendWindow.to })" :option="trendLineOption" height="280px" />
+        <ChartCard :title="t('评论情感倾向分布 · {scope}', { scope: scopeLabel })" :option="sentimentPieOption" height="280px" />
+        <ChartCard :title="t('近 30 日评论样本量（{scope}，截至 {to}）', { scope: scopeLabel, to: trendWindow.to })" :option="trendLineOption" height="280px" />
       </div>
       <div class="chart-grid">
-        <ChartCard :title="t('来源渠道分布 · {scope}', { scope: scopeLabel })" :option="platformBarOption" height="280px" />
+        <ChartCard :title="t('评论平台分布 · {scope}', { scope: scopeLabel })" :option="platformBarOption" height="280px" />
         <div class="common-card map-card">
-          <div class="card-title">{{ t('报道提及地区（标题中出现的地级市）· {scope}', { scope: scopeLabel }) }}</div>
+          <div class="card-title">{{ t('评论关联城市分布 · {scope}', { scope: scopeLabel }) }}</div>
           <div class="map-wrap">
             <MapContainer
               :center="CHINA_CENTER"
@@ -39,13 +42,6 @@
           </div>
         </div>
       </div>
-      <div class="data-note">
-        {{ t('数据源：{source}。', { source: dataSources.news }) }}
-        {{ t('当前范围「{scope}」下共 {n} 条（{from} ~ {to}，抓取于 {time}）。', { scope: scopeLabel, n: scopeNewsTotal, from: trendWindow.from, to: trendWindow.to, time: shortTime(dataFetchedAt.news) }) }}
-        {{ t('情感与关键词为标题词表统计口径，不是平台互动量；') }}
-        {{ t('抖音 / 微博 / 微信的互动数据需开放平台密钥且其条款禁止抓取，故未纳入。') }}
-        {{ scopeFilterNote }}
-      </div>
     </template>
 
     <router-view v-else />
@@ -60,26 +56,21 @@ import FilterBar from '../../components/common/FilterBar.vue'
 import StatCard from '../../components/common/StatCard.vue'
 import ChartCard from '../../components/common/ChartCard.vue'
 import MapContainer from '../../components/common/MapContainer.vue'
-import {
-  dataFetchedAt, dataSources, shortTime,
-} from '../../api/crawled'
-import {
-  scopeNewsByChannel, scopeNewsByCity, scopeNewsCityMax, scopeNewsDailyTrend, scopeNewsDirectCount,
-  scopeNewsNoCityCount, scopeNewsSentiment, scopeNewsSentimentCount, scopeNewsTotal,
-} from '../../config/scopeNews'
+import { useSocialOpinion } from '../../config/scopeSocial'
+import { SOCIAL_PLATFORMS } from '../../mock/socialOpinion'
 import { scopeLabel, scope } from '../../config/scopeData'
 import {
   CHINA_CENTER, CHINA_ZOOM, bindRiverZoomEmphasis, buildYellowRiverLayer, ensureRiverPane, playNationalIntro, setupNationalBase,
 } from '../../config/chinaMap'
 import { themeAccent, themeLegend, themeTitle } from '../../config/theme'
-import { t, tv, locale } from '../../config/i18n'
+import { t, locale } from '../../config/i18n'
 import type { FilterState } from '../../types'
 
 const route = useRoute()
 
 
 const filterState = reactive<FilterState>({
-  timeRange: '7d',
+  timeRange: 'year',
   region: 'all',
   platform: 'all',
   sentiment: 'all',
@@ -92,15 +83,15 @@ function onFilterUpdate(val: FilterState | undefined) {
 function onFilterChange() {
 }
 
+const { summary, byCity, byPlatform, trend } = useSocialOpinion(40, filterState)
+
 const isOverview = computed(() => route.path === '/opinion')
+const isNews = computed(() => route.path.startsWith('/opinion/news'))
 
-
-const trend = scopeNewsDailyTrend(7)
 const trendWindow = computed(() => ({
   from: trend.value[0]?.date ?? '—',
   to: trend.value[trend.value.length - 1]?.date ?? '—',
 }))
-
 
 const sentimentPieOption = computed<Record<string, unknown>>(() => ({
   tooltip: { trigger: 'item', formatter: '{b}: {c}%' },
@@ -110,11 +101,11 @@ const sentimentPieOption = computed<Record<string, unknown>>(() => ({
       type: 'pie',
       radius: ['40%', '68%'],
       center: ['50%', '45%'],
-      label: { color: themeTitle(), formatter: '{b}\n{c}%' },
+      label: { color: themeTitle(), formatter: '{c}%' },
       data: [
-        { name: t('正面（{n} 条）', { n: scopeNewsSentimentCount.value.positive }), value: scopeNewsSentiment.value.positive, itemStyle: { color: '#00A052' } },
-        { name: t('中性（{n} 条）', { n: scopeNewsSentimentCount.value.neutral }), value: scopeNewsSentiment.value.neutral, itemStyle: { color: '#3A7BD5' } },
-        { name: t('负面（{n} 条）', { n: scopeNewsSentimentCount.value.negative }), value: scopeNewsSentiment.value.negative, itemStyle: { color: '#D94F4F' } },
+        { name: t('正面（{n} 条）', { n: summary.value.positive }), value: summary.value.positiveShare, itemStyle: { color: '#00A052' } },
+        { name: t('中性（{n} 条）', { n: summary.value.neutral }), value: summary.value.neutralShare, itemStyle: { color: '#3A7BD5' } },
+        { name: t('负面（{n} 条）', { n: summary.value.negative }), value: summary.value.negativeShare, itemStyle: { color: '#D94F4F' } },
       ],
     },
   ],
@@ -124,40 +115,40 @@ const trendLineOption = computed<Record<string, unknown>>(() => ({
   tooltip: { trigger: 'axis' },
   grid: { left: 55, right: 20, top: 20, bottom: 30 },
   xAxis: { type: 'category', data: trend.value.map((i) => i.date.slice(5)), boundaryGap: false },
-  yAxis: { type: 'value', minInterval: 1, name: t('条') },
+  yAxis: { type: 'value', minInterval: 1, name: t('评论条数') },
   series: [
     {
-      name: t('发布量'),
+      name: t('评论样本'),
       type: 'line',
       smooth: true,
       areaStyle: { opacity: 0.25 },
       data: trend.value.map((i) => i.count),
     },
     {
-      name: t('涉及渠道数'),
+      name: t('涉及话题数'),
       type: 'line',
       smooth: true,
       symbolSize: 5,
       lineStyle: { type: 'dashed' },
-      data: trend.value.map((i) => i.channels),
+      data: trend.value.map((i) => i.topics),
     },
   ],
 }))
 
 const platformBarOption = computed<Record<string, unknown>>(() => ({
-  tooltip: { trigger: 'axis', formatter: t('{b}<br/>报道 {c} 条') },
+  tooltip: { trigger: 'axis', formatter: t('{b}<br/>评论 {c} 条') },
   grid: { left: 45, right: 20, top: 20, bottom: 44 },
   xAxis: {
     type: 'category',
-    data: scopeNewsByChannel.value.map((i) => tv(i.channel.replace(/^(文旅部|新华网|大众网)-/, ''))),
+    data: byPlatform.value.map((i) => t(i.platform)),
     axisLabel: { fontSize: 10, interval: 0, rotate: 18 },
   },
-  yAxis: { type: 'value', name: t('条'), minInterval: 1 },
+  yAxis: { type: 'value', name: t('评论条数'), minInterval: 1 },
   series: [
     {
       type: 'bar',
       barWidth: '45%',
-      data: scopeNewsByChannel.value.map((i) => i.count),
+      data: byPlatform.value.map((i) => i.count),
       itemStyle: { color: themeAccent() },
       label: { show: true, position: 'top', fontSize: 10, color: themeTitle() },
     },
@@ -166,12 +157,6 @@ const platformBarOption = computed<Record<string, unknown>>(() => ({
 
 
 const PLAIN_BACKGROUND = 'var(--map-bg, radial-gradient(ellipse at 50% 42%, #FCFEFC 0%, #F1F6F1 46%, #E3EBE4 100%))'
-
-const scopeFilterNote = computed(() =>
-  scope.value === 'all'
-    ? t('{n} 条为省级 / 综合报道，标题未点明城市，不计入地图。', { n: scopeNewsNoCityCount.value })
-    : t('范围口径：标题点明「{scope}」的属地报道 {direct} 条，另计入 {provincial} 条省级综合稿（标题未点市县，省内各范围通用）；地图只统计标题点明城市的报道。', { scope: scopeLabel.value, direct: scopeNewsDirectCount.value, provincial: scopeNewsNoCityCount.value }),
-)
 
 let opinionMap: L.Map | null = null
 let cityLayer: L.LayerGroup | null = null
@@ -183,22 +168,22 @@ function drawCityMentions(map: L.Map, animate: boolean) {
   cityLayer.clearLayers()
   if (!map.hasLayer(cityLayer)) cityLayer.addTo(map)
   const spots: L.LatLng[] = []
-  const maxCount = scopeNewsCityMax.value
-  scopeNewsByCity.value.filter((g) => g.count > 0).forEach((g) => {
+  const maxCount = Math.max(...byCity.value.map((c) => c.count), 1)
+  byCity.value.filter((g) => g.count > 0).forEach((g) => {
     const ratio = g.count / maxCount
     const latlng = L.latLng(g.lat, g.lng)
     spots.push(latlng)
     L.circleMarker(latlng, {
       className: 'sd-px-dot',
-      radius: 10 + ratio * 26,
+      radius: 8 + ratio * 16,
       fillColor: themeAccent(),
       color: themeAccent(),
       weight: 1,
-      fillOpacity: 0.45 + ratio * 0.45,
+      fillOpacity: 0.4 + ratio * 0.4,
     })
       .addTo(cityLayer!)
-      .bindTooltip(t('{city}市：{n} 条报道提及', { city: g.city, n: g.count }), { className: 'sd-tooltip', direction: 'top', offset: [0, -4] })
-      .bindPopup(`<b>${t('{city}市', { city: g.city })}</b><br/>${t('标题提及该市的报道：{n} 条', { n: g.count })}`)
+      .bindTooltip(t('{city}市：{n} 条关联评论样本', { city: g.city, n: g.count }), { className: 'sd-tooltip', direction: 'top', offset: [0, -4] })
+      .bindPopup(`<b>${t('{city}市', { city: g.city })}</b><br/>${t('该市关联评论样本：{n} 条', { n: g.count })}`)
   })
   const bounds = L.latLngBounds(spots)
   if (spots.length === 1) {
@@ -228,7 +213,7 @@ async function onMapReady(map: L.Map) {
 }
 
 
-watch(scope, () => {
+watch([scope, byCity], () => {
   if (opinionMap) drawCityMentions(opinionMap, false)
 })
 
@@ -263,10 +248,5 @@ watch(locale, () => {
   height: 280px;
   border-radius: 4px;
   overflow: hidden;
-}
-.data-note {
-  font-size: 11px;
-  line-height: 1.7;
-  color: var(--text-muted);
 }
 </style>

@@ -3,7 +3,7 @@
     <div class="heat-layout">
       <div class="common-card heat-map">
         <div class="card-title">
-          <span>{{ t('报道提及热度（按市）· {scope}', { scope: scopeLabel }) }}</span>
+          <span>{{ t('评论热力分布（按评论关联城市）· {scope}', { scope: scopeLabel }) }}</span>
           <div class="legend-row">
             <span class="legend-label">{{ t('低') }}</span>
             <span class="legend-bar"></span>
@@ -26,28 +26,19 @@
       </div>
 
       <div class="heat-time">
-        <ChartCard :title="t('各来源渠道发文量（按情感构成）· {scope}', { scope: scopeLabel })" :option="channelBarOption" height="480px" />
+        <ChartCard :title="t('各平台评论量（按情感构成）· {scope}', { scope: scopeLabel })" :option="platformBarOption" height="480px" />
       </div>
-    </div>
-
-    <div class="data-note">
-      {{ t('着色口径：标题中出现该市即计入一次（同一条报道提多个市则各计一次），当前范围「{scope}」共 {n} 条报道（属地报道 {direct} 条 + 省级综合稿 {provincial} 条），综合稿未点明城市、不参与着色；', { scope: scopeLabel, n: scopeNewsTotal, direct: scopeNewsDirectCount, provincial: scopeNewsNoCityCount }) }}
-      {{ t('数据来源 {source}，抓取于 {time}。', { source: dataSources.news, time: shortTime(dataFetchedAt.news) }) }}
-      {{ t('评论热度属平台互动量，公开页面无法获取，故此处改用可核对的公开报道提及量。') }}
     </div>
   </div>
 </template>
 
 ﻿<script setup lang="ts">
-import { computed, inject, watch } from 'vue'
+import { computed, watch } from 'vue'
 import L from 'leaflet'
 import type { GeoJsonObject } from 'geojson'
 import ChartCard from '../../components/common/ChartCard.vue'
 import MapContainer from '../../components/common/MapContainer.vue'
-import {
-  dataFetchedAt, dataSources, shortTime,
-} from '../../api/crawled'
-import { scopeNewsByChannel, scopeNewsByCity, scopeNewsDirectCount, scopeNewsNoCityCount, scopeNewsTotal } from '../../config/scopeNews'
+import { useSocialOpinion } from '../../config/scopeSocial'
 import { inScope, jitter, scope, scopeCity, scopeLabel } from '../../config/scopeData'
 import { scopeCities, switchScopeToCity } from '../../config/cityScope'
 import {
@@ -61,20 +52,14 @@ import { createPressPicker } from '../../config/cityPick'
 import type { PressPicker } from '../../config/cityPick'
 import { themeAccent, themeLegend } from '../../config/theme'
 import { t, tv, locale } from '../../config/i18n'
-import type { FilterState } from '../../types'
 import shandongGeoJson from '../../mock/shandong_cities.json'
 
-inject<FilterState>('filterState', {
-  timeRange: '7d',
-  region: 'all',
-  platform: 'all',
-  sentiment: 'all',
-})
+const { summary, byCity, byPlatform } = useSocialOpinion()
 
 const PLAIN_BACKGROUND = 'var(--map-bg, radial-gradient(ellipse at 50% 42%, #FCFEFC 0%, #F1F6F1 46%, #E3EBE4 100%))'
 
 const HEAT_COLORS_FALLBACK = ['#EDFBF2', '#CFF3DC', '#A8E7BE', '#74D79B', '#3EC57A']
-const mentioned = computed(() => scopeNewsByCity.value.filter((c) => c.count > 0))
+const mentioned = computed(() => byCity.value.filter((c) => c.count > 0))
 const maxValue = computed(() => Math.max(...mentioned.value.map((c) => c.count), 1))
 const minValue = computed(() => Math.min(...mentioned.value.map((c) => c.count), maxValue.value))
 
@@ -91,12 +76,7 @@ function heatColor(value: number): string {
 
 const cityValueMap = computed(() => {
   const m = new Map<string, number>()
-  scopeNewsByCity.value.forEach((c) => { if (c.count > 0) m.set(c.city, c.count) })
-  return m
-})
-const cityTitles = computed(() => {
-  const m = new Map<string, string[]>()
-  scopeNewsByCity.value.forEach((c) => { if (c.count > 0) m.set(c.city, c.titles) })
+  byCity.value.forEach((c) => { if (c.count > 0) m.set(c.city, c.count) })
   return m
 })
 
@@ -135,17 +115,11 @@ function cityPopup(name: string, v: number | undefined): string {
   }
   if (v === undefined) {
     return `<div style="font-size:13px"><b style="color:var(--text-gold)">${tv(name)}</b><br/>
-      ${t('标题未提及该市')}<br/><span style="color:#8C8C8C;font-size:11px">${t('单击该市：切换分析范围')}</span></div>`
+      ${t('当前筛选下暂无该市评论')}</div>`
   }
-  const list = (cityTitles.value.get(name) ?? []).slice(0, 3)
-    .map((title) => `<div style="margin-top:3px;line-height:1.5;color:#5A5A5A">· ${tv(title)}</div>`)
-    .join('')
-  const more = v > 3 ? `<div style="margin-top:3px;color:#8C8C8C">${t('…共 {n} 条', { n: v })}</div>` : ''
-  return `<div style="font-size:13px;max-width:240px">
+  return `<div style="font-size:13px">
     <b style="color:var(--text-gold)">${tv(name)}</b><br/>
-    ${t('标题提及：')}<span style="font-weight:700">${v}</span> ${t('条')}
-    ${list}${more}
-    <div style="margin-top:3px;color:#8C8C8C;font-size:11px">${t('单击该市：切换分析范围')}</div>
+    ${t('评论样本：')}<span style="font-weight:700">${v}</span> ${t('条')}
   </div>`
 }
 
@@ -235,7 +209,7 @@ async function syncCountyLayer() {
     },
     onEachFeature: (feature: { properties?: { name?: string } }, featLayer: L.Layer) => {
       const county = String(feature?.properties?.name ?? '')
-      featLayer.bindTooltip(t('{county}　提及约 {n} 条（按市级提及量分配，演示口径）', { county, n: countyValueOf(city, county) }), {
+      featLayer.bindTooltip(t('{county}　评论约 {n} 条（按市级评论量分配，演示口径）', { county, n: countyValueOf(city, county) }), {
         className: 'sd-tooltip', direction: 'top', offset: [0, -4], sticky: true,
       })
     },
@@ -312,12 +286,13 @@ async function onMapReady(map: L.Map) {
     paddingTopLeft: [18, 18],
     paddingBottomRight: [18, 18],
     duration: 750,
+    zoomOffset: 0.4,
   })
 
   scheduleCountyLayer()
 }
 
-watch(scope, () => {
+watch([scope, summary, byCity], () => {
   refreshHeatMap()
   scheduleCountyLayer()
   flyToScope()
@@ -330,8 +305,8 @@ watch(locale, () => {
 })
 
 
-const channelBarOption = computed<Record<string, unknown>>(() => {
-  const rows = [...scopeNewsByChannel.value].reverse()
+const platformBarOption = computed<Record<string, unknown>>(() => {
+  const rows = [...byPlatform.value].reverse()
   const seriesOf = (name: string, key: 'positive' | 'neutral' | 'negative', color: string) => ({
     name,
     type: 'bar',
@@ -344,11 +319,11 @@ const channelBarOption = computed<Record<string, unknown>>(() => {
   return {
     tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
     legend: { bottom: 0, textStyle: { color: themeLegend() } },
-    grid: { left: 130, right: 30, top: 16, bottom: 54 },
-    xAxis: { type: 'value', name: t('条'), minInterval: 1 },
+    grid: { left: 92, right: 30, top: 16, bottom: 54 },
+    xAxis: { type: 'value', name: t('评论条数'), minInterval: 1 },
     yAxis: {
       type: 'category',
-      data: rows.map((r) => tv(r.channel)),
+      data: rows.map((r) => tv(r.platform)),
       axisLabel: { fontSize: 11 },
     },
     series: [

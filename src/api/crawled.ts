@@ -1,7 +1,9 @@
 import weatherJson from '../../data/normalized/weather.json'
 import quakeJson from '../../data/normalized/quake.json'
+import alertsJson from '../../data/normalized/alerts.json'
 import heritageJson from '../../data/normalized/heritage.json'
 import newsJson from '../../data/normalized/news.json'
+import newsAnalysisJson from '../../data/normalized/news_analysis.json'
 import { CITY_CENTERS, cityOfArea, citiesInText, distanceKm } from '../config/shandongRegions'
 import type { ShandongCity } from '../config/shandongRegions'
 import { keywordFrequency, keywordsOf, sentimentOf } from '../config/textRules'
@@ -65,6 +67,27 @@ interface RawQuakeFile {
   events: RawQuakeEvent[]
 }
 
+interface RawAlert {
+  id: string
+  areaId: string
+  areaName: string
+  city: string
+  type: string
+  level: string
+  title: string
+  issuedAt: string
+  lng: number | null
+  lat: number | null
+  url: string
+}
+interface RawAlertFile {
+  source: string
+  note: string
+  fetchedAt: string
+  count: number
+  alerts: RawAlert[]
+}
+
 interface RawHeritageItem {
   id: string
   num: string
@@ -105,11 +128,23 @@ interface RawNewsFile {
   keywords: { word: string; count: number }[]
   sentiment: { total: number; positive: number; neutral: number; negative: number }
 }
+interface RawNewsAnalysisItem {
+  title: string
+  keywords: string[]
+  sentiment: Sentiment
+}
+interface RawNewsAnalysisFile {
+  total: number
+  sentiment: { positive: number; neutral: number; negative: number }
+  keywords: { word: string; count: number }[]
+  items: RawNewsAnalysisItem[]
+}
 
 
 export const dataFetchedAt = {
   weather: (weatherJson as unknown as RawWeatherFile).fetchedAt,
   quake: (quakeJson as unknown as RawQuakeFile).fetchedAt,
+  alerts: (alertsJson as unknown as RawAlertFile).fetchedAt,
   heritage: (heritageJson as unknown as RawHeritageFile).fetchedAt,
   news: (newsJson as unknown as RawNewsFile).fetchedAt,
 }
@@ -119,6 +154,8 @@ export const dataSources = {
   weatherAttribution: (weatherJson as unknown as RawWeatherFile).attribution,
   quake: (quakeJson as unknown as RawQuakeFile).source,
   quakeNote: (quakeJson as unknown as RawQuakeFile).note,
+  alerts: (alertsJson as unknown as RawAlertFile).source,
+  alertsNote: (alertsJson as unknown as RawAlertFile).note,
   heritage: (heritageJson as unknown as RawHeritageFile).source,
   news: (newsJson as unknown as RawNewsFile).source,
   newsNote: (newsJson as unknown as RawNewsFile).note,
@@ -307,6 +344,42 @@ export const quakeMaxMagnitude = quakeEvents.length
   : 0
 
 
+const ALERT_LEVELS = ['蓝色', '黄色', '橙色', '红色'] as const
+
+export interface OfficialAlert {
+  id: string
+  areaId: string
+  areaName: string
+  city: string
+  type: string
+  level: AlertLevel | ''
+  title: string
+  issuedAt: string
+  lng: number | null
+  lat: number | null
+  url: string
+}
+
+const alertsFile = alertsJson as unknown as RawAlertFile
+
+export const officialAlerts: OfficialAlert[] = alertsFile.alerts.map((a) => ({
+  id: a.id,
+  areaId: a.areaId,
+  areaName: a.areaName,
+  city: a.city,
+  type: a.type,
+  level: (ALERT_LEVELS as readonly string[]).includes(a.level) ? (a.level as AlertLevel) : '',
+  title: a.title,
+  issuedAt: a.issuedAt,
+  lng: a.lng,
+  lat: a.lat,
+  url: a.url,
+}))
+
+export const alertsFetchedAt = alertsFile.fetchedAt
+export const alertsTotal = officialAlerts.length
+
+
 export interface HeritageRecord {
   id: string
   name: string
@@ -396,17 +469,23 @@ export interface NewsItem {
   sentiment: Sentiment
 }
 
-export const newsItems: NewsItem[] = newsFile.items.map((it) => ({
-  title: it.title,
-  url: it.url,
-  date: it.date,
-  channel: it.channel,
-  keywords: keywordsOf(it.title),
-  cities: citiesInText(it.title),
-  sentiment: sentimentOf(it.title),
-}))
+const newsAnalysis = newsAnalysisJson as unknown as RawNewsAnalysisFile
+const newsAnalysisByTitle = new Map(newsAnalysis.items.map((item) => [item.title, item]))
 
-export const newsTotal = newsItems.length
+export const newsItems: NewsItem[] = newsFile.items.map((it) => {
+  const analyzed = newsAnalysisByTitle.get(it.title)
+  return {
+    title: it.title,
+    url: it.url,
+    date: it.date,
+    channel: it.channel,
+    keywords: analyzed?.keywords ?? keywordsOf(it.title),
+    cities: citiesInText(it.title),
+    sentiment: analyzed?.sentiment ?? sentimentOf(it.title),
+  }
+})
+
+export const newsTotal = newsAnalysis.total || newsItems.length
 export const newsDatedCount = newsItems.filter((n) => n.date).length
 
 const newsDates = newsItems.map((n) => n.date).filter((d): d is string => !!d).sort()
@@ -415,10 +494,17 @@ export const newsDateRange = {
   to: newsDates[newsDates.length - 1] ?? '',
 }
 
-export const newsKeywords = keywordFrequency(newsItems.map((n) => n.title), 40)
+export const newsKeywords = newsAnalysis.keywords?.length
+  ? newsAnalysis.keywords
+  : keywordFrequency(newsItems.map((n) => n.title), 40)
 
-const sentimentCount = { positive: 0, neutral: 0, negative: 0 }
-newsItems.forEach((n) => { sentimentCount[n.sentiment] += 1 })
+const sentimentCount = newsAnalysis.sentiment
+  ? { ...newsAnalysis.sentiment }
+  : (() => {
+      const counts = { positive: 0, neutral: 0, negative: 0 }
+      newsItems.forEach((n) => { counts[n.sentiment] += 1 })
+      return counts
+    })()
 
 export const newsSentimentCount = { ...sentimentCount, total: newsTotal }
 

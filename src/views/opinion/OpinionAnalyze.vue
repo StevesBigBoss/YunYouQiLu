@@ -1,44 +1,40 @@
-<template>
+﻿<template>
   <div class="opinion-analyze">
     <div class="common-card warning-card">
       <div class="warning-main">
-        <span class="warning-label">{{ t('当前范围「{scope}」舆情预警等级：', { scope: scopeLabel }) }}</span>
-        <span class="tag warning-tag" :class="warningTag">{{ t(scopeNewsWarning.label) }}</span>
+        <span class="warning-label">{{ t('当前范围「{scope}」评论舆情预警等级：', { scope: scopeLabel }) }}</span>
+        <span class="tag warning-tag" :class="warningTag">{{ t(warning.label) }}</span>
       </div>
-      <div class="warning-reason">{{ t(scopeNewsWarning.reason) }}</div>
+      <div class="warning-reason">{{ warning.reason }}</div>
     </div>
 
     <div class="chart-grid">
-      <ChartCard :title="t('情感分析（词表口径）· {scope}', { scope: scopeLabel })" :option="sentimentPieOption" height="300px" />
-      <ChartCard :title="t('来源渠道与情感倾向流向 · {scope}', { scope: scopeLabel })" :option="sankeyOption" height="300px" />
+      <ChartCard :title="t('评论情感分析 · {scope}', { scope: scopeLabel })" :option="sentimentPieOption" height="300px" />
+      <ChartCard :title="t('平台与评论情感流向 · {scope}', { scope: scopeLabel })" :option="sankeyOption" height="300px" />
     </div>
 
     <div class="common-card">
-      <div class="card-title">{{ t('来源渠道分布 · {scope}', { scope: scopeLabel }) }}</div>
-      <div class="card-note">
-        {{ t('传播路径与关键账号（粉丝数、转发量）需要平台侧数据，公开页面拿不到；') }}
-        {{ t('这里改用可核对的来源渠道与情感构成：当前范围共 {n} 条报道，抓取于 {time}', { n: scopeNewsTotal, time: shortTime(dataFetchedAt.news) }) }}
-      </div>
+      <div class="card-title">{{ t('各平台评论分布 · {scope}', { scope: scopeLabel }) }}</div>
       <table class="common-table">
         <thead>
           <tr>
-            <th>{{ t('来源渠道') }}</th>
-            <th>{{ t('站点') }}</th>
-            <th>{{ t('报道条数') }}</th>
+            <th>{{ t('平台') }}</th>
+            <th>{{ t('评论条数') }}</th>
             <th>{{ t('正 / 中 / 负') }}</th>
             <th style="width: 32%">{{ t('占比') }}</th>
           </tr>
         </thead>
         <tbody>
-          <tr v-for="ch in scopeNewsByChannel" :key="ch.channel">
-            <td>{{ tv(ch.channel) }}</td>
-            <td class="host">{{ tv(ch.host) }}</td>
-            <td class="num">{{ ch.count }}</td>
-            <td class="num">{{ ch.positive }} / {{ ch.neutral }} / {{ ch.negative }}</td>
+          <tr v-for="row in byPlatform" :key="row.platform">
+            <td>
+              <span class="tag" :class="platformTag(row.platform)">{{ t(row.platform) }}</span>
+            </td>
+            <td class="num">{{ row.count }}</td>
+            <td class="num">{{ row.positive }} / {{ row.neutral }} / {{ row.negative }}</td>
             <td>
               <div class="share-bar">
-                <div class="share-fill" :style="{ width: (ch.count / maxChannelCount) * 100 + '%' }"></div>
-                <span class="share-num">{{ ch.percent }}%</span>
+                <div class="share-fill" :style="{ width: (row.count / maxPlatformCount) * 100 + '%' }"></div>
+                <span class="share-num">{{ row.percent }}%</span>
               </div>
             </td>
           </tr>
@@ -49,36 +45,24 @@
 </template>
 
 <script setup lang="ts">
-import { computed, inject } from 'vue'
+import { computed } from 'vue'
 import ChartCard from '../../components/common/ChartCard.vue'
-import {
-  dataFetchedAt, shortTime,
-} from '../../api/crawled'
-import {
-  scopeNewsByChannel, scopeNewsSentiment, scopeNewsSentimentCount, scopeNewsTotal, scopeNewsWarning,
-} from '../../config/scopeNews'
 import { scopeLabel } from '../../config/scopeData'
+import { useSocialOpinion } from '../../config/scopeSocial'
 import { themeLegend, themeTitle } from '../../config/theme'
-import { t, tv } from '../../config/i18n'
-import type { FilterState } from '../../types'
+import { t } from '../../config/i18n'
+import type { SocialPlatform } from '../../mock/socialOpinion'
 
-inject<FilterState>('filterState', {
-  timeRange: '7d',
-  region: 'all',
-  platform: 'all',
-  sentiment: 'all',
-})
+const { summary, byPlatform, warning } = useSocialOpinion()
 
-
-const maxChannelCount = computed(() => Math.max(...scopeNewsByChannel.value.map((c) => c.count), 1))
+const maxPlatformCount = computed(() => Math.max(...byPlatform.value.map((r) => r.count), 1))
 
 const warningTag = computed(() => {
   const map: Record<string, string> = {
     blue: 'tag-blue', yellow: 'tag-gold', orange: 'tag-orange', red: 'tag-red',
   }
-  return map[scopeNewsWarning.value.level] ?? 'tag-blue'
+  return map[warning.value.level] ?? 'tag-blue'
 })
-
 
 const sentimentPieOption = computed<Record<string, unknown>>(() => ({
   tooltip: { trigger: 'item', formatter: '{b}: {c}%' },
@@ -86,32 +70,32 @@ const sentimentPieOption = computed<Record<string, unknown>>(() => ({
   series: [
     {
       type: 'pie',
-      radius: ['40%', '68%'],
-      center: ['50%', '45%'],
-      label: { color: themeTitle(), formatter: '{b}\n{c}%' },
+      radius: ['38%', '60%'],
+      center: ['50%', '44%'],
+      label: { color: themeTitle(), fontSize: 11, formatter: '{c}%' },
       data: [
-        { name: t('正面（{n} 条）', { n: scopeNewsSentimentCount.value.positive }), value: scopeNewsSentiment.value.positive, itemStyle: { color: '#00A052' } },
-        { name: t('中性（{n} 条）', { n: scopeNewsSentimentCount.value.neutral }), value: scopeNewsSentiment.value.neutral, itemStyle: { color: '#3A7BD5' } },
-        { name: t('负面（{n} 条）', { n: scopeNewsSentimentCount.value.negative }), value: scopeNewsSentiment.value.negative, itemStyle: { color: '#D94F4F' } },
+        { name: t('正面（{n} 条）', { n: summary.value.positive }), value: summary.value.positiveShare, itemStyle: { color: '#00A052' } },
+        { name: t('中性（{n} 条）', { n: summary.value.neutral }), value: summary.value.neutralShare, itemStyle: { color: '#3A7BD5' } },
+        { name: t('负面（{n} 条）', { n: summary.value.negative }), value: summary.value.negativeShare, itemStyle: { color: '#D94F4F' } },
       ],
     },
   ],
 }))
 
 const sankeyOption = computed<Record<string, unknown>>(() => {
-  const channels = scopeNewsByChannel.value
+  const rows = byPlatform.value
   const colorOf: Record<string, string> = { 正面: '#00A052', 中性: '#3A7BD5', 负面: '#D94F4F' }
   const nodes: { name: string; key: string }[] = [
-    ...channels.map((c) => ({ name: tv(c.channel), key: c.channel })),
+    ...rows.map((r) => ({ name: t(r.platform), key: r.platform })),
     { name: t('正面'), key: '正面' },
     { name: t('中性'), key: '中性' },
     { name: t('负面'), key: '负面' },
   ]
   const links: { source: string; target: string; value: number }[] = []
-  channels.forEach((c) => {
-    if (c.positive) links.push({ source: tv(c.channel), target: t('正面'), value: c.positive })
-    if (c.neutral) links.push({ source: tv(c.channel), target: t('中性'), value: c.neutral })
-    if (c.negative) links.push({ source: tv(c.channel), target: t('负面'), value: c.negative })
+  rows.forEach((r) => {
+    if (r.positive) links.push({ source: t(r.platform), target: t('正面'), value: r.positive })
+    if (r.neutral) links.push({ source: t(r.platform), target: t('中性'), value: r.neutral })
+    if (r.negative) links.push({ source: t(r.platform), target: t('负面'), value: r.negative })
   })
   return {
     tooltip: { trigger: 'item', triggerOn: 'mousemove' },
@@ -120,19 +104,30 @@ const sankeyOption = computed<Record<string, unknown>>(() => {
         type: 'sankey',
         layout: 'none',
         emphasis: { focus: 'adjacency' },
-        nodeWidth: 18,
+        nodeWidth: 76,
         nodeGap: 12,
         data: nodes.map((n) => ({
           name: n.name,
           itemStyle: colorOf[n.key] ? { color: colorOf[n.key] } : undefined,
         })),
         links,
-        label: { color: themeTitle() },
+        label: { position: 'inside', align: 'center', verticalAlign: 'middle', color: '#fff', fontSize: 10 },
         lineStyle: { color: 'gradient', curveness: 0.5, opacity: 0.5 },
       },
     ],
   }
 })
+
+function platformTag(platform: SocialPlatform): string {
+  const map: Record<SocialPlatform, string> = {
+    抖音: 'tag-red',
+    微博: 'tag-orange',
+    小红书: 'tag-green',
+    快手: 'tag-gold',
+    哔哩哔哩: 'tag-blue',
+  }
+  return map[platform]
+}
 </script>
 
 <style scoped>
@@ -177,10 +172,6 @@ const sankeyOption = computed<Record<string, unknown>>(() => {
 }
 .num {
   font-family: 'DIN', 'Arial', sans-serif;
-}
-.host {
-  font-size: 12px;
-  color: var(--text-muted);
 }
 .share-bar {
   position: relative;

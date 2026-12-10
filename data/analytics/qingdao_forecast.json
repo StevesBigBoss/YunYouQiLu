@@ -1,0 +1,64 @@
+{
+  "csv": "D:\\项目备份\\项目测试\\YunYouQiLu-1.1.1-paper-aligned\\data\\real\\qingdao_tourism_revenue.csv",
+  "excluded_years": [
+    2020,
+    2022
+  ],
+  "model": {
+    "name": "ordinary least squares (OLS) trend",
+    "slope": 42.2852,
+    "intercept": -83819.854
+  },
+  "holdout": [
+    {
+      "year": 2023,
+      "actual_100m_cny": 1581.4,
+      "ols_forecast_100m_cny": 1877.09,
+      "ols_error_pct": 18.7,
+      "naive_forecast_100m_cny": 1006.42,
+      "naive_error_pct": -36.36
+    },
+    {
+      "year": 2024,
+      "actual_100m_cny": 1795.73,
+      "ols_forecast_100m_cny": 1740.25,
+      "ols_error_pct": -3.09,
+      "naive_forecast_100m_cny": 1581.4,
+      "naive_error_pct": -11.94
+    }
+  ],
+  "metrics": {
+    "ols": {
+      "mae_100m_cny": 175.59,
+      "rmse_100m_cny": 212.73,
+      "mape_pct": 10.89
+    },
+    "naive": {
+      "mae_100m_cny": 394.66,
+      "rmse_100m_cny": 433.9,
+      "mape_pct": 24.15
+    }
+  },
+  "forecasts": {
+    "2025": {
+      "value_100m_cny": 1807.63,
+      "pi95_low_100m_cny": 750.18,
+      "pi95_high_100m_cny": 2865.09
+    },
+    "2026": {
+      "value_100m_cny": 1849.92,
+      "pi95_low_100m_cny": 729.93,
+      "pi95_high_100m_cny": 2969.91
+    }
+  },
+  "visitors": {
+    "2015": 7322.02,
+    "2018": 9848.9,
+    "2019": 11302.84,
+    "2020": 6312.32,
+    "2021": 8198.9,
+    "2022": 6581.28,
+    "2023": 10565.7,
+    "2024": 12085.84
+  }
+}

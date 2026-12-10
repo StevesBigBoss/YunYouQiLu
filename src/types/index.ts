@@ -222,13 +222,6 @@ export interface SupplyItem {
   count: number
 }
 
-export interface ReportItem {
-  id: string
-  title: string
-  period: string
-  url: string
-}
-
 export interface ResourceTreeNode {
   type: string
   children: { name: string; count: number }[]
@@ -307,11 +300,6 @@ export interface MarketingTopic {
 export interface CityPromotion {
   city: string
   effect: number
-}
-
-export interface BrandEvent {
-  name: string
-  data: Record<string, number>
 }
 
 export interface WaterInfo {
