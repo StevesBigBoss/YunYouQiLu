@@ -423,8 +423,9 @@ It collects videos and comments for the keyword 黄河流域生态治理 (Yellow
 
 ### 5. Illustrative forecast (optional)
 
-The annual Qingdao revenue series and the OLS demo are separate from the front
-end. They run on the standard library only:
+The annual Qingdao revenue series and the OLS forecast are reproduced in the
+front-end page **Cultural Tourism Industry Analysis → Revenue forecast**. The
+same results can be regenerated offline on the standard library only:
 
 **Windows (PowerShell)**
 
@@ -440,8 +441,9 @@ forecasting model. Adding `--figure fig6.png` requires matplotlib from
 
 ### 6. City analytics: K-means, SOM, and sparse autoencoder (optional)
 
-The three previously unimplemented methods are now available as dependency-free
-Python modules under `app/analytics/`. They run on the standard library, use a
+The three methods are available as dependency-free Python modules under
+`app/analytics/` and are also presented in the front-end page **Cultural Tourism
+Industry Analysis → City clustering**. They run on the standard library, use a
 fixed seed, and consume the official 2024 indicators for all 16 cities:
 
 **Windows (PowerShell)**
@@ -454,7 +456,8 @@ The input is `data/real/shandong_city_tourism_2024.csv`. It records the yearbook
 tables, units, and a SHA-256 of the file. Seven reported indicators are used,
 plus two derived ratios: revenue per visitor and inbound-visitor share, for nine
 features in total. The runner writes `data/analytics/city_analytics.json` and a
-readable `data/analytics/city_analytics.md`.
+readable `data/analytics/city_analytics.md`. The complete research pipeline can
+be regenerated with `npm run analytics:all`.
 
 - **K-means** uses k-means++ seeding and Lloyd iterations, reports inertia and
   the mean silhouette score, and selects k from 2 to 6 by silhouette.
@@ -514,12 +517,13 @@ npm run check:snapshots
 npm run build
 ```
 
-The Django suite now has 23 tests: the original OLS, account, and cascade tests;
-the snapshot API and refresh-command tests; and the K-means, SOM, and sparse
-autoencoder tests. The test settings use SQLite in memory and do not need MySQL
-or a `.env` file. The GitHub Actions workflow in `.github/workflows/ci.yml` runs
-the Django tests, the forecast script, the city analytics script, the snapshot
-check, and the production build.
+The Django suite now has 35 tests: the original OLS, account, and cascade tests;
+the snapshot API and refresh-command tests; the K-means, SOM, and sparse
+autoencoder tests; and 11 rule-based Chinese text-analysis tests. The test
+settings use SQLite in memory and do not need MySQL or a `.env` file. The GitHub
+Actions workflow in `.github/workflows/ci.yml` runs the Django tests, the
+forecast script, the city analytics script, the snapshot check, and the
+production build.
 
 ## Versioning and reproducibility
 

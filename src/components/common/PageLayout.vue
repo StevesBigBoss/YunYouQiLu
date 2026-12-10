@@ -69,7 +69,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import BrandLogo from './BrandLogo.vue'
 import AppIcon from './AppIcon.vue'
@@ -78,7 +78,6 @@ import ThemeSwitcher from './ThemeSwitcher.vue'
 import UserMenu from './UserMenu.vue'
 import CityScopeBar from './CityScopeBar.vue'
 import { t } from '../../config/i18n'
-import { isAdmin } from '../../config/userProfile'
 
 const route = useRoute()
 const router = useRouter()
@@ -97,7 +96,7 @@ const allMenuItems: MenuItem[] = [
   { path: '/nature', title: '自然环境保护区图', icon: 'leaf' },
   { path: '/flow', title: '客流监测与预警', icon: 'flow' },
   { path: '/industry', title: '文旅产业分析', icon: 'industry' },
-  { path: '/resource', title: '管理员入口', icon: 'resource', adminOnly: true },
+  { path: '/resource', title: '文旅资源管理', icon: 'resource' },
   {
     path: '/opinion', title: '生态环境治理舆情分析', icon: 'opinion',
     children: [
@@ -105,16 +104,17 @@ const allMenuItems: MenuItem[] = [
       { path: '/opinion/analyze', title: '舆情分析' },
       { path: '/opinion/wordcloud', title: '评论词云' },
       { path: '/opinion/heat', title: '评论热力' },
+      { path: '/opinion/news', title: '新闻标题分析' },
     ],
   },
   { path: '/marketing', title: '智慧营销与新媒体矩阵', icon: 'marketing' },
   { path: '/disaster', title: '灾难监控和预测', icon: 'disaster' },
 ]
 
-const menuItems = computed(() => allMenuItems.filter((item) => !item.adminOnly || isAdmin.value))
+const menuItems = allMenuItems
 
 function isActive(path: string) {
-  return route.path === path
+  return route.path === path || (path === '/industry' && route.path.startsWith('/industry/'))
 }
 
 function isParentActive(path: string) {

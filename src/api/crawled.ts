@@ -3,6 +3,7 @@ import quakeJson from '../../data/normalized/quake.json'
 import alertsJson from '../../data/normalized/alerts.json'
 import heritageJson from '../../data/normalized/heritage.json'
 import newsJson from '../../data/normalized/news.json'
+import newsAnalysisJson from '../../data/normalized/news_analysis.json'
 import { CITY_CENTERS, cityOfArea, citiesInText, distanceKm } from '../config/shandongRegions'
 import type { ShandongCity } from '../config/shandongRegions'
 import { keywordFrequency, keywordsOf, sentimentOf } from '../config/textRules'
@@ -126,6 +127,17 @@ interface RawNewsFile {
   items: RawNewsItem[]
   keywords: { word: string; count: number }[]
   sentiment: { total: number; positive: number; neutral: number; negative: number }
+}
+interface RawNewsAnalysisItem {
+  title: string
+  keywords: string[]
+  sentiment: Sentiment
+}
+interface RawNewsAnalysisFile {
+  total: number
+  sentiment: { positive: number; neutral: number; negative: number }
+  keywords: { word: string; count: number }[]
+  items: RawNewsAnalysisItem[]
 }
 
 
@@ -457,17 +469,23 @@ export interface NewsItem {
   sentiment: Sentiment
 }
 
-export const newsItems: NewsItem[] = newsFile.items.map((it) => ({
-  title: it.title,
-  url: it.url,
-  date: it.date,
-  channel: it.channel,
-  keywords: keywordsOf(it.title),
-  cities: citiesInText(it.title),
-  sentiment: sentimentOf(it.title),
-}))
+const newsAnalysis = newsAnalysisJson as unknown as RawNewsAnalysisFile
+const newsAnalysisByTitle = new Map(newsAnalysis.items.map((item) => [item.title, item]))
 
-export const newsTotal = newsItems.length
+export const newsItems: NewsItem[] = newsFile.items.map((it) => {
+  const analyzed = newsAnalysisByTitle.get(it.title)
+  return {
+    title: it.title,
+    url: it.url,
+    date: it.date,
+    channel: it.channel,
+    keywords: analyzed?.keywords ?? keywordsOf(it.title),
+    cities: citiesInText(it.title),
+    sentiment: analyzed?.sentiment ?? sentimentOf(it.title),
+  }
+})
+
+export const newsTotal = newsAnalysis.total || newsItems.length
 export const newsDatedCount = newsItems.filter((n) => n.date).length
 
 const newsDates = newsItems.map((n) => n.date).filter((d): d is string => !!d).sort()
@@ -476,10 +494,17 @@ export const newsDateRange = {
   to: newsDates[newsDates.length - 1] ?? '',
 }
 
-export const newsKeywords = keywordFrequency(newsItems.map((n) => n.title), 40)
+export const newsKeywords = newsAnalysis.keywords?.length
+  ? newsAnalysis.keywords
+  : keywordFrequency(newsItems.map((n) => n.title), 40)
 
-const sentimentCount = { positive: 0, neutral: 0, negative: 0 }
-newsItems.forEach((n) => { sentimentCount[n.sentiment] += 1 })
+const sentimentCount = newsAnalysis.sentiment
+  ? { ...newsAnalysis.sentiment }
+  : (() => {
+      const counts = { positive: 0, neutral: 0, negative: 0 }
+      newsItems.forEach((n) => { counts[n.sentiment] += 1 })
+      return counts
+    })()
 
 export const newsSentimentCount = { ...sentimentCount, total: newsTotal }
 

@@ -11,6 +11,10 @@
     "refresh:social": "node scripts/refresh-social-daily.mjs",
     "import:weibo": "node scripts/import-weibo-social.mjs",
     "import:kuaishou": "node scripts/import-kuaishou-social.mjs",
+    "analytics:city": "python scripts/run_city_analytics.py",
+    "analytics:forecast": "python scripts/forecast_qingdao.py --json data/analytics/qingdao_forecast.json",
+    "analytics:news": "python manage.py analyze_news",
+    "analytics:all": "npm run analytics:city && npm run analytics:forecast && npm run analytics:news",
     "check:snapshots": "node scripts/check_snapshots.mjs"
   },
   "dependencies": {

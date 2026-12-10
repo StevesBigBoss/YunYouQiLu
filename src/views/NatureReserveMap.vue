@@ -8,7 +8,7 @@
         :legend-title="t('各市自然保护区数量（处）')"
         :headline-title="t('自然保护区地图 · {scope}', { scope: scopeLabel })"
         :point-groups="natureGroups"
-        :zoom-offset="0.55"
+        :zoom-offset="-0.5"
         instant-intro
         @select="onSelectCity"
         @point-select="onPointSelect"

@@ -49,14 +49,34 @@ const routes: RouteRecordRaw[] = [
   {
     path: '/industry',
     name: 'Industry',
-    component: () => import('../views/IndustryAnalysis.vue'),
+    component: () => import('../views/industry/IndustryParent.vue'),
     meta: { title: '文旅产业分析', icon: 'industry' },
+    children: [
+      {
+        path: '',
+        name: 'IndustryOverview',
+        component: () => import('../views/IndustryAnalysis.vue'),
+        meta: { title: '产业总览' },
+      },
+      {
+        path: 'cluster',
+        name: 'IndustryCluster',
+        component: () => import('../views/industry/CityCluster.vue'),
+        meta: { title: '城市聚类' },
+      },
+      {
+        path: 'forecast',
+        name: 'IndustryForecast',
+        component: () => import('../views/industry/RevenueForecast.vue'),
+        meta: { title: '收入预测' },
+      },
+    ],
   },
   {
     path: '/resource',
     name: 'Resource',
     component: () => import('../views/ResourceManage.vue'),
-    meta: { title: '文旅资源管理', icon: 'resource', adminOnly: true },
+    meta: { title: '文旅资源管理', icon: 'resource' },
   },
   {
     path: '/opinion',
@@ -87,6 +107,12 @@ const routes: RouteRecordRaw[] = [
         name: 'OpinionHeat',
         component: () => import('../views/opinion/CommentHeat.vue'),
         meta: { title: '评论热力' },
+      },
+      {
+        path: 'news',
+        name: 'OpinionNews',
+        component: () => import('../views/opinion/NewsOpinion.vue'),
+        meta: { title: '新闻标题分析' },
       },
     ],
   },

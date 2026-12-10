@@ -2,16 +2,18 @@
   <div class="resource-admin">
     <div class="admin-head common-card">
       <div class="head-main">
-        <span class="admin-chip"><AppIcon name="resource" :size="14" />{{ t('管理员入口') }}</span>
+        <span class="admin-chip"><AppIcon name="resource" :size="14" />{{ t('文旅资源管理') }}</span>
         <span class="head-title">{{ t('文旅资源管理') }}</span>
-        <span class="head-sub">{{ t('在地图上点选资源点即可编辑或删除；新增资源点时直接在地图上拾取位置。') }}</span>
+        <span v-if="isAdmin" class="head-sub">{{ t('在地图上点选资源点即可编辑或删除；新增资源点时直接在地图上拾取位置。') }}</span>
+        <span v-else class="head-sub">{{ t('当前为只读浏览模式，管理员登录后可编辑资源点。') }}</span>
       </div>
       <div class="head-actions">
         <span class="count-chip">{{ t('共 {n} 个资源点', { n: resources.length }) }}</span>
         <span v-if="conflictCount > 0" class="count-chip danger">{{ t('{n} 处红线冲突', { n: conflictCount }) }}</span>
         <button class="btn" type="button" @click="exportExcel">{{ t('导出Excel') }}</button>
-        <button class="btn" type="button" @click="resetData">{{ t('恢复演示数据') }}</button>
+        <button v-if="isAdmin" class="btn" type="button" @click="resetData">{{ t('恢复演示数据') }}</button>
         <button
+          v-if="isAdmin"
           class="btn btn-primary"
           :class="{ active: mode === 'add' }"
           type="button"
@@ -88,7 +90,7 @@
               <option v-for="c in cityOptions" :key="c" :value="c">{{ tv(c) }}</option>
             </select>
           </div>
-          <div class="list-hint">{{ t('点击任意一条可定位到地图点位并打开编辑') }}</div>
+          <div v-if="isAdmin" class="list-hint">{{ t('点击任意一条可定位到地图点位并打开编辑') }}</div>
 
           <div class="res-list">
             <div
@@ -204,6 +206,7 @@ import { setupNationalBase } from '../config/chinaMap'
 import { nearestCity, normCity } from '../config/scopeData'
 import { themeAccent, themeAccentAlpha } from '../config/theme'
 import { locale, t, tv } from '../config/i18n'
+import { isAdmin } from '../config/userProfile'
 import { iconSvg } from '../config/icons'
 import type { AdminCityFeatureCollection, ConflictItem, ResourceItem } from '../types'
 
@@ -491,7 +494,7 @@ function rebuildMarkers() {
     const marker = L.marker([r.lat, r.lng], {
       pane: 'res-poi',
       icon: markerIcon(r, isSelected),
-      draggable: isSelected,
+      draggable: isSelected && isAdmin.value,
       autoPan: true,
       keyboard: false,
       zIndexOffset: isSelected ? 900 : 400,
@@ -631,6 +634,7 @@ function onMapReady(m: L.Map) {
 }
 
 function openResource(id: string, fly: boolean) {
+  if (!isAdmin.value) return
   const r = resources.value.find((item) => item.id === id)
   if (!r) return
   selectedId.value = id
@@ -655,6 +659,7 @@ function openResource(id: string, fly: boolean) {
 }
 
 function startAdd() {
+  if (!isAdmin.value) return
   if (mode.value === 'add') {
     cancelEdit()
     return

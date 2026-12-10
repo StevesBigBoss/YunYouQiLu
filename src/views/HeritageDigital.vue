@@ -376,7 +376,7 @@ function itemImage(id: string): ItemImageView | null {
 
 function figureHtml(h: HeritageRecord, img: ItemImageView): string {
   const ai = !img.real
-  const capText = ai ? '' : t('实景图')
+  const capText = ai ? t('AI 生成示意') : t('实景图')
   return `<div class="sd-popup-figure" data-name="${h.name}" data-real="${img.real ?? ''}" data-ai="${img.ai ?? ''}" data-ai-now="${ai ? '1' : ''}">
     <img class="sd-popup-img" src="${img.real ?? img.ai ?? ''}" alt="${t('{name}项目配图', { name: h.name })}" title="${t('双击放大查看')}" data-zoom-caption="${capText}" loading="lazy" />
     <div class="sd-popup-fig-foot">

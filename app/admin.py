@@ -60,5 +60,30 @@ class ControlUser(admin.ModelAdmin, ExportExcelMixin):
     actions = ['export_as_excel']
 
 
+class ControlVideo(admin.ModelAdmin, ExportExcelMixin):
+
+    list_display = ['id', 'aweme_id', 'title', 'author', 'likes', 'comments_count', 'shares', 'publish_time']
+    search_fields = ['title', 'author', 'aweme_id']
+    list_filter = ['category', 'author_province']
+    ordering = ['-id']
+    list_per_page = 20
+    actions = ['export_as_excel']
+
+
+class ControlVideoComment(admin.ModelAdmin, ExportExcelMixin):
+
+    list_display = ['id', 'video', 'user_name', 'content_preview', 'likes', 'publish_time']
+    search_fields = ['user_name', 'content']
+    list_filter = ['province']
+    ordering = ['-id']
+    list_per_page = 20
+    actions = ['export_as_excel']
+
+    def content_preview(self, obj):
+        return obj.content[:40]
+
+
 admin.site.register(TiktokUser,ControlTiktokUser)
 admin.site.register(User,ControlUser)
+admin.site.register(Video,ControlVideo)
+admin.site.register(VideoComment,ControlVideoComment)

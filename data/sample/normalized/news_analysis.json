@@ -1,0 +1,726 @@
+{
+  "source": "文化和旅游部 www.mct.gov.cn、新华网山东频道 sd.news.cn、大众网文旅/山东频道 dzwww.com（公开列表页）",
+  "generatedAt": "2026-12-10T01:51:08.784309Z",
+  "method": "longest-match + bigram fallback; sentiment from title word lists",
+  "total": 79,
+  "sentiment": {
+    "positive": 9,
+    "neutral": 70,
+    "negative": 0
+  },
+  "keywords": [
+    {
+      "word": "山东",
+      "count": 33
+    },
+    {
+      "word": "济南",
+      "count": 13
+    },
+    {
+      "word": "文化",
+      "count": 11
+    },
+    {
+      "word": "旅游",
+      "count": 10
+    },
+    {
+      "word": "齐鲁",
+      "count": 7
+    },
+    {
+      "word": "文旅",
+      "count": 5
+    },
+    {
+      "word": "非遗",
+      "count": 4
+    },
+    {
+      "word": "黄河",
+      "count": 4
+    },
+    {
+      "word": "日照",
+      "count": 3
+    },
+    {
+      "word": "机器人",
+      "count": 3
+    },
+    {
+      "word": "泉城",
+      "count": 3
+    },
+    {
+      "word": "青岛",
+      "count": 3
+    },
+    {
+      "word": "民宿",
+      "count": 2
+    },
+    {
+      "word": "聊城",
+      "count": 2
+    },
+    {
+      "word": "黄河流域生态保护和高质量发展",
+      "count": 2
+    },
+    {
+      "word": "传承",
+      "count": 1
+    },
+    {
+      "word": "农文旅",
+      "count": 1
+    },
+    {
+      "word": "夜游",
+      "count": 1
+    },
+    {
+      "word": "打卡",
+      "count": 1
+    },
+    {
+      "word": "枣庄",
+      "count": 1
+    },
+    {
+      "word": "泰安",
+      "count": 1
+    },
+    {
+      "word": "泰山",
+      "count": 1
+    },
+    {
+      "word": "济宁",
+      "count": 1
+    },
+    {
+      "word": "消费",
+      "count": 1
+    },
+    {
+      "word": "淄博",
+      "count": 1
+    },
+    {
+      "word": "生态",
+      "count": 1
+    },
+    {
+      "word": "短视频",
+      "count": 1
+    },
+    {
+      "word": "研学",
+      "count": 1
+    },
+    {
+      "word": "研学旅游",
+      "count": 1
+    },
+    {
+      "word": "高质量发展",
+      "count": 1
+    },
+    {
+      "word": "齐长城",
+      "count": 1
+    }
+  ],
+  "items": [
+    {
+      "title": "借势秋假窗口期 济南激活秋冬文旅新活力",
+      "keywords": [
+        "济南",
+        "文旅"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "济南黄河北80个小区暖流“外卖”即将入户",
+      "keywords": [
+        "济南",
+        "黄河"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "秋日限定浪漫，薄雾黄河配金色银杏美翻泉城",
+      "keywords": [
+        "黄河"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "借势秋假窗口期，济南激活秋冬文旅新活力",
+      "keywords": [
+        "济南",
+        "文旅"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "“同心向党 聚力齐鲁”山东统一战线创意短视频大赛正式启动",
+      "keywords": [
+        "齐鲁",
+        "山东",
+        "短视频"
+      ],
+      "sentiment": "positive"
+    },
+    {
+      "title": "机器人爬泰山要练哪些功夫？裁判跟不上怎么办？一文揭秘→",
+      "keywords": [
+        "机器人"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "海报观察丨山东再添“领航级”工厂！齐鲁智造向“面”突破",
+      "keywords": [
+        "齐鲁"
+      ],
+      "sentiment": "positive"
+    },
+    {
+      "title": "在海边，与青春合拍！山东省匹克球旅游嘉年华（日照站）11月4日举办",
+      "keywords": [
+        "山东",
+        "旅游",
+        "日照"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "为了爬泰山，这个机器人换了“鞋底”、长了“腿”、还治好了“眼花”",
+      "keywords": [
+        "机器人"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "黄河流域生态保护和高质量发展取得新成效",
+      "keywords": [
+        "黄河流域生态保护和高质量发展"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "习近平总书记关心推动黄河流域生态保护和高质量发展纪实",
+      "keywords": [
+        "黄河流域生态保护和高质量发展"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "校地搭台，人才园区建起来 | 校友搭桥，成果转化活起来 | 织网成势，人才生态优起来",
+      "keywords": [
+        "生态"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "千城百县看中国｜果香满齐鲁 秋色映丰年",
+      "keywords": [],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "文化中国行｜青州红丝砚：石凝丹缕 砚承千年",
+      "keywords": [
+        "文化"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "齐鲁见 | 平安山东，如何兜住发展底气",
+      "keywords": [
+        "齐鲁",
+        "山东"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "雨洗百花洲，一池秋水映泉城",
+      "keywords": [],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "一尾泉城锦鲤，“游”出乡村振兴路",
+      "keywords": [
+        "泉城"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "泉海共相约·周末游济南｜赴泉城历下，邂逅一城秋",
+      "keywords": [],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "全民镜头聚焦绿茵！齐鲁超赛全民开拍决赛征集",
+      "keywords": [
+        "齐鲁"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "济南方特奇幻夜火热进行中！这份攻略",
+      "keywords": [
+        "济南"
+      ],
+      "sentiment": "positive"
+    },
+    {
+      "title": "济南市济阳区村歌解锁乡村文化振兴新表达",
+      "keywords": [
+        "济南",
+        "文化"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "2026年“齐鲁最美科技工作者”发布",
+      "keywords": [
+        "齐鲁"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "山东着力建设现代化旅游强省",
+      "keywords": [
+        "山东"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "技术赋能，本土文化“入戏”——我在济南做短剧",
+      "keywords": [
+        "文化",
+        "济南"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "“华夏意韵”中国油画名家走进枣庄创",
+      "keywords": [
+        "枣庄"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "夜游秘境寻奇遇！济南方特奇幻夜火热",
+      "keywords": [
+        "夜游",
+        "济南"
+      ],
+      "sentiment": "positive"
+    },
+    {
+      "title": "“跟着赛事游山东”济南泉城马拉松文",
+      "keywords": [
+        "济南",
+        "泉城"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "山东组织开展文创产业对接活动",
+      "keywords": [
+        "山东"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "济南：黄河大坝银杏林秋日染金色",
+      "keywords": [
+        "济南",
+        "黄河"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "沉浸式游崂山 不只是看风景",
+      "keywords": [],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "以讲述激活文脉 助力山东文化“两创",
+      "keywords": [
+        "山东",
+        "文化"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "山东发布10个博物馆研学旅游品牌",
+      "keywords": [
+        "山东",
+        "研学旅游"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "2026第三届黄河小剧场戏剧周璀璨开幕",
+      "keywords": [],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "多个爆款点位，聊城古风打卡点上新！",
+      "keywords": [
+        "聊城",
+        "打卡"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "以风为歌，以城为章！聊城夏夜音乐会",
+      "keywords": [
+        "聊城"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "山东古建筑博物馆暑期公益讲解预约公",
+      "keywords": [
+        "山东"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "镜头里的齐鲁乡艺|青岛凤凰村、王哥",
+      "keywords": [
+        "齐鲁",
+        "青岛"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "泉城10种打开方式③|济南十二时辰",
+      "keywords": [
+        "泉城",
+        "济南"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "2026博斯弦乐艺术节在山东省会大剧院",
+      "keywords": [
+        "山东"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "山东举办夏季主题宣传推广活动",
+      "keywords": [
+        "山东"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "《买河村的七月》亮相中国原创话剧邀请展",
+      "keywords": [],
+      "sentiment": "positive"
+    },
+    {
+      "title": "“鲁疆同心 非遗列车”发车",
+      "keywords": [
+        "非遗"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "第三届大运河文化发展论坛举办",
+      "keywords": [
+        "文化"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "山东启动红色文化主题月",
+      "keywords": [
+        "山东",
+        "文化"
+      ],
+      "sentiment": "positive"
+    },
+    {
+      "title": "山东开展文旅体融合发展交流",
+      "keywords": [
+        "山东",
+        "文旅"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "山东交流展示齐长城非遗旅游",
+      "keywords": [
+        "山东",
+        "齐长城",
+        "非遗",
+        "旅游"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "山东推进金融与文旅双向赋能",
+      "keywords": [
+        "山东"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "山东谋划乡村旅游高质量发展",
+      "keywords": [
+        "山东",
+        "旅游",
+        "高质量发展"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "山东力争2028年底建成旅游公路6000公里",
+      "keywords": [
+        "山东",
+        "旅游"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "山东“文化润疆”旅游列车首发",
+      "keywords": [
+        "山东",
+        "文化",
+        "旅游"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "山东日照推出“山海畅游卡”",
+      "keywords": [
+        "山东",
+        "日照"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "山东泰安加快建设文化强市旅游强市",
+      "keywords": [
+        "山东",
+        "泰安",
+        "文化",
+        "旅游"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "齐鲁天路连百景 安丘融合农文旅",
+      "keywords": [
+        "齐鲁",
+        "农文旅"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "山东青岛修订发布《青岛市旅游条例》",
+      "keywords": [
+        "山东",
+        "青岛"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "山东乡村旅游：既有乡土味，更有文化魂",
+      "keywords": [
+        "山东",
+        "旅游",
+        "文化"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "济宁推动文化服务“双向互动”",
+      "keywords": [
+        "济宁",
+        "文化"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "好客山东燃情淄博 厚植融合发展优势",
+      "keywords": [
+        "山东",
+        "淄博"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "日照集中展示乡村民宿资源",
+      "keywords": [
+        "日照",
+        "民宿"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "山东省文旅产业高质量发展大会举行",
+      "keywords": [
+        "山东"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "青岛旅游民宿生活季启动",
+      "keywords": [
+        "青岛",
+        "旅游",
+        "民宿"
+      ],
+      "sentiment": "positive"
+    },
+    {
+      "title": "“发现宝藏山东”主题旅游年启动",
+      "keywords": [
+        "山东",
+        "旅游"
+      ],
+      "sentiment": "positive"
+    },
+    {
+      "title": "山东举办春季文旅消费促进主场活动",
+      "keywords": [
+        "山东",
+        "文旅",
+        "消费"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "山东：文旅向海而兴 加速“蓝色崛起”",
+      "keywords": [
+        "山东",
+        "文旅"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "“镜头里的宝藏山东”采风聚焦春日之美",
+      "keywords": [
+        "山东"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "济南开展高铁营销活动",
+      "keywords": [
+        "济南"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "山东从“沉下来、深下去”中找答案——破解舞台艺术“出人出戏”难",
+      "keywords": [
+        "山东"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "2025中国非遗传承人研培计划启动 山东",
+      "keywords": [
+        "非遗",
+        "传承",
+        "山东"
+      ],
+      "sentiment": "positive"
+    },
+    {
+      "title": "贵和27周年庆：与济南共绘繁华新篇章",
+      "keywords": [],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "山东金石学会田野石刻考察培训班举办",
+      "keywords": [
+        "山东"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "济南邮政推出四龙同年同月同日时相聚纪念邮",
+      "keywords": [
+        "济南"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "山东省旅游行业协会召开五届五次理事会",
+      "keywords": [
+        "山东"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "山东：考古旅游和研学不再远",
+      "keywords": [
+        "山东",
+        "旅游"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "济南非遗“研学基地”创建工作组调研",
+      "keywords": [
+        "济南",
+        "非遗",
+        "研学"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "山东省互联网传媒集团",
+      "keywords": [
+        "山东"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "专题|第九届丝绸之路（敦煌）国际文化博览会",
+      "keywords": [
+        "文化"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "入梦台城 穿越古今 | 台儿庄景区五一",
+      "keywords": [],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "工程师背包里装条“腿”？机器人登泰山，备赛有多拼",
+      "keywords": [
+        "机器人"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "当“泰山”登上泰山：看人形机器人勇闯三关",
+      "keywords": [
+        "泰山"
+      ],
+      "sentiment": "neutral"
+    },
+    {
+      "title": "仅头发上色就要9遍，黄河泥捏出的泥人儿有多讲究",
+      "keywords": [
+        "黄河"
+      ],
+      "sentiment": "neutral"
+    }
+  ]
+}

@@ -10,7 +10,7 @@
         :headline-title="t('饮食文化地图 · {scope}', { scope: scopeLabel })"
         :focus="focusTarget"
         :point-groups="foodGroups"
-        :zoom-offset="0.55"
+        :zoom-offset="-0.5"
         @select="onSelectCity"
         @point-select="onPointSelect"
       >

@@ -1,7 +1,5 @@
 <template>
   <div class="flow-monitor">
-    <FilterBar v-model="filter" :show-platform="false" :show-sentiment="false" />
-
     <div class="grid grid-3">
       <StatCard
         :title="t('今日客流（按日更新）')"
@@ -56,10 +54,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { computed } from 'vue'
 import StatCard from '../components/common/StatCard.vue'
 import ChartCard from '../components/common/ChartCard.vue'
-import FilterBar from '../components/common/FilterBar.vue'
 import {
   mockRealtimeFlow,
   mockProfile,
@@ -77,8 +74,6 @@ import {
   stableJitter,
 } from '../config/scopeData'
 import type { FlowWarning } from '../types'
-
-const filter = ref({ timeRange: '7d', region: 'all', platform: 'all', sentiment: 'all' })
 
 const realtime = computed(() => ({
   total: scaleNum(mockRealtimeFlow.total, 'flow-total'),

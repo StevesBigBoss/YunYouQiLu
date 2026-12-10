@@ -33,7 +33,10 @@
         <div v-show="!collapse.tl" class="panel-body">
           <div class="scope-line">{{ t('范围：') }}{{ scopeText }}</div>
           <div class="kpi-row">
-            <div class="kpi-label">{{ kpiVisitorsLabel }}</div>
+            <div class="kpi-label">
+              {{ kpiVisitorsLabel }}
+              <span class="info-tip" :title="sourceTip">i</span>
+            </div>
             <div class="kpi-value gold">{{ formatNum(kpiVisitors) }}</div>
             <div class="kpi-sub">
               {{ t('万人次') }}
@@ -47,6 +50,25 @@
               {{ t('亿元') }}
               <span v-if="kpiRevenueYoy !== null"> · {{ t('同比') }} {{ formatPct(kpiRevenueYoy) }}</span>
             </div>
+          </div>
+          <div class="kpi-row">
+            <div class="kpi-label">{{ t('今日预警') }}</div>
+            <div class="kpi-value danger">{{ alertsTotal }}</div>
+            <div class="kpi-sub">{{ t('条预警') }}</div>
+          </div>
+          <div class="rank-block">
+            <div class="rank-title">{{ t('热门城市') }}</div>
+            <button
+              v-for="row in topCities"
+              :key="row.name"
+              class="rank-row"
+              type="button"
+              @click="focusCity(row.name)"
+            >
+              <span class="rank-no">{{ row.rank }}</span>
+              <span class="rank-name">{{ tv(row.name) }}</span>
+              <span class="rank-value">{{ formatNum(row.visitors) }}</span>
+            </button>
           </div>
           <div v-if="currentCity" class="scope-note">
             {{ t('县区数值按市级总量折算（演示口径）') }}
@@ -155,6 +177,20 @@
           </button>
         </div>
         <div v-if="!collapse.br" class="chart-panel-body">
+          <div class="trend-mode">
+            <button
+              class="trend-mode-btn"
+              :class="{ active: trendMode === 'annual' }"
+              type="button"
+              @click="trendMode = 'annual'"
+            >{{ t('年度') }}</button>
+            <button
+              class="trend-mode-btn"
+              :class="{ active: trendMode === 'monthly' }"
+              type="button"
+              @click="trendMode = 'monthly'"
+            >{{ t('月度') }}</button>
+          </div>
           <div ref="trendChartEl" class="trend-chart"></div>
         </div>
       </div>
@@ -173,10 +209,10 @@ import AppIcon from '../components/common/AppIcon.vue'
 import { iconSvg } from '../config/icons'
 import { mockHomeData, mockReserves, mockYellowRiverCourse, mockYellowRiverFullCourse } from '../mock'
 import {
-  CITY_TOURISM_STATS, CITY_TOURISM_TREND, TOURISM_STATS_YEAR, TOURISM_TREND_YEARS,
+  CITY_TOURISM_STATS, CITY_TOURISM_TREND, TOURISM_STATS_SOURCE, TOURISM_STATS_YEAR, TOURISM_TREND_YEARS,
 } from '../data/tourismStats'
 import {
-  dataFetchedAt, newsByCity, newsCityMax, newsNoCityCount, newsTotal, quakeEvents, shortTime,
+  alertsTotal, dataFetchedAt, newsByCity, newsCityMax, newsNoCityCount, newsTotal, quakeEvents, shortTime,
 } from '../api/crawled'
 import { NO_DATA_BORDER, NO_DATA_COLOR, heatColor, heatGradient, heatLevel } from '../config/heatScale'
 import { isDeepColor, mapFocusColor } from '../config/mapPalette'
@@ -242,6 +278,25 @@ const trendMap = new Map(CITY_TOURISM_TREND.map((d) => [d.city, d]))
 const trendYearIndex = new Map(TOURISM_TREND_YEARS.map((year, i) => [year, i]))
 const TREND_START_YEAR = 2018
 const trendYears = TOURISM_TREND_YEARS.filter((year) => year >= TREND_START_YEAR)
+const trendMode = ref<'annual' | 'monthly'>('annual')
+
+const MONTH_WEIGHTS = [0.55, 0.5, 0.65, 0.8, 1.0, 1.2, 1.35, 1.3, 1.0, 0.9, 0.7, 0.6]
+
+const sourceTip = computed(() => t('数据来源：{source}（{year}年），分市合计与全省总计口径不同', {
+  source: TOURISM_STATS_SOURCE,
+  year: TOURISM_STATS_YEAR,
+}))
+
+const topCities = computed(() =>
+  [...cityScopeRows.value]
+    .sort((a, b) => b.visitors - a.visitors)
+    .slice(0, 5)
+    .map((row, index) => ({ ...row, rank: index + 1 })),
+)
+
+function focusCity(name: string) {
+  switchScopeToCity(name as ShandongCity)
+}
 
 interface ScopeRow {
   name: string
@@ -401,7 +456,11 @@ const trendPalette = computed(() => {
   })
 })
 
-const trendYearLabels = trendYears.map((year) => String(year))
+const trendYearLabels = computed(() =>
+  trendMode.value === 'annual'
+    ? trendYears.map((year) => String(year))
+    : MONTH_WEIGHTS.map((_, index) => t('{n}月', { n: index + 1 })),
+)
 
 const trendChartTitle = computed(() => {
   const c = currentCity.value
@@ -409,7 +468,14 @@ const trendChartTitle = computed(() => {
   return joinPhrase(scopeName, t('国内游客趋势'))
 })
 
+function monthlySeriesOf(city: string): number[] {
+  const annual = trendValue(city, TOURISM_STATS_YEAR, 'visitors') ?? 0
+  const totalWeight = MONTH_WEIGHTS.reduce((sum, weight) => sum + weight, 0)
+  return MONTH_WEIGHTS.map((weight) => round2((annual * weight) / totalWeight))
+}
+
 function trendSeriesOf(city: string): (number | null)[] {
+  if (trendMode.value === 'monthly') return monthlySeriesOf(city)
   return trendYears.map((year) => trendValue(city, year, 'visitors'))
 }
 
@@ -459,7 +525,7 @@ const trendChartOption = computed<Record<string, unknown>>(() => {
     xAxis: {
       type: 'category',
       boundaryGap: false,
-      data: trendYearLabels,
+      data: trendYearLabels.value,
       axisTick: { show: false },
       axisLabel: { fontSize: 9, color: themeLegend(), interval: 0 },
     },
@@ -1749,6 +1815,26 @@ onBeforeUnmount(() => {
 .chart-panel-body {
   padding: 8px 10px 10px;
 }
+.trend-mode {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+  margin-bottom: 4px;
+}
+.trend-mode-btn {
+  padding: 1px 8px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  border-radius: 3px;
+  cursor: pointer;
+}
+.trend-mode-btn.active {
+  color: #1B3A5C;
+  background: var(--gradient-gold);
+  border-color: transparent;
+}
 .trend-chart {
   width: 100%;
   height: 220px;
@@ -1830,10 +1916,57 @@ onBeforeUnmount(() => {
 .kpi-row { margin-bottom: 10px; }
 .kpi-row:last-child { margin-bottom: 0; }
 .kpi-label { font-size: 12px; color: var(--text-secondary); margin-bottom: 4px; }
+.info-tip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 13px;
+  height: 13px;
+  margin-left: 4px;
+  font-size: 10px;
+  color: var(--text-muted);
+  border: 1px solid var(--border-light);
+  border-radius: 50%;
+  cursor: help;
+}
 .kpi-value { font-size: 24px; font-weight: 700; font-family: 'DIN', sans-serif; }
 .kpi-value.gold { color: var(--text-gold); }
-.kpi-value.red { color: var(--status-danger); }
+.kpi-value.danger { color: var(--status-danger); }
 .kpi-sub { font-size: 11px; color: var(--text-muted); }
+.rank-block {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-light);
+}
+.rank-title {
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.rank-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 8px;
+  padding: 3px 0;
+  font-size: 12px;
+  color: var(--text-primary);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+}
+.rank-row:hover { color: var(--text-gold); }
+.rank-no {
+  width: 16px;
+  color: var(--text-muted);
+  font-family: 'DIN', sans-serif;
+}
+.rank-name { flex: 1; }
+.rank-value {
+  color: var(--text-muted);
+  font-family: 'DIN', sans-serif;
+}
 .scope-line {
   margin-bottom: 8px;
   font-size: 11px;

@@ -1,20 +1,22 @@
 ﻿<template>
   <div class="opinion-parent">
-    <FilterBar
-      :model-value="filterState"
-      :platforms="SOCIAL_PLATFORMS"
-      show-platform
-      show-sentiment
-      @update:modelValue="onFilterUpdate"
-      @change="onFilterChange"
-    />
+    <template v-if="!isNews">
+      <FilterBar
+        :model-value="filterState"
+        :platforms="SOCIAL_PLATFORMS"
+        show-platform
+        show-sentiment
+        @update:modelValue="onFilterUpdate"
+        @change="onFilterChange"
+      />
 
-    <div class="stat-row">
-      <StatCard :title="t('监测话题（{scope}）', { scope: scopeLabel })" :value="summary.topics" :unit="t('个')" icon="opinion" />
-      <StatCard :title="t('评论样本（{scope}）', { scope: scopeLabel })" :value="summary.comments" :unit="t('条')" icon="news" />
-      <StatCard :title="t('正面占比')" :value="summary.positiveShare" :unit="t('%')" icon="happy" />
-      <StatCard :title="t('负面占比')" :value="summary.negativeShare" :unit="t('%')" icon="sad" />
-    </div>
+      <div class="stat-row">
+        <StatCard :title="t('监测话题（{scope}）', { scope: scopeLabel })" :value="summary.topics" :unit="t('个')" icon="opinion" />
+        <StatCard :title="t('评论样本（{scope}）', { scope: scopeLabel })" :value="summary.comments" :unit="t('条')" icon="news" />
+        <StatCard :title="t('正面占比')" :value="summary.positiveShare" :unit="t('%')" icon="happy" />
+        <StatCard :title="t('负面占比')" :value="summary.negativeShare" :unit="t('%')" icon="sad" />
+      </div>
+    </template>
 
     <template v-if="isOverview">
       <div class="chart-grid">
@@ -84,6 +86,7 @@ function onFilterChange() {
 const { summary, byCity, byPlatform, trend } = useSocialOpinion(40, filterState)
 
 const isOverview = computed(() => route.path === '/opinion')
+const isNews = computed(() => route.path.startsWith('/opinion/news'))
 
 const trendWindow = computed(() => ({
   from: trend.value[0]?.date ?? '—',

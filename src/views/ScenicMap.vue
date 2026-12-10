@@ -30,6 +30,23 @@
           <div class="spot-search">
             <input v-model="spotKeyword" type="search" :placeholder="t('搜索景点名称 / 所在城市 / 等级')" />
           </div>
+          <div class="rating-filter">
+            <span class="rating-label">{{ t('景区等级筛选') }}</span>
+            <button
+              v-for="item in ratingOptions"
+              :key="item.value"
+              class="rating-chip"
+              :class="{ active: ratingFilter === item.value }"
+              type="button"
+              @click="ratingFilter = item.value"
+            >{{ t(item.label) }}</button>
+            <button
+              v-if="ratingFilter !== 'all'"
+              class="mini-btn"
+              type="button"
+              @click="ratingFilter = 'all'"
+            >{{ t('清空筛选') }}</button>
+          </div>
           <div class="spot-search-meta">
             {{ t('共 {n} 处', { n: searchSpots.length }) }}
             <span class="spot-search-hint">{{ t('点景点看客流画像，「查看图片」看实景') }}</span>
@@ -143,7 +160,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, nextTick } from 'vue'
+import { ref, computed, nextTick, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import CityChoropleth from '../components/common/CityChoropleth.vue'
 import StatCard from '../components/common/StatCard.vue'
@@ -208,8 +225,35 @@ const scopeSpots = computed<ScenicSpot[]>(() => {
     })
 })
 
-const totalScenic = computed(() => scopeCityStats.value.reduce((s, c) => s + c.total, 0))
-const todayFlow = computed(() => scopeSpots.value.reduce((s, x) => s + x.flow, 0))
+const ratingFilter = ref<'all' | '5A' | '4A' | '3A'>('all')
+const ratingOptions: { value: typeof ratingFilter.value; label: string }[] = [
+  { value: 'all', label: '全部等级' },
+  { value: '5A', label: '5A 级' },
+  { value: '4A', label: '4A 级' },
+  { value: '3A', label: '3A 级' },
+]
+
+const filteredSpots = computed(() =>
+  ratingFilter.value === 'all'
+    ? scopeSpots.value
+    : scopeSpots.value.filter((spot) => spot.level === ratingFilter.value),
+)
+
+const totalScenic = computed(() => {
+  if (ratingFilter.value === 'all') {
+    return scopeCityStats.value.reduce((s, c) => s + c.total, 0)
+  }
+  const key = ratingFilter.value === '5A' ? 'a5' : ratingFilter.value === '4A' ? 'a4' : null
+  if (!key) return filteredSpots.value.length
+  return scopeCityStats.value.reduce((s, c) => s + c[key], 0)
+})
+const todayFlow = computed(() => filteredSpots.value.reduce((s, x) => s + x.flow, 0))
+
+watch(ratingFilter, () => {
+  if (selectedSpot.value && !filteredSpots.value.some((spot) => spot.id === selectedSpot.value?.id)) {
+    closeSpot()
+  }
+})
 
 const LEVEL_COLOR_INDEX: Record<string, number> = { '5A': 2, '4A': 1, '3A': 0 }
 const LEVEL_ORDER = ['5A', '4A', '3A', '2A', '1A']
@@ -222,7 +266,7 @@ function levelColor(level: string): string {
 const spotGroups = computed<MapPointGroup[]>(() => {
   const order = new Map(LEVEL_ORDER.map((level, i) => [level, i]))
   const grouped = new Map<string, MapSpotPoint[]>()
-  scopeSpots.value.forEach((s) => {
+  filteredSpots.value.forEach((s) => {
     const list = grouped.get(s.level) ?? []
     list.push({
       id: s.id,
@@ -251,7 +295,7 @@ const spotGroups = computed<MapPointGroup[]>(() => {
 })
 
 function onSelectSpot(id: string) {
-  const spot = scopeSpots.value.find((s) => s.id === id)
+  const spot = filteredSpots.value.find((s) => s.id === id)
   if (spot) focusSpot(spot, false)
 }
 
@@ -263,7 +307,7 @@ function spotImage(id: string): ScenicSpotImage | null {
 const searchSpots = computed<ScenicSpot[]>(() => {
   const kw = spotKeyword.value.trim()
   const order = new Map(LEVEL_ORDER.map((level, i) => [level, i]))
-  return scopeSpots.value
+  return filteredSpots.value
     .filter((s) =>
       !kw ||
       s.name.includes(kw) ||
@@ -282,6 +326,9 @@ const spotCaption = computed(() => {
   if (view.caption) return tv(view.caption)
   const spot = selectedSpot.value
   if (!spot) return ''
+  if (view.ai && !view.real) {
+    return t('{name} · AI 生成示意', { name: tv(spot.name) })
+  }
   return t('{name} · {city}实景', {
     name: tv(spot.name),
     city: tv(normCity(spot.city)),
@@ -331,7 +378,7 @@ const choroplethData = computed<CityCountItem[]>(() =>
 )
 
 const warningSpots = computed(() =>
-  [...scopeSpots.value].sort((a, b) => b.flow / b.capacity - a.flow / a.capacity).slice(0, 6),
+  [...filteredSpots.value].sort((a, b) => b.flow / b.capacity - a.flow / a.capacity).slice(0, 6),
 )
 
 
@@ -342,7 +389,7 @@ const topTitle = computed(() =>
 )
 
 const topOption = computed(() => {
-  const sorted = [...scopeSpots.value].sort((a, b) => b.flow - a.flow).slice(0, 10)
+  const sorted = [...filteredSpots.value].sort((a, b) => b.flow - a.flow).slice(0, 10)
   return {
     tooltip: { trigger: 'axis' },
     grid: { left: 70, right: 30, top: 10, bottom: 24 },
@@ -443,6 +490,31 @@ function warnColor(ratio: number): string {
   outline: none;
 }
 .spot-search input:focus { border-color: var(--color-gold); }
+.rating-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 8px;
+}
+.rating-label {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.rating-chip {
+  padding: 2px 8px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  border-radius: 3px;
+  cursor: pointer;
+}
+.rating-chip.active {
+  color: #1B3A5C;
+  background: var(--gradient-gold);
+  border-color: transparent;
+}
 .spot-search-meta {
   display: flex;
   align-items: center;
