@@ -39,13 +39,10 @@ class ExportExcelMixin(object):
 
 class ControlTiktokUser(admin.ModelAdmin, ExportExcelMixin):
 
-    list_display = ['id','nkname','gender', 'age' ,'category',
-                    'like_count','province','follow_count','fans_count','received_likes','is_vip','commentsLen',
-                    'detailIntro']
+    list_display = ['id', 'category', 'commentsLen']
     ordering = ['id']
     list_filter = ['id']
     list_per_page = 20
-    actions = ['export_as_excel']
 
     def get_image(self, obj):
         return format_html('<img src="{}" width="15%" height="15%" />'.format(obj.cover))
@@ -62,22 +59,19 @@ class ControlUser(admin.ModelAdmin, ExportExcelMixin):
 
 class ControlVideo(admin.ModelAdmin, ExportExcelMixin):
 
-    list_display = ['id', 'aweme_id', 'title', 'author', 'likes', 'comments_count', 'shares', 'publish_time']
-    search_fields = ['title', 'author', 'aweme_id']
-    list_filter = ['category', 'author_province']
+    list_display = ['id', 'aweme_id', 'title', 'likes', 'comments_count', 'shares', 'publish_time']
+    search_fields = ['title', 'aweme_id']
+    list_filter = ['category']
     ordering = ['-id']
     list_per_page = 20
-    actions = ['export_as_excel']
 
 
 class ControlVideoComment(admin.ModelAdmin, ExportExcelMixin):
 
-    list_display = ['id', 'video', 'user_name', 'content_preview', 'likes', 'publish_time']
-    search_fields = ['user_name', 'content']
-    list_filter = ['province']
+    list_display = ['id', 'video', 'content_preview', 'likes', 'publish_time']
+    search_fields = ['content']
     ordering = ['-id']
     list_per_page = 20
-    actions = ['export_as_excel']
 
     def content_preview(self, obj):
         return obj.content[:40]

@@ -87,6 +87,21 @@
               <div v-if="!topicComments(topic.id).length" class="detail-none">{{ t('暂无符合筛选条件的评论') }}</div>
             </div>
           </div>
+          <div class="detail-block detail-evidence">
+            <span class="detail-label">{{ t('实景/案例核验') }}</span>
+            <div v-if="topicEvidence(topic).length" class="evidence-list">
+              <div v-for="ev in topicEvidence(topic)" :key="ev.city + ev.title" class="evidence-card">
+                <img class="evidence-img" :src="ev.imageUrl" :alt="ev.title" loading="lazy" />
+                <div class="evidence-body">
+                  <div class="evidence-title">{{ t('{city}市 · {title}', { city: ev.city, title: ev.title }) }}</div>
+                  <div class="evidence-caption">{{ ev.caption }}</div>
+                  <div class="evidence-meta">{{ ev.credit }} · {{ t('许可：{license}', { license: ev.license }) }}</div>
+                  <a class="evidence-link" :href="ev.sourceUrl" target="_blank" rel="noopener noreferrer">{{ t('查看公开来源') }}</a>
+                </div>
+              </div>
+            </div>
+            <div v-else class="detail-none">{{ t('暂无已核验实景证据') }}</div>
+          </div>
         </div>
       </div>
 
@@ -104,7 +119,8 @@ import {
   topicSentiment,
   useSocialOpinion,
 } from '../../config/scopeSocial'
-import type { SocialComment, SocialPlatform } from '../../mock/socialOpinion'
+import type { SocialComment, SocialPlatform, SocialTopic } from '../../mock/socialOpinion'
+import { evidenceForCities, type SocialEvidence } from '../../config/socialEvidence'
 
 const { comments, topics } = useSocialOpinion()
 
@@ -162,6 +178,10 @@ function sentLabel(s: SocialComment['sentiment']): string {
 
 function sentTag(s: SocialComment['sentiment']): string {
   return s === 'positive' ? 'tag-green' : s === 'negative' ? 'tag-red' : 'tag-blue'
+}
+
+function topicEvidence(topic: SocialTopic): SocialEvidence[] {
+  return evidenceForCities(topic.cities)
 }
 </script>
 
@@ -364,4 +384,41 @@ function sentTag(s: SocialComment['sentiment']): string {
   font-size: 13px;
   color: var(--text-muted);
 }
+.evidence-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+  margin-top: 6px;
+}
+.evidence-card {
+  display: flex;
+  gap: 10px;
+  padding: 8px;
+  border: 1px solid var(--border-light);
+  border-radius: 5px;
+  background: var(--bg-secondary);
+}
+.evidence-img {
+  width: 110px;
+  height: 78px;
+  object-fit: cover;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.evidence-body {
+  min-width: 0;
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+.evidence-title { font-weight: 700; color: var(--text-primary); }
+.evidence-caption { margin-top: 2px; }
+.evidence-meta { margin-top: 2px; color: var(--text-muted); }
+.evidence-link {
+  display: inline-block;
+  margin-top: 2px;
+  color: var(--text-gold);
+  text-decoration: none;
+}
+.evidence-link:hover { text-decoration: underline; }
 </style>

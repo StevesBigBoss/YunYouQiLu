@@ -2,7 +2,7 @@
 
 import { spawn, spawnSync } from 'node:child_process'
 import { createSocket } from 'node:dgram'
-import { existsSync, openSync, readFileSync, readdirSync, statSync, unlinkSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, openSync, readFileSync, readdirSync, statSync, unlinkSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import os from 'node:os'
@@ -38,18 +38,29 @@ function hasDeps() {
   return existsSync(VITE_BIN)
 }
 
+const SNAPSHOT_FILES = ['weather.json', 'quake.json', 'alerts.json', 'heritage.json', 'news.json', 'news_analysis.json']
+
+function missingSnapshotFiles() {
+  const dir = join(projectRoot, 'data', 'normalized')
+  return SNAPSHOT_FILES.filter((name) => !existsSync(join(dir, name)))
+}
+
 function hasSnapshot() {
-  return existsSync(join(projectRoot, 'data', 'normalized', 'weather.json'))
+  return missingSnapshotFiles().length === 0
 }
 
 function ensureSnapshot() {
-  if (hasSnapshot()) return true
-  say('[1/3] 还没有数据快照，正在使用仓库自带的示例数据…')
-  const result = spawnSync(process.execPath, [join(projectRoot, 'scripts', 'use_sample_data.mjs')], {
-    cwd: projectRoot,
-    stdio: 'inherit',
-  })
-  if (result.status !== 0 || !hasSnapshot()) {
+  const missing = missingSnapshotFiles()
+  if (!missing.length) return true
+  say(`[1/3] 缺少数据快照（${missing.join('、')}），正在用仓库自带的示例数据补齐…`)
+  const sampleDir = join(projectRoot, 'data', 'sample', 'normalized')
+  const targetDir = join(projectRoot, 'data', 'normalized')
+  mkdirSync(targetDir, { recursive: true })
+  for (const name of missing) {
+    const src = join(sampleDir, name)
+    if (existsSync(src)) copyFileSync(src, join(targetDir, name))
+  }
+  if (!hasSnapshot()) {
     say('[1/3] 示例数据准备失败，请把上面的报错发给开发者。')
     return false
   }
@@ -134,6 +145,16 @@ function localLines() {
   return lines
 }
 
+function localAssetMarker() {
+  try {
+    const html = readFileSync(join(projectRoot, 'dist', 'index.html'), 'utf8')
+    const m = html.match(/src="(\/assets\/[^"]+\.js)"/)
+    return m ? m[1] : null
+  } catch {
+    return null
+  }
+}
+
 async function previewAlive() {
   try {
     const res = await fetch(`http://127.0.0.1:${PORT}/`, { signal: AbortSignal.timeout(3000) })
@@ -143,13 +164,86 @@ async function previewAlive() {
   }
 }
 
+// 'ours' = 端口上运行的是本项目的构建页面；'foreign' = 被其他服务占用；'down' = 未启动
+async function previewState() {
+  const marker = localAssetMarker()
+  if (!marker) return (await previewAlive()) ? 'foreign' : 'down'
+  try {
+    const res = await fetch(`http://127.0.0.1:${PORT}/`, { signal: AbortSignal.timeout(3000) })
+    if (res.status >= 500) return 'down'
+    const html = await res.text()
+    return html.includes(marker) ? 'ours' : 'foreign'
+  } catch {
+    return 'down'
+  }
+}
+
+function isDistStale() {
+  const builtAt = join(projectRoot, 'dist', 'index.html')
+  if (!existsSync(builtAt)) return true
+  const distTime = statSync(builtAt).mtimeMs
+  const skip = new Set(['.git', 'node_modules', 'dist', '.venv'])
+  let newest = 0
+  const walk = (dir) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      if (skip.has(entry.name)) continue
+      const full = join(dir, entry.name)
+      if (entry.isDirectory()) walk(full)
+      else newest = Math.max(newest, statSync(full).mtimeMs)
+    }
+  }
+  try {
+    walk(projectRoot)
+  } catch {
+    return false
+  }
+  return newest > distTime
+}
+
+function freePort() {
+  let pids = []
+  if (process.platform === 'win32') {
+    const r = spawnSync('netstat', ['-ano', '-p', 'tcp'], { encoding: 'utf8' })
+    for (const line of (r.stdout ?? '').split(/\r?\n/)) {
+      const m = line.match(/^\s*TCP\s+\S+:4173\s+\S+\s+LISTENING\s+(\d+)\s*$/i)
+      if (m && m[1] !== '0') pids.push(m[1])
+    }
+    for (const pid of pids) spawnSync('taskkill', ['/F', '/PID', pid], { encoding: 'utf8' })
+  } else {
+    const r = spawnSync('lsof', ['-ti', `tcp:${PORT}`, '-sTCP:LISTEN'], { encoding: 'utf8' })
+    pids = (r.stdout ?? '').trim().split(/\s+/).filter(Boolean)
+    for (const pid of pids) {
+      try {
+        process.kill(Number(pid), 'SIGKILL')
+      } catch {
+      }
+    }
+  }
+  for (const pid of pids) say(`[1/3] 已关闭占用端口 ${PORT} 的旧进程（PID ${pid}）。`)
+  return pids.length > 0
+}
+
 async function ensurePreview(forceBuild = false) {
-  if (await previewAlive()) {
+  const state = await previewState()
+  const stale = isDistStale()
+  if (state === 'ours' && !forceBuild && !stale) {
     say(`[1/3] 预览服务已在运行：http://localhost:${PORT}/`)
     return true
   }
-  if (forceBuild || !existsSync(join(projectRoot, 'dist', 'index.html'))) {
-    say('[1/3] 还没有生产构建，先执行构建（约 10 秒）…')
+  if (state !== 'down') {
+    if (state === 'foreign') {
+      say(`[1/3] 端口 ${PORT} 上运行的不是本项目页面（可能是其他项目），正在关闭…`)
+    } else {
+      say('[1/3] 页面源码有更新，正在重新构建并重启预览服务…')
+    }
+    if (!freePort()) {
+      say(`[1/3] 无法自动释放端口 ${PORT}，请手动关闭占用该端口的程序后重试。`)
+      return false
+    }
+    await sleep(500)
+  }
+  if (forceBuild || stale || !existsSync(join(projectRoot, 'dist', 'index.html'))) {
+    say('[1/3] 正在执行生产构建（约 10 秒）…')
     const build = spawnSync(process.execPath, [VITE_BIN, 'build'], {
       cwd: projectRoot,
       stdio: 'inherit',
@@ -168,7 +262,7 @@ async function ensurePreview(forceBuild = false) {
   ).unref()
   for (let i = 0; i < 40; i += 1) {
     await sleep(500)
-    if (await previewAlive()) {
+    if ((await previewState()) === 'ours') {
       say(`[1/3] 预览服务就绪：http://localhost:${PORT}/`)
       return true
     }

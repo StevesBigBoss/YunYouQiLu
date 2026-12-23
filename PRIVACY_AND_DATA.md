@@ -34,9 +34,25 @@ measurements.
   service or with research-ethics requirements.
 - The Douyin collector requires a user-supplied cookie (`TIKTOK_COOKIE`). The
   repository does not include a cookie, a login bypass, or a CAPTCHA bypass.
+- **Field minimization**: the collector no longer writes nicknames, gender, age,
+  province, bio, followers, or author profile fields. Only public topic/title
+  text, interaction counts, city labels and anonymized comment text are kept.
+  Platform terms and the compliance checklist are documented in
+  `docs/compliance/data_source_compliance.md`.
+- All social snapshots in `src/mock/socialOpinion.*.json` are passed through
+  `scripts/anonymize-social.mjs`: `@username`, phone numbers, ID numbers,
+  emails and external links are replaced with placeholders; persona fields
+  are removed. Any external export must go through
+  `scripts/export_social_sanitized.mjs`.
+- `npm run privacy:audit` scans publishable files and fails on forbidden
+  personal fields or PII patterns; it runs in CI and before builds.
 - The optional `/api/snapshots/` endpoints are read-only and allow-listed to
-  weather, earthquake, heritage, and news JSON. They do not expose Django
-  models, the Douyin database, or arbitrary files.
+  weather, earthquake, heritage, news, alerts and news-analysis JSON. They do
+  not expose Django models, the Douyin database, or arbitrary files.
+- The Django admin hides social profile columns and disables raw Excel export
+  for social models. Legacy databases can be scrubbed with
+  `python manage.py anonymize_legacy_social --apply` (after setting
+  `SOCIAL_HASH_SALT`).
 - Without a cookie, the Douyin collector writes a small seed set rather than
   attempting to defeat access controls.
 - No private messages, phone numbers, or account credentials are collected.
@@ -51,20 +67,21 @@ commenters: nickname, gender, age, province, bio, follower/following counts,
 engagement counts, video metadata, and comment text. These fields can identify
 a person indirectly, especially when combined.
 
-Recommended handling for any public release or paper artifact:
+Implemented handling for public releases and paper artifacts:
 
-1. Do not publish raw nicknames, bios, or comment text with account-level
-   identifiers.
-2. Replace user identifiers with salted hashes or sequential pseudonyms.
-3. Report aggregate counts, topics, and sentiment distributions rather than
-   individual records.
-4. Remove or generalize province and age when the analysis does not need them.
-5. Do not attempt to re-identify users or link accounts across platforms.
-
-The current repository does not ship an anonymization pipeline. If you deploy
-the collector, add one before exporting data. A minimal approach is to keep a
-local mapping table, export only a salted hash plus aggregate fields, and
-delete the mapping after the analysis.
+1. Raw nicknames, bios, or account-level identifiers are never published.
+2. `scripts/anonymize-social.mjs` removes forbidden persona fields, scrubs
+   `@mentions`, phone numbers, ID numbers, emails and URLs, and supports
+   HMAC-SHA256 pseudonyms using a local `SOCIAL_HASH_SALT` (salt is never
+   committed).
+3. The front end only reports aggregate counts, topics, sentiment
+   distributions and anonymized comment text.
+4. `scripts/privacy_audit.mjs` blocks builds/CI if forbidden keys or PII
+   patterns appear in publishable files.
+5. `python manage.py anonymize_legacy_social --apply` anonymizes existing
+   Django social tables; admin no longer exposes raw profile columns or raw
+   social Excel export.
+6. Do not attempt to re-identify users or link accounts across platforms.
 
 ## 4. Retention and deletion
 
@@ -75,7 +92,9 @@ delete the mapping after the analysis.
   data.
 - Define a retention period before collection (for example, delete raw records
   after the paper is accepted or after 12 months) and document it in the
-  project's data-management plan.
+  project's data-management plan. A default 12-month retention is implemented
+  in `scripts/purge_raw_social.mjs` (dry-run by default, add `--apply` to
+  delete, or configure `RAW_SOCIAL_RETENTION_DAYS`).
 - To delete a record, remove it from MySQL and from any exported CSV/JSON. If a
   public artifact already contains the record, withdraw and replace the
   artifact.
@@ -100,9 +119,10 @@ applies to content about sensitive locations or events.
 
 ## 7. AI-generated images and third-party content
 
-- Some heritage entries without a free photograph use an AI-generated
-  placeholder. The UI marks these images. They are illustrative and must not be
-  presented as documentary evidence of a site or artifact.
+- All 190 heritage entries use real photos from the public ihchina.cn
+  catalogue; AI-generated placeholder images and their toggles have been
+  removed. Each entry retains its public source URL, credit and license in
+  `src/mock/heritageMedia.json`, and the map popup displays them.
 - Wikimedia Commons images retain their author and license in the `credit`
   fields. Check the license before reuse in a publication.
 - Open-Meteo data are used under CC BY 4.0. USGS data are public domain. The
@@ -113,12 +133,29 @@ applies to content about sensitive locations or events.
 
 ## 8. Ethics review
 
-The repository does not include an ethics-review approval or a platform
-authorization letter. Before submitting a paper that analyzes Douyin users or
-comments, the authors should determine whether their institution requires
-ethics review, obtain any required approval or exemption, and keep the
-documentation. If the work is defined as software evaluation with no human
-subjects, state that explicitly and explain why.
+The current status and required materials are tracked in
+`docs/ethics/ethics_review_summary.md`. The repository does not claim an
+approval number before the authors' institution issues one. Before submitting
+a paper that analyzes platform users or comments, the authors must determine
+whether their institution requires ethics review, obtain any required approval
+or exemption, and keep the documentation. If the work is defined as software
+evaluation with no human subjects, state that explicitly and explain why.
+
+## 8.1 Demo vs real data and provenance
+
+Every page carries a data-provenance badge sourced from
+`src/data/provenance.json`. Levels are `official`, `public-api`, `derived`, and
+`demo`. `npm run data:coverage` regenerates `docs/data_coverage.md` and
+`data/coverage.json`, listing which pages use demo data. Demo data must not be
+described as measured or real-time business data.
+
+## 8.2 Real-scene photo verification
+
+Heritage entries use `src/mock/heritageMedia.json`, which records real photo
+source links, credit and license for all 190 items. Opinion hotspots use
+`src/data/socialEvidence.json` with licensed real-scene photos and public
+source links; cities without verified evidence show an explicit empty state.
+`npm run check:media` validates completeness and file existence.
 
 ## 9. Reporting problems
 

@@ -1,0 +1,225 @@
+{
+  "generatedAt": "2026-12-23",
+  "datasets": {
+    "weather": {
+      "name": "城市天气",
+      "level": "public-api",
+      "source": "Open-Meteo",
+      "sourceUrl": "https://open-meteo.com",
+      "license": "CC BY 4.0",
+      "fetchedAt": "2026-11-02T15:25:17Z",
+      "method": "Node 爬虫抓取公开 API",
+      "pages": ["/dashboard", "/disaster"],
+      "notes": "16 市实时天气快照"
+    },
+    "quake": {
+      "name": "地震事件",
+      "level": "public-api",
+      "source": "USGS FDSN Event API",
+      "sourceUrl": "https://earthquake.usgs.gov",
+      "license": "公有领域",
+      "fetchedAt": "2026-11-02T15:25:21Z",
+      "method": "Node 爬虫抓取公开 API",
+      "pages": ["/dashboard", "/disaster"],
+      "notes": "近期地震事件"
+    },
+    "alerts": {
+      "name": "气象预警",
+      "level": "public-api",
+      "source": "中国天气网（product.weather.com.cn）",
+      "sourceUrl": "http://product.weather.com.cn",
+      "license": "公开数据（注明来源）",
+      "fetchedAt": "2026-11-02T15:25:00Z",
+      "method": "Node 爬虫抓取公开接口",
+      "pages": ["/dashboard", "/disaster"],
+      "notes": "预警快照可能为空"
+    },
+    "heritage": {
+      "name": "国家级非遗名录",
+      "level": "official",
+      "source": "中国非物质文化遗产网 ihchina.cn",
+      "sourceUrl": "https://www.ihchina.cn",
+      "license": "官方公开名录（注明来源）",
+      "fetchedAt": "2026-11-02T15:25:26Z",
+      "method": "公开名录页抓取",
+      "pages": ["/heritage"],
+      "notes": "190 项国家级非遗代表性项目"
+    },
+    "heritageMedia": {
+      "name": "非遗项目实景配图",
+      "level": "derived",
+      "source": "ihchina.cn 公开实景配图",
+      "sourceUrl": "https://www.ihchina.cn",
+      "license": "原权利人所有，逐项标注来源与许可",
+      "fetchedAt": "2026-12-23",
+      "method": "scripts/build_heritage_media.mjs 生成媒体映射",
+      "pages": ["/heritage"],
+      "notes": "190 项均为实景配图，已移除 AI 示意图"
+    },
+    "news": {
+      "name": "文旅新闻标题",
+      "level": "public-api",
+      "source": "文化和旅游部、新华网山东、大众网公开列表",
+      "sourceUrl": "https://www.mct.gov.cn",
+      "license": "标题与链接仅用于研究评论",
+      "fetchedAt": "2026-11-02T15:25:29Z",
+      "method": "Node 爬虫抓取公开列表页",
+      "pages": ["/opinion/news"],
+      "notes": "不转载全文"
+    },
+    "newsAnalysis": {
+      "name": "新闻标题文本分析",
+      "level": "derived",
+      "source": "基于新闻标题快照的规则化文本分析",
+      "sourceUrl": "",
+      "license": "同源数据",
+      "fetchedAt": "2026-12-23",
+      "method": "python manage.py analyze_news",
+      "pages": ["/opinion/news"],
+      "notes": "情感分母为标题条数"
+    },
+    "tourismStats": {
+      "name": "山东城市文旅统计",
+      "level": "official",
+      "source": "山东统计年鉴 2025（2024 年数据）",
+      "sourceUrl": "https://tjj.shandong.gov.cn",
+      "license": "官方公开统计（注明来源）",
+      "fetchedAt": "2025",
+      "method": "scripts/export_tourism_stats.py 导出",
+      "pages": ["/industry/cluster", "/industry/forecast"],
+      "notes": "16 市文旅汇总指标"
+    },
+    "cityAnalytics": {
+      "name": "城市聚类分析结果",
+      "level": "derived",
+      "source": "K-means / SOM / 稀疏自编码器",
+      "sourceUrl": "",
+      "license": "同源数据",
+      "fetchedAt": "2026-12-23",
+      "method": "python scripts/run_city_analytics.py（固定随机种子 42）",
+      "pages": ["/industry/cluster"],
+      "notes": "16 个样本的描述性聚类，非经验证的分群"
+    },
+    "qingdaoForecast": {
+      "name": "青岛收入预测",
+      "level": "derived",
+      "source": "OLS 预测与历史收入序列",
+      "sourceUrl": "",
+      "license": "同源数据",
+      "fetchedAt": "2026-12-23",
+      "method": "scripts/forecast_qingdao.py",
+      "pages": ["/industry/forecast"],
+      "notes": "演示性预测，含 95% 区间"
+    },
+    "socialOpinion": {
+      "name": "社交舆情样本",
+      "level": "public-api",
+      "source": "哔哩哔哩、抖音、微博、快手公开内容抽样",
+      "sourceUrl": "",
+      "license": "仅聚合展示，已脱敏",
+      "fetchedAt": "2026-12-23",
+      "method": "公开页面抓取/人工抽样导入 + 匿名化",
+      "pages": ["/dashboard", "/opinion", "/opinion/topic", "/opinion/analyze", "/opinion/wordcloud", "/opinion/heat"],
+      "notes": "不含用户昵称、头像、主页等个人信息；样本不代表全量平台舆论"
+    },
+    "socialEvidence": {
+      "name": "舆情热点实景核验",
+      "level": "public-api",
+      "source": "维基共享资源实景照片与公开报道线索",
+      "sourceUrl": "https://commons.wikimedia.org",
+      "license": "逐条标注许可与作者",
+      "fetchedAt": "2026-12-23",
+      "method": "人工核验整理",
+      "pages": ["/opinion/topic", "/opinion/heat"],
+      "notes": "未配置城市显示暂无已核验实景证据"
+    },
+    "scenicSpots": {
+      "name": "旅游景点与图片",
+      "level": "demo",
+      "source": "景区演示数据集 + Wikimedia Commons 实景图",
+      "sourceUrl": "https://commons.wikimedia.org",
+      "license": "图片许可逐条标注；指标为演示",
+      "fetchedAt": "",
+      "method": "前端演示夹具",
+      "pages": ["/scenic"],
+      "notes": "景区客流与预警指标为合成演示数据，图片为真实授权图片"
+    },
+    "foodCulture": {
+      "name": "饮食文化与图片",
+      "level": "demo",
+      "source": "菜品演示数据集 + Wikimedia Commons 图片",
+      "sourceUrl": "https://commons.wikimedia.org",
+      "license": "图片许可逐条标注；热度指标为演示",
+      "fetchedAt": "",
+      "method": "前端演示夹具",
+      "pages": ["/food"],
+      "notes": "热度与消费指标为演示数据"
+    },
+    "natureReserve": {
+      "name": "自然保护地与物种监测",
+      "level": "demo",
+      "source": "保护区演示数据集 + Wikimedia Commons 图片",
+      "sourceUrl": "https://commons.wikimedia.org",
+      "license": "图片许可逐条标注；监测指标为演示",
+      "fetchedAt": "",
+      "method": "前端演示夹具",
+      "pages": ["/nature"],
+      "notes": "物种监测与保护地统计为演示数据"
+    },
+    "industryDemo": {
+      "name": "文旅产业总览指标",
+      "level": "demo",
+      "source": "前端演示夹具",
+      "sourceUrl": "",
+      "license": "",
+      "fetchedAt": "",
+      "method": "src/mock 合成数据",
+      "pages": ["/industry"],
+      "notes": "收入、客流、投资、消费结构等为合成演示数据；聚类与预测页使用官方统计与推导结果"
+    },
+    "flowDemo": {
+      "name": "客流监测演示数据",
+      "level": "demo",
+      "source": "前端演示夹具",
+      "sourceUrl": "",
+      "license": "",
+      "fetchedAt": "",
+      "method": "src/mock 合成数据",
+      "pages": ["/flow"],
+      "notes": "非实时监测数据，仅用于界面功能演示"
+    },
+    "resourceDemo": {
+      "name": "文旅资源台账示例",
+      "level": "demo",
+      "source": "前端演示夹具",
+      "sourceUrl": "",
+      "license": "",
+      "fetchedAt": "",
+      "method": "src/mock 合成数据",
+      "pages": ["/resource"],
+      "notes": "台账与冲突清单为示例记录"
+    },
+    "marketingDemo": {
+      "name": "智慧营销矩阵演示",
+      "level": "demo",
+      "source": "前端演示夹具",
+      "sourceUrl": "",
+      "license": "",
+      "fetchedAt": "",
+      "method": "src/mock 合成数据",
+      "pages": ["/marketing"],
+      "notes": "账号、话题与活动数据为演示数据"
+    },
+    "disasterDemo": {
+      "name": "灾害预测与水位图层",
+      "level": "demo",
+      "source": "前端规则生成",
+      "sourceUrl": "",
+      "license": "",
+      "fetchedAt": "",
+      "method": "src/mock 合成数据",
+      "pages": ["/dashboard", "/disaster"],
+      "notes": "水位、地质灾害与客流预警为演示数据；天气、地震、预警为公开真实数据"
+    }
+  }
+}

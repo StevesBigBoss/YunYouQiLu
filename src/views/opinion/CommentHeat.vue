@@ -29,11 +29,39 @@
         <ChartCard :title="t('各平台评论量（按情感构成）· {scope}', { scope: scopeLabel })" :option="platformBarOption" height="480px" />
       </div>
     </div>
+
+    <div class="common-card evidence-card">
+      <div class="card-title">
+        <span>{{ t('热点城市实景核验 · 已覆盖 {n}/{total} 市', { n: evidenceCoverage().cities, total: evidenceCoverage().total }) }}</span>
+      </div>
+      <div class="evidence-city-row">
+        <button
+          v-for="c in mentioned.slice(0, 10)"
+          :key="c.city"
+          type="button"
+          class="evidence-city-btn"
+          :class="{ active: activeEvidenceCity === c.city }"
+          @click="evidenceCity = c.city"
+        >{{ t('{city}市', { city: c.city }) }}</button>
+      </div>
+      <div v-if="cityEvidence.length" class="evidence-grid">
+        <div v-for="ev in cityEvidence" :key="ev.city + ev.title" class="evidence-item">
+          <img class="evidence-img" :src="ev.imageUrl" :alt="ev.title" loading="lazy" />
+          <div class="evidence-body">
+            <div class="evidence-title">{{ t('{city}市 · {title}', { city: ev.city, title: ev.title }) }}</div>
+            <div class="evidence-caption">{{ ev.caption }}</div>
+            <div class="evidence-meta">{{ ev.credit }} · {{ t('许可：{license}', { license: ev.license }) }}</div>
+            <a class="evidence-link" :href="ev.sourceUrl" target="_blank" rel="noopener noreferrer">{{ t('查看公开来源') }}</a>
+          </div>
+        </div>
+      </div>
+      <div v-else class="evidence-empty">{{ t('暂无已核验实景证据') }}</div>
+    </div>
   </div>
 </template>
 
 ﻿<script setup lang="ts">
-import { computed, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import L from 'leaflet'
 import type { GeoJsonObject } from 'geojson'
 import ChartCard from '../../components/common/ChartCard.vue'
@@ -52,6 +80,7 @@ import { createPressPicker } from '../../config/cityPick'
 import type { PressPicker } from '../../config/cityPick'
 import { themeAccent, themeLegend } from '../../config/theme'
 import { t, tv, locale } from '../../config/i18n'
+import { evidenceCoverage, evidenceForCity } from '../../config/socialEvidence'
 import shandongGeoJson from '../../mock/shandong_cities.json'
 
 const { summary, byCity, byPlatform } = useSocialOpinion()
@@ -60,6 +89,10 @@ const PLAIN_BACKGROUND = 'var(--map-bg, radial-gradient(ellipse at 50% 42%, #FCF
 
 const HEAT_COLORS_FALLBACK = ['#EDFBF2', '#CFF3DC', '#A8E7BE', '#74D79B', '#3EC57A']
 const mentioned = computed(() => byCity.value.filter((c) => c.count > 0))
+const evidenceCity = ref('')
+const activeEvidenceCity = computed(() =>
+  evidenceCity.value || scopeCity.value || mentioned.value[0]?.city || '')
+const cityEvidence = computed(() => evidenceForCity(activeEvidenceCity.value))
 const maxValue = computed(() => Math.max(...mentioned.value.map((c) => c.count), 1))
 const minValue = computed(() => Math.min(...mentioned.value.map((c) => c.count), maxValue.value))
 
@@ -339,6 +372,69 @@ const platformBarOption = computed<Record<string, unknown>>(() => {
 .comment-heat {
   display: flex;
   flex-direction: column;
+  gap: 14px;
+}
+.evidence-card { padding: 12px 14px; }
+.evidence-city-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 10px;
+}
+.evidence-city-btn {
+  padding: 3px 10px;
+  font-size: 12px;
+  border-radius: 4px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.evidence-city-btn.active {
+  border-color: var(--color-gold);
+  color: var(--text-gold);
+  font-weight: 600;
+}
+.evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 10px;
+}
+.evidence-item {
+  display: flex;
+  gap: 10px;
+  padding: 8px;
+  border: 1px solid var(--border-light);
+  border-radius: 5px;
+  background: var(--bg-secondary);
+}
+.evidence-img {
+  width: 140px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.evidence-body {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  min-width: 0;
+}
+.evidence-title { font-weight: 700; color: var(--text-primary); }
+.evidence-caption { margin-top: 2px; }
+.evidence-meta { margin-top: 2px; color: var(--text-muted); }
+.evidence-link {
+  display: inline-block;
+  margin-top: 2px;
+  color: var(--text-gold);
+  text-decoration: none;
+}
+.evidence-link:hover { text-decoration: underline; }
+.evidence-empty {
+  padding: 12px;
+  font-size: 12px;
+  color: var(--text-muted);
 }
 .heat-layout {
   display: flex;

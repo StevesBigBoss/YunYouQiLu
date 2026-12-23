@@ -17,7 +17,7 @@
         <div class="heritage-list">
           <div class="list-total">
             {{ t('共 {n} 项 · {scope}', { n: filteredList.length, scope: scopeLabel }) }}
-            <span class="list-hint">{{ t('点击项目定位到申报县区') }}</span>
+            <span class="list-hint">{{ t('实景覆盖：{n}/{total}', { n: realImageCount, total: Object.keys(HERITAGE_MEDIA).length }) }}</span>
           </div>
           <div
             v-for="h in filteredList"
@@ -110,7 +110,7 @@ import type { GeoJsonObject } from 'geojson'
 import MapContainer from '../components/common/MapContainer.vue'
 import ImageGallery from '../components/common/ImageGallery.vue'
 import AppIcon from '../components/common/AppIcon.vue'
-import { HERITAGE_ITEM_IMAGES } from '../mock/heritageItemImages'
+import HERITAGE_MEDIA from '../mock/heritageMedia.json'
 import {
   dataSources, heritageCategories, heritageCoords,
   heritageItems, heritageNoCity,
@@ -356,52 +356,37 @@ function syncBubbles() {
 
 type PopupMode = 'text' | 'image'
 
+interface HeritageMediaEntry {
+  real?: { url: string; sourceUrl: string; credit: string; license: string }
+}
+const HERITAGE_MEDIA_MAP = HERITAGE_MEDIA as Record<string, HeritageMediaEntry>
+const realImageCount = Object.values(HERITAGE_MEDIA_MAP).filter((item) => !!item.real?.url).length
+
 interface ItemImageView {
-  real?: string
-  ai?: string
-  onlyAi: boolean
+  url: string
+  sourceUrl: string
+  credit: string
+  license: string
 }
 
-const IMG_VIEWS = new Map<string, ItemImageView>()
 function itemImage(id: string): ItemImageView | null {
-  const raw = HERITAGE_ITEM_IMAGES[id]
-  if (!raw || (!raw.real && !raw.ai)) return null
-  let view = IMG_VIEWS.get(id)
-  if (!view) {
-    view = { real: raw.real, ai: raw.ai, onlyAi: !raw.real && !!raw.ai }
-    IMG_VIEWS.set(id, view)
-  }
-  return view
+  const real = HERITAGE_MEDIA_MAP[id]?.real
+  if (!real?.url) return null
+  return { url: real.url, sourceUrl: real.sourceUrl, credit: real.credit, license: real.license }
 }
 
 function figureHtml(h: HeritageRecord, img: ItemImageView): string {
-  const ai = !img.real
-  const capText = ai ? t('AI 生成示意') : t('实景图')
-  return `<div class="sd-popup-figure" data-name="${h.name}" data-real="${img.real ?? ''}" data-ai="${img.ai ?? ''}" data-ai-now="${ai ? '1' : ''}">
-    <img class="sd-popup-img" src="${img.real ?? img.ai ?? ''}" alt="${t('{name}项目配图', { name: h.name })}" title="${t('双击放大查看')}" data-zoom-caption="${capText}" loading="lazy" />
+  return `<div class="sd-popup-figure" data-name="${h.name}" data-real="${img.url}">
+    <img class="sd-popup-img" src="${img.url}" alt="${t('{name}项目配图', { name: h.name })}" title="${t('双击放大查看')}" data-zoom-caption="${t('实景图')}" loading="lazy" />
     <div class="sd-popup-fig-foot">
-      <span class="sd-popup-cap">${capText}</span>
-      ${img.real && img.ai ? `<button class="sd-popup-switch" type="button">${t('查看图片')}</button>` : ''}
+      <span class="sd-popup-cap">${t('实景图')}</span>
+    </div>
+    <div class="sd-popup-source">
+      <a href="${img.sourceUrl}" target="_blank" rel="noopener noreferrer">${t('实景图片来源')}</a>
+      <span> · ${img.credit}</span>
+      <div class="sd-popup-license">${t('许可：{license}', { license: img.license })}</div>
     </div>
   </div>`
-}
-
-function bindFigureSwitch(el: HTMLElement) {
-  const box = el.querySelector<HTMLElement>('.sd-popup-figure')
-  const pic = box?.querySelector<HTMLImageElement>('.sd-popup-img')
-  const cap = box?.querySelector<HTMLElement>('.sd-popup-cap')
-  const btn = box?.querySelector<HTMLButtonElement>('.sd-popup-switch')
-  if (!box || !pic || !cap || !btn) return
-  btn.addEventListener('click', () => {
-    const toAi = box.dataset.aiNow !== '1'
-    const next = (toAi ? box.dataset.ai : box.dataset.real) ?? ''
-    if (!next) return
-    box.dataset.aiNow = toAi ? '1' : ''
-    pic.src = next
-    cap.textContent = toAi ? '' : t('实景图')
-    pic.dataset.zoomCaption = toAi ? '' : t('实景图')
-    btn.textContent = toAi ? t('看实景图') : t('查看图片')
-  })
 }
 
 const POPUP_TOP_RESERVE = 64
@@ -449,7 +434,6 @@ function openHeritagePopup(h: HeritageRecord, target?: L.LatLngExpression, mode:
     <div class="sd-popup-row"><span>${t('项目类型')}</span><b>${t(h.categoryKind)}</b></div>
     ${img ? figureHtml(h, img) : `<div class="sd-popup-desc">${desc ? (desc.length > 110 ? desc.slice(0, 110) + '…' : desc) : t('名录未提供项目简介')}</div>`}
     ${ll ? '' : `<div class="sd-popup-note">${t('该项目由省级单位申报，名录未标注市县，此处仅示省域范围')}</div>`}`
-  if (img) bindFigureSwitch(el)
   const popup = L.popup({ offset: [0, -8], maxWidth: 300, autoPan: false }).setLatLng(point).setContent(el)
   popup.openOn(map)
   schedulePopupSettle(map, popup)
@@ -1127,5 +1111,20 @@ watch(locale, () => {
   margin-top: 5px;
   font-size: 11px;
   color: var(--text-gold);
+}
+:deep(.sd-popup-source) {
+  margin-top: 4px;
+  font-size: 10px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+:deep(.sd-popup-source a) {
+  color: var(--text-gold);
+  text-decoration: none;
+}
+:deep(.sd-popup-source a:hover) { text-decoration: underline; }
+:deep(.sd-popup-license) {
+  margin-top: 2px;
+  color: var(--text-muted);
 }
 </style>

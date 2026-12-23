@@ -132,9 +132,9 @@ def seed_mode(conn):
             "title": f"【{KEYWORD}】{title}",
             "cover_url": f"/static/yellow_river/cover_{idx + 1:02d}.jpg",
             "category": category,
-            "author": random.choice(SEED_USERS),
-            "author_gender": random.choice(["男", "女"]),
-            "author_province": random.choice(YELLOW_RIVER_PROVINCES),
+            "author": "匿名用户",
+            "author_gender": "",
+            "author_province": "",
             "likes": random.randint(500, 50000),
             "comments_count": random.randint(50, 2000),
             "shares": random.randint(20, 800),
@@ -147,9 +147,9 @@ def seed_mode(conn):
 
         for _ in range(random.randint(10, COMMENTS_PER_VIDEO)):
             comment_data = {
-                "user_name": random.choice(SEED_USERS) + str(random.randint(1, 99)),
-                "gender": random.choice(["男", "女"]),
-                "province": random.choice(YELLOW_RIVER_PROVINCES + ["北京", "上海", "广东", "江苏", "浙江"]),
+                "user_name": "匿名用户",
+                "gender": "",
+                "province": "",
                 "content": random.choice(SEED_COMMENTS),
                 "likes": random.randint(0, 500),
                 "publish_time": datetime.now().strftime("%Y-%m-%d %H:%M"),
@@ -196,9 +196,9 @@ def scrape_mode(conn):
                     "title": aweme.get("desc", ""),
                     "cover_url": aweme.get("video", {}).get("cover", {}).get("url_list", [""])[0],
                     "category": random.choice(CATEGORIES),
-                    "author": aweme.get("author", {}).get("nickname", ""),
-                    "author_gender": str(aweme.get("author", {}).get("gender", 0)),
-                    "author_province": aweme.get("author", {}).get("country", "山东"),
+                    "author": "匿名用户",
+                    "author_gender": "",
+                    "author_province": "",
                     "likes": aweme.get("statistics", {}).get("digg_count", 0),
                     "comments_count": aweme.get("statistics", {}).get("comment_count", 0),
                     "shares": aweme.get("statistics", {}).get("share_count", 0),
@@ -214,9 +214,9 @@ def scrape_mode(conn):
                     c_data = c_resp.json()
                     for c in c_data.get("comments", []):
                         comment_data = {
-                            "user_name": c.get("user", {}).get("nickname", ""),
-                            "gender": str(c.get("user", {}).get("gender", 0)),
-                            "province": c.get("user", {}).get("country", ""),
+                            "user_name": "匿名用户",
+                            "gender": "",
+                            "province": "",
                             "content": c.get("text", ""),
                             "likes": c.get("digg_count", 0),
                             "publish_time": datetime.fromtimestamp(c.get("create_time", 0)).strftime("%Y-%m-%d %H:%M"),

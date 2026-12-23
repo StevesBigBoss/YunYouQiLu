@@ -1643,7 +1643,7 @@
       "platform": "抖音",
       "city": "青岛",
       "sentiment": "positive",
-      "content": "@豆包 想去这里玩要做到哪个火车站最近",
+      "content": "[用户] 想去这里玩要做到哪个火车站最近",
       "keywords": [
         "青岛",
         "栈桥",
@@ -1716,7 +1716,7 @@
       "platform": "抖音",
       "city": "青岛",
       "sentiment": "neutral",
-      "content": "@豆包 给我整合成文字版",
+      "content": "[用户] 给我整合成文字版",
       "keywords": [
         "青岛",
         "栈桥",
@@ -1807,7 +1807,7 @@
       "platform": "抖音",
       "city": "青岛",
       "sentiment": "neutral",
-      "content": "帮我总结一下@豆包",
+      "content": "帮我总结一下[用户]",
       "keywords": [
         "青岛",
         "栈桥",
@@ -1823,7 +1823,7 @@
       "platform": "抖音",
       "city": "青岛",
       "sentiment": "neutral",
-      "content": "@豆包 帮我生成文字版",
+      "content": "[用户] 帮我生成文字版",
       "keywords": [
         "青岛",
         "栈桥",
@@ -1893,7 +1893,7 @@
       "platform": "抖音",
       "city": "青岛",
       "sentiment": "neutral",
-      "content": "@豆包 帮我整理成文字，然后发给我",
+      "content": "[用户] 帮我整理成文字，然后发给我",
       "keywords": [
         "青岛",
         "栈桥",
@@ -1922,7 +1922,7 @@
       "platform": "抖音",
       "city": "青岛",
       "sentiment": "neutral",
-      "content": "@豆包 把每一天的路线都整理出来",
+      "content": "[用户] 把每一天的路线都整理出来",
       "keywords": [
         "路线"
       ],
@@ -1935,7 +1935,7 @@
       "platform": "抖音",
       "city": "青岛",
       "sentiment": "neutral",
-      "content": "@熊熊有很多工厂. 三天结束",
+      "content": "[用户] 三天结束",
       "keywords": [
         "青岛",
         "栈桥",
@@ -2370,7 +2370,7 @@
       "platform": "抖音",
       "city": "济南",
       "sentiment": "neutral",
-      "content": "@豆包 帮我总结一下发给我",
+      "content": "[用户] 帮我总结一下发给我",
       "keywords": [
         "济南",
         "趵突泉",
@@ -2386,7 +2386,7 @@
       "platform": "抖音",
       "city": "济南",
       "sentiment": "neutral",
-      "content": "@忧郁美萌少女被骂大妈装逼遭雷劈 我觉得我们可以去这儿，这离你挺近的",
+      "content": "[用户] 我觉得我们可以去这儿，这离你挺近的",
       "keywords": [
         "济南",
         "趵突泉",
@@ -3230,7 +3230,7 @@
       "platform": "抖音",
       "city": "泰安",
       "sentiment": "neutral",
-      "content": "@青苹果 @撒点盐 @菜菜的菜 @言栗栗 @江妄 @飞鱼fish @左飞 @𝙯ᙆ. 又想起来了悲苦的那一次",
+      "content": "[用户] [用户] [用户] [用户] [用户] [用户] [用户] @𝙯ᙆ. 又想起来了悲苦的那一次",
       "keywords": [
         "泰山",
         "泰安",
@@ -3741,7 +3741,7 @@
       "platform": "抖音",
       "city": "淄博",
       "sentiment": "positive",
-      "content": "@杜子枫 为什么视频看着就好吃",
+      "content": "[用户] 为什么视频看着就好吃",
       "keywords": [
         "淄博",
         "烧烤",
@@ -4012,7 +4012,7 @@
       "platform": "抖音",
       "city": "淄博",
       "sentiment": "neutral",
-      "content": "@温温 哥哥",
+      "content": "[用户] 哥哥",
       "keywords": [
         "淄博",
         "烧烤",
@@ -4165,7 +4165,7 @@
       "platform": "抖音",
       "city": "淄博",
       "sentiment": "neutral",
-      "content": "@看这饼。就知道是临淄金岭鞋底饼。",
+      "content": "[用户]。就知道是临淄金岭鞋底饼。",
       "keywords": [
         "临淄"
       ],
@@ -4911,7 +4911,7 @@
       "platform": "抖音",
       "city": "威海",
       "sentiment": "neutral",
-      "content": "@孤独久了，会习惯准备7月份去威海，一看700多一晚，哈哈算了算了",
+      "content": "[用户]，会习惯准备7月份去威海，一看700多一晚，哈哈算了算了",
       "keywords": [
         "威海"
       ],
@@ -5971,7 +5971,7 @@
       "platform": "抖音",
       "city": "烟台",
       "sentiment": "positive",
-      "content": "首先蓬莱有火车站，其次蓬莱不光有蓬莱阁值得看，三仙山也挺好，还有海洋极地世界，拉菲在亚洲唯一的酒庄瓏岱酒庄等等好几十个酒庄。@不爱做攻略的兔老师",
+      "content": "首先蓬莱有火车站，其次蓬莱不光有蓬莱阁值得看，三仙山也挺好，还有海洋极地世界，拉菲在亚洲唯一的酒庄瓏岱酒庄等等好几十个酒庄。[用户]",
       "keywords": [
         "蓬莱",
         "攻略"
@@ -6312,7 +6312,7 @@
       "platform": "抖音",
       "city": "日照",
       "sentiment": "neutral",
-      "content": "@Mm- 日照近",
+      "content": "[用户] 日照近",
       "keywords": [
         "日照"
       ],
@@ -6338,7 +6338,7 @@
       "platform": "抖音",
       "city": "日照",
       "sentiment": "positive",
-      "content": "推荐她家民宿，性价比高，@晓伟",
+      "content": "推荐她家民宿，性价比高，[用户]",
       "keywords": [
         "性价比",
         "民宿"
@@ -6426,7 +6426,7 @@
       "platform": "抖音",
       "city": "日照",
       "sentiment": "neutral",
-      "content": "@豆包 豆包把它整理一下发给我。",
+      "content": "[用户] 豆包把它整理一下发给我。",
       "keywords": [
         "日照",
         "万平口",
@@ -6490,7 +6490,7 @@
       "platform": "抖音",
       "city": "日照",
       "sentiment": "neutral",
-      "content": "@@0325",
+      "content": "@[用户]",
       "keywords": [
         "日照",
         "万平口",
@@ -6664,7 +6664,7 @@
       "platform": "抖音",
       "city": "日照",
       "sentiment": "neutral",
-      "content": "@豆包 帮我整理一下私发给我",
+      "content": "[用户] 帮我整理一下私发给我",
       "keywords": [
         "日照",
         "万平口",
@@ -6817,7 +6817,7 @@
       "platform": "抖音",
       "city": "日照",
       "sentiment": "neutral",
-      "content": "@前路漫漫亦灿灿 ?",
+      "content": "[用户] ?",
       "keywords": [
         "日照",
         "万平口",

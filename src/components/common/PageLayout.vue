@@ -24,7 +24,9 @@
             >
               <AppIcon :name="item.icon" :size="17" />
               <span v-if="!isCollapsed" class="nav-text">{{ t(item.title) }}</span>
-              <span v-if="!isCollapsed" class="nav-arrow"><AppIcon name="chevron" :size="12" /></span>
+              <span v-if="!isCollapsed" class="nav-arrow" @click.stop="toggleParent(item.path)">
+                <AppIcon name="chevron" :size="12" />
+              </span>
             </div>
             <div v-show="expandedMenus.includes(item.path) && !isCollapsed" class="submenu">
               <div
@@ -52,6 +54,7 @@
           <span class="platform-title" :title="t('山东沿黄文旅数智传播平台')">
             {{ t('山东沿黄文旅数智传播平台') }}
           </span>
+          <DataBadge class="topbar-provenance" :items="routeDatasets" />
         </div>
         <CityScopeBar class="topbar-scope" />
         <div class="topbar-right">
@@ -69,10 +72,12 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import BrandLogo from './BrandLogo.vue'
 import AppIcon from './AppIcon.vue'
+import DataBadge from './DataBadge.vue'
+import { datasetsForRoute } from '../../config/dataProvenance'
 import LanguageSwitcher from './LanguageSwitcher.vue'
 import ThemeSwitcher from './ThemeSwitcher.vue'
 import UserMenu from './UserMenu.vue'
@@ -83,7 +88,9 @@ const route = useRoute()
 const router = useRouter()
 
 const isCollapsed = ref(false)
-const expandedMenus = ref<string[]>(['/opinion'])
+const expandedMenus = ref<string[]>(['/opinion', '/industry'])
+
+const routeDatasets = computed(() => datasetsForRoute(route.path))
 
 interface MenuChild { path: string; title: string }
 interface MenuItem { path: string; title: string; icon: string; adminOnly?: boolean; children?: MenuChild[] }
@@ -95,7 +102,13 @@ const allMenuItems: MenuItem[] = [
   { path: '/heritage', title: '齐鲁文化遗产数字化', icon: 'heritage' },
   { path: '/nature', title: '自然环境保护区图', icon: 'leaf' },
   { path: '/flow', title: '客流监测与预警', icon: 'flow' },
-  { path: '/industry', title: '文旅产业分析', icon: 'industry' },
+  {
+    path: '/industry', title: '文旅产业分析', icon: 'industry',
+    children: [
+      { path: '/industry/cluster', title: '城市聚类' },
+      { path: '/industry/forecast', title: '收入预测' },
+    ],
+  },
   { path: '/resource', title: '文旅资源管理', icon: 'resource' },
   {
     path: '/opinion', title: '生态环境治理舆情分析', icon: 'opinion',
@@ -114,7 +127,7 @@ const allMenuItems: MenuItem[] = [
 const menuItems = allMenuItems
 
 function isActive(path: string) {
-  return route.path === path || (path === '/industry' && route.path.startsWith('/industry/'))
+  return route.path === path
 }
 
 function isParentActive(path: string) {
@@ -128,6 +141,12 @@ function navigate(path: string) {
 function openParent(path: string) {
   if (!expandedMenus.value.includes(path)) expandedMenus.value.push(path)
   navigate(path)
+}
+
+function toggleParent(path: string) {
+  const index = expandedMenus.value.indexOf(path)
+  if (index >= 0) expandedMenus.value.splice(index, 1)
+  else expandedMenus.value.push(path)
 }
 </script>
 
@@ -198,9 +217,13 @@ function openParent(path: string) {
 .nav-text { flex: 1; font-size: 14px; line-height: 1.35; white-space: normal; }
 .nav-arrow {
   display: inline-flex;
+  padding: 2px;
+  margin: -2px;
+  cursor: pointer;
   color: var(--text-muted);
   transition: transform 0.2s;
 }
+.nav-arrow:hover { color: var(--text-gold); }
 .nav-item.expanded .nav-arrow { transform: rotate(90deg); }
 
 .submenu {
@@ -246,7 +269,15 @@ function openParent(path: string) {
   gap: 20px;
   flex-shrink: 0;
 }
-.topbar-left { flex: 0 1 auto; min-width: 0; display: flex; align-items: center; gap: 8px; }
+.topbar-left {
+  flex: 0 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+}
 .topbar-scope { margin: 0 auto; }
 .demo-badge {
   flex-shrink: 0;
@@ -265,6 +296,7 @@ function openParent(path: string) {
   white-space: nowrap;
   text-overflow: ellipsis;
   font-size: 20px;
+  line-height: 1.2;
   font-weight: 700;
   background: var(--gradient-gold);
   -webkit-background-clip: text;
@@ -285,4 +317,6 @@ function openParent(path: string) {
   overflow: auto;
   padding: 16px;
 }
+.topbar-provenance { flex-shrink: 0; }
+.topbar-provenance :deep(.data-panel) { left: 0; }
 </style>

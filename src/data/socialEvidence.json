@@ -1,0 +1,102 @@
+{
+  "generatedAt": "2026-12-23",
+  "note": "舆情热点实景核验条目：仅使用开放许可实景照片与公开来源链接，不包含任何用户个人信息；未配置城市在界面显示暂无已核验实景证据。",
+  "items": [
+    {
+      "city": "济南",
+      "title": "趵突泉 · 济南城市文旅实景",
+      "imageUrl": "/images/scenic-spots/s001.jpg",
+      "imageType": "real",
+      "sourceUrl": "https://commons.wikimedia.org/w/index.php?search=%E8%B6%B5%E7%AA%81%E6%B3%89",
+      "publisher": "维基共享资源",
+      "publishedAt": "",
+      "credit": "摄影/作者：Ermell",
+      "license": "CC BY-SA 4.0",
+      "caption": "趵突泉实景照片，用于济南文旅舆情热点的空间对照核验"
+    },
+    {
+      "city": "青岛",
+      "title": "青岛栈桥 · 湾岸天际线实景",
+      "imageUrl": "/images/home/03.jpg",
+      "imageType": "real",
+      "sourceUrl": "https://commons.wikimedia.org/w/index.php?search=%E9%9D%92%E5%B2%9B%E6%A0%88%E6%A1%A5",
+      "publisher": "维基共享资源",
+      "publishedAt": "",
+      "credit": "摄影/作者：M. Weitzel",
+      "license": "CC BY-SA 2.5",
+      "caption": "青岛栈桥与回澜阁实景，对应沿海城市旅游话题热点"
+    },
+    {
+      "city": "泰安",
+      "title": "泰山 · 五岳独尊实景",
+      "imageUrl": "/images/scenic-spots/s002.jpg",
+      "imageType": "real",
+      "sourceUrl": "https://commons.wikimedia.org/w/index.php?search=%E6%B3%B0%E5%B1%B1",
+      "publisher": "维基共享资源",
+      "publishedAt": "",
+      "credit": "摄影/作者：xiquinhosilva",
+      "license": "CC BY 2.0",
+      "caption": "泰山实景照片，用于泰安登山旅游舆情热点对照"
+    },
+    {
+      "city": "济宁",
+      "title": "曲阜孔庙大成殿 · 三孔实景",
+      "imageUrl": "/images/scenic-spots/s003.jpg",
+      "imageType": "real",
+      "sourceUrl": "https://commons.wikimedia.org/w/index.php?search=%E6%9B%B2%E9%98%9C%E5%AD%94%E5%BA%99",
+      "publisher": "维基共享资源",
+      "publishedAt": "",
+      "credit": "摄影/作者：Yumeto",
+      "license": "CC BY-SA 4.0",
+      "caption": "曲阜孔庙大成殿实景，对应儒家文化旅游话题热点"
+    },
+    {
+      "city": "东营",
+      "title": "黄河入海口 · 黄河口生态旅游区实景",
+      "imageUrl": "/images/scenic-spots/s004.jpg",
+      "imageType": "real",
+      "sourceUrl": "https://commons.wikimedia.org/w/index.php?search=%E9%BB%84%E6%B2%B3%E5%85%A5%E6%B5%B7%E5%8F%A3",
+      "publisher": "维基共享资源",
+      "publishedAt": "",
+      "credit": "摄影/作者：rheins",
+      "license": "CC BY 3.0",
+      "caption": "黄河入海口湿地实景，对应黄河生态治理话题热点"
+    },
+    {
+      "city": "淄博",
+      "title": "周村大街 · 古商城实景",
+      "imageUrl": "/images/scenic-spots/s009.jpg",
+      "imageType": "real",
+      "sourceUrl": "https://commons.wikimedia.org/w/index.php?search=%E5%91%A8%E6%9D%91%E5%A4%A7%E8%A1%97",
+      "publisher": "维基共享资源",
+      "publishedAt": "",
+      "credit": "摄影/作者：留守科学家",
+      "license": "CC BY-SA 4.0",
+      "caption": "周村古商城街景实景，对应淄博文旅话题热点"
+    },
+    {
+      "city": "烟台",
+      "title": "蓬莱阁 · 临海古阁实景",
+      "imageUrl": "/images/scenic/02.jpg",
+      "imageType": "real",
+      "sourceUrl": "https://commons.wikimedia.org/w/index.php?search=%E8%93%AC%E8%8E%B1%E9%98%81",
+      "publisher": "维基共享资源",
+      "publishedAt": "",
+      "credit": "摄影/作者：Fanghong",
+      "license": "CC BY-SA 3.0",
+      "caption": "蓬莱阁实景照片，用于烟台滨海旅游舆情热点对照"
+    },
+    {
+      "city": "菏泽",
+      "title": "曹州牡丹园 · 牡丹花海实景",
+      "imageUrl": "/images/food-dishes/f011.jpg",
+      "imageType": "real",
+      "sourceUrl": "https://commons.wikimedia.org/w/index.php?search=%E6%9B%B9%E5%B7%9E%E7%89%A1%E4%B8%B9",
+      "publisher": "维基共享资源",
+      "publishedAt": "",
+      "credit": "摄影/作者：阿橋 HQ",
+      "license": "CC BY-SA 2.0",
+      "caption": "曹州牡丹园实景，对应菏泽牡丹文化旅游话题热点"
+    }
+  ]
+}

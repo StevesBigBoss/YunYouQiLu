@@ -94,6 +94,19 @@ python manage.py refresh_snapshots --run --source weather --source quake
 
 No scheduler is bundled; on Windows point Task Scheduler at that command. The Vue app keeps using its bundled snapshot until it is rebuilt.
 
+### Data provenance, privacy and ethics
+
+- Every page shows a data-provenance badge (official / public-api / derived / demo) backed by `src/data/provenance.json`; click it for source, license, time and notes. Demo-only pages display an explicit notice.
+- `docs/compliance/data_source_compliance.md` lists each data source, collection method, fields kept, storage and sharing rules.
+- `docs/ethics/ethics_review_summary.md` tracks ethics-review status and required materials; no approval number is claimed before the institution issues one.
+- `npm run privacy:audit` scans publishable files for forbidden personal fields and PII patterns.
+- `node scripts/anonymize-social.mjs --in <file|dir> --out <file|dir>` anonymizes social text (needs `SOCIAL_HASH_SALT` when identifier fields are present); `npm run privacy:export -- --in <path> --out <file>` is the sanitized export entry.
+- `npm run privacy:purge -- --apply --max-age-days 365` removes expired local raw social files (dry-run by default).
+- `python manage.py anonymize_legacy_social --apply` scrubs legacy Django social tables.
+- `npm run data:coverage` regenerates `docs/data_coverage.md` and `data/coverage.json`.
+- `npm run check:media` validates heritage and opinion evidence metadata and image files.
+- `npm test` runs Node privacy, provenance and media tests; `npm run build` runs the privacy/media/coverage checks through `prebuild`.
+
 ### Optional scripts
 
 **Douyin data.** With `TIKTOK_COOKIE` set to a web cookie, `python spiders/yellow_river_spider.py` collects videos and comments for 黄河流域生态治理; without a cookie it writes seed rows instead. It uses the `dyinfo_schema` database, while the older `spiders/spider.py` fills `TiktokUser` in `tiktok_blogger_web` — create both schemas if you run both.
@@ -153,8 +166,9 @@ check, and the production build.
 
 ## Versioning and reproducibility
 
-The `package.json` version is `1.1.1`, and the release used in the paper is tagged
-`v1.1.1` in the repository. Cite that tag rather than the moving `master` branch.
+The `package.json` version is `1.2.0` (review-response revision). The release
+currently cited in the paper is tagged `v1.1.1`; publish and cite a new tag
+after the updated paper and release are prepared together.
 The inputs needed to rebuild the results are:
 
 - the commit or tag, which fixes the front-end source and the sample snapshot;
